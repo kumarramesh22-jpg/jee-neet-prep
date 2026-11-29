@@ -57,6 +57,7 @@
   </header>
 
   <!-- Main Content -->
+  
   <main class="flex-1 max-w-7xl w-full mx-auto px-4 py-6">
     
     <!-- Subject Tabs -->
@@ -86,33 +87,62 @@
 
     <!-- VIEW 2: NTA CBT Mock Engine -->
     <section id="view-cbt" class="hidden">
-      <div class="bg-slate-900 border border-slate-800 rounded-xl p-6">
-        <div class="flex justify-between items-center border-b border-slate-800 pb-4 mb-6">
+      <div class="grid grid-cols-1 lg:grid-cols-4 gap-6">
+        <!-- Question Workspace -->
+        <div class="lg:col-span-3 bg-slate-900 border border-slate-800 rounded-xl p-6 flex flex-col justify-between min-h-[420px]">
           <div>
-            <span class="text-xs uppercase tracking-wider text-indigo-400 font-semibold">NTA Computer-Based Test Simulation (+4 / -1 Marking)</span>
-            <h2 class="text-xl font-bold text-white" id="cbt-title">Live Practice Mock</h2>
+            <div class="flex flex-wrap justify-between items-center border-b border-slate-800 pb-4 mb-6 gap-2">
+              <div>
+                <span class="text-xs uppercase tracking-wider text-indigo-400 font-semibold">NTA CBT Simulation (+4 / -1)</span>
+                <h2 class="text-lg font-bold text-white" id="cbt-title">JEE / NEET Full Mock</h2>
+              </div>
+              <div class="bg-slate-950 border border-slate-700 px-4 py-1.5 rounded-lg font-mono text-lg text-amber-400" id="cbt-timer">03:00:00</div>
+            </div>
+            <div id="cbt-active-question" class="space-y-4"></div>
           </div>
-          <div class="flex items-center gap-3">
-            <div class="bg-slate-950 border border-slate-700 px-4 py-2 rounded-lg font-mono text-lg text-amber-400" id="cbt-timer">01:00:00</div>
-            <button onclick="submitMock()" class="bg-rose-600 hover:bg-rose-500 text-white text-sm font-semibold px-4 py-2 rounded-lg">Submit Test</button>
+
+          <!-- NTA Bottom Controls -->
+          <div class="flex flex-wrap items-center justify-between gap-2 pt-6 mt-6 border-t border-slate-800">
+            <div class="flex gap-2">
+              <button onclick="cbtSaveNext()" class="bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold px-4 py-2 rounded-lg">Save & Next</button>
+              <button onclick="cbtMarkReview()" class="bg-purple-600 hover:bg-purple-500 text-white text-xs font-semibold px-4 py-2 rounded-lg">Mark for Review & Next</button>
+              <button onclick="cbtClear()" class="bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-semibold px-4 py-2 rounded-lg">Clear Response</button>
+            </div>
+            <button onclick="submitMock()" class="bg-rose-600 hover:bg-rose-500 text-white text-xs font-semibold px-5 py-2 rounded-lg">Submit Test</button>
           </div>
         </div>
-        <div id="cbt-question-area" class="space-y-6"></div>
+
+        <!-- NTA Question Palette -->
+        <div class="bg-slate-900 border border-slate-800 rounded-xl p-4 h-fit space-y-4">
+          <h3 class="text-xs font-semibold uppercase tracking-wider text-slate-400">Question Palette</h3>
+          <div class="grid grid-cols-2 gap-2 text-[11px] text-slate-300">
+            <div class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-emerald-600 inline-block"></span> Answered</div>
+            <div class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-rose-600 inline-block"></span> Not Answered</div>
+            <div class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-purple-600 inline-block"></span> Marked Review</div>
+            <div class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-slate-800 inline-block"></span> Not Visited</div>
+          </div>
+          <div id="cbt-palette" class="grid grid-cols-5 gap-2 pt-2 border-t border-slate-800"></div>
+          <div id="cbt-result-box" class="hidden p-3 rounded-lg bg-slate-950 border border-indigo-500/40 text-xs space-y-1"></div>
+        </div>
       </div>
     </section>
 
-    <!-- VIEW 3: Excel to Firebase Question Uploader -->
+    <!-- VIEW 3: Excel Template & Firebase Uploader -->
     <section id="view-admin" class="hidden">
-      <div class="max-w-2xl mx-auto bg-slate-900 border border-slate-800 rounded-xl p-6 space-y-4">
-        <h2 class="text-xl font-bold text-white">Bulk Upload Questions from Excel (.xlsx)</h2>
-        <p class="text-sm text-slate-400">Columns required: <code class="text-indigo-300">exam, subject, chapter, question, optionA, optionB, optionC, optionD, answer, explanation</code></p>
-        <input type="file" id="excel-input" accept=".xlsx, .xls" class="block w-full text-sm text-slate-300 file:mr-4 file:py-2 file:px-4 file:rounded-lg file:border-0 file:bg-indigo-600 file:text-white hover:file:bg-indigo-500" />
-        <button onclick="uploadExcelToFirebase()" class="w-full bg-emerald-600 hover:bg-emerald-500 text-white font-semibold py-2.5 rounded-lg transition">Upload Questions to Firestore</button>
+      <div class="max-w-2xl mx-auto bg-slate-900 border border-slate-800 rounded-xl p-6 space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h2 class="text-xl font-bold text-white">Bulk Upload Content (.xlsx)</h2>
+          <button onclick="downloadSampleExcel()" class="bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-semibold px-3 py-2 rounded-lg">Download Sample Excel Template</button>
+        </div>
+        <p class="text-sm text-slate-400">The Excel workbook uses two tabs: <strong class="text-slate-200">Questions</strong> (MCQ & NUM types) and <strong class="text-slate-200">Notes</strong> (Layer 1 Formulas & Layer 2 Exam Traps per chapter).</p>
+        <input type="file" id="excel-input" accept=".xlsx, .xls" class="block w-full text-sm text-slate-300 file:mr-4 file:py-2 file:px-4 file:rounded-lg file:border-0 file:bg-slate-800 file:text-white hover:file:bg-slate-700" />
+        <button onclick="uploadExcelToFirebase()" class="w-full bg-emerald-600 hover:bg-emerald-500 text-white font-semibold py-2.5 rounded-lg transition">Upload Questions & Notes to Firestore</button>
         <p id="upload-status" class="text-sm text-amber-400"></p>
       </div>
     </section>
 
   </main>
+
 
   <script type="module">
     const fbBase = ['https:/', 'www.gstatic.com', 'firebasejs', '11.0.1'].join('/');
@@ -137,7 +167,7 @@
     const db = getFirestore(app);
     const provider = new GoogleAuthProvider();
 
-    window.state = {
+        window.state = {
       exam: 'JEE',
       subject: 'Physics',
       chapter: 'Rotational Motion',
@@ -145,19 +175,25 @@
       user: null,
       questions: [
         {
-          exam: 'JEE',
-          subject: 'Physics',
-          chapter: 'Rotational Motion',
+          exam: 'JEE', subject: 'Physics', chapter: 'Rotational Motion', type: 'MCQ',
           question: 'A solid sphere and a hollow cylinder of the same mass and radius roll down an inclined plane without slipping. Which reaches the bottom first?',
-          optionA: 'Solid Sphere',
-          optionB: 'Hollow Cylinder',
-          optionC: 'Both reach together',
-          optionD: 'Depends on inclination angle',
-          answer: 'A',
-          explanation: 'Acceleration is $a = \\frac{g \\sin\\theta}{1 + k^2/R^2}$. Solid sphere has smaller $k^2/R^2 = 2/5$, so higher acceleration.'
+          optionA: 'Solid Sphere', optionB: 'Hollow Cylinder', optionC: 'Both reach together', optionD: 'Depends on angle',
+          answer: 'A', explanation: 'Acceleration $a = \\frac{g \\sin\\theta}{1 + k^2/R^2}$. Solid sphere has $k^2/R^2 = 2/5$, giving higher acceleration.'
+        },
+        {
+          exam: 'JEE', subject: 'Physics', chapter: 'Rotational Motion', type: 'NUM',
+          question: 'A uniform disc of mass $2\\text{ kg}$ and radius $0.5\\text{ m}$ rotates at $4\\text{ rad/s}$. Find its rotational kinetic energy in Joules (integer).',
+          optionA: '', optionB: '', optionC: '', optionD: '',
+          answer: '2', explanation: '$I = \\frac{1}{2}MR^2 = 0.25\\text{ kg}\\cdot\\text{m}^2$. $K = \\frac{1}{2}I\\omega^2 = 0.5 \\times 0.25 \\times 16 = 2\\text{ J}$.'
         }
       ],
-      answers: {}
+      notes: {
+        'Rotational Motion': {
+          layer1: '1. Moment of Inertia: $$I = \\sum m_i r_i^2$$ and Parallel Axis Theorem: $$I = I_{cm} + Md^2$$<br>2. Rolling Kinetic Energy: $$K_{total} = \\frac{1}{2}mv_{cm}^2 \\left(1 + \\frac{k^2}{R^2}\\right)$$',
+          layer2: '• <strong>Pure Rolling Friction:</strong> Static friction does <em>zero</em> net work during pure rolling on a stationary surface.<br>• <strong>Axis Shift:</strong> Always verify one axis passes through the Center of Mass before using $I = I_{cm} + Md^2$.'
+        }
+      },
+      cbt: { list: [], idx: 0, answers: {}, status: {}, seconds: 10800, timerId: null }
     };
 
     const SYLLABUS = {
@@ -173,19 +209,10 @@
       }
     };
 
-    const SAMPLE_CONTENT = {
-      1: `<div class="p-4 bg-slate-950 rounded-lg border border-slate-800">
-            <h4 class="font-semibold text-indigo-400 mb-2">Key Equations & Laws</h4>
-            <p>1. Moment of Inertia: $$I = \\sum m_i r_i^2$$ and Parallel Axis Theorem: $$I = I_{cm} + Md^2$$</p>
-            <p class="mt-2">2. Rolling Kinetic Energy: $$K_{total} = \\frac{1}{2}mv_{cm}^2 \\left(1 + \\frac{k^2}{R^2}\\right)$$</p>
-          </div>`,
-      2: `<div class="p-4 bg-slate-950 rounded-lg border border-amber-500/30">
-            <h4 class="font-semibold text-amber-400 mb-2">Common Exam Traps (JEE / NEET)</h4>
-            <ul class="list-disc pl-5 space-y-2 text-sm">
-              <li><strong>Pure Rolling Friction:</strong> Static friction does <em>zero</em> net work during pure rolling on a stationary surface.</li>
-              <li><strong>Axis Shift:</strong> Always ensure one axis passes through the Center of Mass before applying $I = I_{cm} + Md^2$.</li>
-            </ul>
-          </div>`
+    const renderMath = (el) => {
+      if (window.renderMathInElement && el) {
+        renderMathInElement(el, { delimiters: [{left: '$$', right: '$$', display: true}, {left: '$', right: '$', display: false}] });
+      }
     };
 
     onAuthStateChanged(auth, (user) => {
@@ -198,9 +225,7 @@
       try {
         if (window.state.user) await signOut(auth);
         else await signInWithPopup(auth, provider);
-      } catch (e) {
-        alert("Sign-in error: " + e.message);
-      }
+      } catch (e) { alert("Sign-in error: " + e.message); }
     };
 
     window.setExamMode = (mode) => {
@@ -212,8 +237,7 @@
 
     window.setSubject = (sub) => {
       window.state.subject = sub;
-      const bar = document.getElementById('subject-bar');
-      bar.innerHTML = Object.keys(SYLLABUS[window.state.exam]).map(s => `
+      document.getElementById('subject-bar').innerHTML = Object.keys(SYLLABUS[window.state.exam]).map(s => `
         <button onclick="setSubject('${s}')" class="px-4 py-2 rounded-lg text-sm font-medium border ${s === sub ? 'bg-slate-800 border-indigo-500 text-white' : 'bg-slate-900 border-slate-800 text-slate-400 hover:text-white'}">${s}</button>
       `).join('');
       window.setChapter(SYLLABUS[window.state.exam][sub].at(0));
@@ -222,8 +246,7 @@
     window.setChapter = (chap) => {
       window.state.chapter = chap;
       document.getElementById('chapter-title').textContent = chap;
-      const list = document.getElementById('chapter-list');
-      list.innerHTML = SYLLABUS[window.state.exam][window.state.subject].map(c => `
+      document.getElementById('chapter-list').innerHTML = SYLLABUS[window.state.exam][window.state.subject].map(c => `
         <button onclick="setChapter('${c}')" class="w-full text-left px-3 py-2 rounded-lg text-sm ${c === chap ? 'bg-indigo-600/20 text-indigo-300 border border-indigo-500/40 font-medium' : 'text-slate-400 hover:bg-slate-800'}">${c}</button>
       `).join('');
       window.setLayer(window.state.layer);
@@ -235,33 +258,57 @@
         document.getElementById(`layer-btn-${n}`).className = n === num ? 'px-3 py-1.5 rounded-lg text-xs font-semibold bg-indigo-600 text-white' : 'px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-800 text-slate-300';
       }
       const container = document.getElementById('layer-content');
-      if (num === 3) {
-        const filtered = window.state.questions.filter(q => q.chapter === window.state.chapter);
-        const list = filtered.length ? filtered : window.state.questions;
-        container.innerHTML = list.map((q, idx) => `
-          <div class="p-4 bg-slate-950 rounded-lg border border-emerald-500/30 space-y-3">
-            <span class="text-xs bg-emerald-500/20 text-emerald-300 px-2 py-0.5 rounded">Q${idx + 1} • ${q.subject}</span>
-            <p class="font-medium text-white">${q.question}</p>
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-2 text-sm">
-              ${['A','B','C','D'].map(opt => `
-                <button onclick="checkDrill('${opt}', '${q.answer}', this)" class="p-2.5 text-left rounded bg-slate-900 hover:bg-indigo-600/30 border border-slate-700">${opt}) ${q['option' + opt]}</button>
-              `).join('')}
-            </div>
-            <p class="hidden text-xs text-amber-300 pt-2 border-t border-slate-800 exp-box">${q.explanation || ''}</p>
-          </div>
-        `).join('');
-      } else {
-        container.innerHTML = SAMPLE_CONTENT[num];
-      }
-      if (window.renderMathInElement) {
-        renderMathInElement(container, { delimiters: [{left: '$$', right: '$$', display: true}, {left: '$', right: '$', display: false}] });
-      }
-    };
+      const note = window.state.notes[window.state.chapter];
 
+      if (num === 1) {
+        container.innerHTML = `<div class="p-4 bg-slate-950 rounded-lg border border-slate-800 space-y-2">
+          <h4 class="font-semibold text-indigo-400">Core Formulas & NCERT Highlights — ${window.state.chapter}</h4>
+          <div class="text-sm leading-7">${note?.layer1 || 'No formulas uploaded for this chapter yet. Download the Sample Excel Template in "+ Upload Excel" to add notes!'}</div>
+        </div>`;
+      } else if (num === 2) {
+        container.innerHTML = `<div class="p-4 bg-slate-950 rounded-lg border border-amber-500/30 space-y-2">
+          <h4 class="font-semibold text-amber-400">Multi-Concept Frameworks & Exam Traps — ${window.state.chapter}</h4>
+          <div class="text-sm leading-7">${note?.layer2 || 'No exam traps uploaded for this chapter yet. Add them via the "Notes" tab in your Excel upload!'}</div>
+        </div>`;
+      } else {
+        const list = window.state.questions.filter(q => q.chapter === window.state.chapter);
+        if (!list.length) {
+          container.innerHTML = `<div class="p-4 bg-slate-950 rounded-lg border border-slate-800 text-sm text-slate-400">No PYQs uploaded for <strong>${window.state.chapter}</strong> yet. Use <strong>+ Upload Excel</strong> to add questions for this chapter!</div>`;
+        } else {
+          container.innerHTML = list.map((q, idx) => `
+            <div class="p-4 bg-slate-950 rounded-lg border border-emerald-500/30 space-y-3">
+              <span class="text-xs bg-emerald-500/20 text-emerald-300 px-2 py-0.5 rounded">Q${idx + 1} • ${q.type || 'MCQ'}</span>
+              <p class="font-medium text-white">${q.question}</p>
+              ${q.type === 'NUM' ? `
+                <div class="flex gap-2">
+                  <input id="num-in-${idx}" type="text" placeholder="Enter numerical value" class="bg-slate-900 border border-slate-700 rounded px-3 py-1.5 text-sm text-white" />
+                  <button onclick="checkNumDrill(${idx}, '${q.answer}', this)" class="bg-indigo-600 px-4 py-1.5 rounded text-xs font-semibold text-white">Check</button>
+                </div>
+              ` : `
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-2 text-sm">
+                  ${['A','B','C','D'].map(opt => `
+                    <button onclick="checkDrill('${opt}', '${q.answer}', this)" class="p-2.5 text-left rounded bg-slate-900 hover:bg-indigo-600/30 border border-slate-700">${opt}) ${q['option' + opt]}</button>
+                  `).join('')}
+                </div>
+              `}
+              <p class="hidden text-xs text-amber-300 pt-2 border-t border-slate-800 exp-box">Answer: <strong>${q.answer}</strong> — ${q.explanation || ''}</p>
+            </div>
+          `).join('');
+        }
+      }
+      renderMath(container);
+    };
     window.checkDrill = (chosen, correct, btn) => {
       const card = btn.parentElement.parentElement;
       card.querySelector('.exp-box').classList.remove('hidden');
       btn.classList.add(chosen === correct ? 'border-emerald-500' : 'border-rose-500');
+    };
+
+    window.checkNumDrill = (idx, correct, btn) => {
+      const val = document.getElementById(`num-in-${idx}`).value.trim();
+      const card = btn.parentElement.parentElement;
+      card.querySelector('.exp-box').classList.remove('hidden');
+      btn.classList.add(val === String(correct).trim() ? 'bg-emerald-600' : 'bg-rose-600');
     };
 
     window.switchTab = (tab) => {
@@ -269,61 +316,170 @@
         document.getElementById(`view-${t}`).classList.toggle('hidden', t !== tab);
         document.getElementById(`nav-${t}`).className = t === tab ? 'text-sm font-medium text-white bg-slate-800 px-3 py-1.5 rounded-lg' : 'text-sm font-medium text-slate-300 hover:text-white px-3 py-1.5 rounded-lg';
       }
-      if (tab === 'cbt') renderMock();
+      if (tab === 'cbt') startCbtSession();
     };
 
-    function renderMock() {
-      const area = document.getElementById('cbt-question-area');
-      area.innerHTML = window.state.questions.map((q, i) => `
-        <div class="p-4 bg-slate-950 rounded-xl border border-slate-800 space-y-3">
-          <div class="text-xs text-slate-400">Question ${i + 1} (${q.exam} • ${q.subject})</div>
-          <p class="text-white font-medium">${q.question}</p>
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-2 text-sm">
+    function startCbtSession() {
+      const filtered = window.state.questions.filter(q => q.exam === window.state.exam);
+      window.state.cbt.list = filtered.length ? filtered : window.state.questions;
+      window.state.cbt.idx = 0;
+      window.state.cbt.answers = {};
+      window.state.cbt.status = { 0: 'not_answered' };
+      document.getElementById('cbt-title').textContent = `${window.state.exam} Live Mock (${window.state.cbt.list.length} Questions)`;
+      document.getElementById('cbt-result-box').classList.add('hidden');
+      if (window.state.cbt.timerId) clearInterval(window.state.cbt.timerId);
+      window.state.cbt.seconds = 10800;
+      window.state.cbt.timerId = setInterval(() => {
+        window.state.cbt.seconds--;
+        const h = String(Math.floor(window.state.cbt.seconds / 3600)).padStart(2, '0');
+        const m = String(Math.floor((window.state.cbt.seconds % 3600) / 60)).padStart(2, '0');
+        const s = String(window.state.cbt.seconds % 60).padStart(2, '0');
+        document.getElementById('cbt-timer').textContent = `${h}:${m}:${s}`;
+      }, 1000);
+      renderCbtQuestion();
+    }
+
+    function renderCbtQuestion() {
+      const { list, idx, answers, status } = window.state.cbt;
+      if (!status[idx]) status[idx] = 'not_answered';
+      const q = list[idx];
+      const qArea = document.getElementById('cbt-active-question');
+      qArea.innerHTML = `
+        <div class="flex justify-between text-xs text-slate-400">
+          <span>Question ${idx + 1} of ${list.length} • ${q.subject} (${q.chapter})</span>
+          <span class="px-2 py-0.5 rounded bg-slate-800 text-indigo-300">${q.type === 'NUM' ? 'Numerical (+4 / 0)' : 'Single Choice (+4 / -1)'}</span>
+        </div>
+        <p class="text-base font-medium text-white leading-relaxed">${q.question}</p>
+        ${q.type === 'NUM' ? `
+          <input id="cbt-num-val" type="text" value="${answers[idx] || ''}" placeholder="Type numerical answer..." class="w-64 bg-slate-950 border border-slate-700 rounded-lg px-4 py-2.5 text-white" />
+        ` : `
+          <div class="space-y-2.5 pt-2">
             ${['A','B','C','D'].map(opt => `
-              <label class="flex items-center gap-2 p-2.5 rounded bg-slate-900 border border-slate-700 cursor-pointer">
-                <input type="radio" name="q-${i}" onchange="window.state.answers[${i}]='${opt}'" />
-                <span>${opt}) ${q['option' + opt]}</span>
+              <label class="flex items-center gap-3 p-3 rounded-xl bg-slate-950 border ${answers[idx] === opt ? 'border-indigo-500' : 'border-slate-800'} cursor-pointer hover:border-slate-600">
+                <input type="radio" name="cbt-opt" ${answers[idx] === opt ? 'checked' : ''} onchange="window.state.cbt.answers[${idx}]='${opt}'" />
+                <span class="text-sm">${opt}) ${q['option' + opt]}</span>
               </label>
             `).join('')}
           </div>
-        </div>
+        `}
+      `;
+      renderMath(qArea);
+
+      const colors = { answered: 'bg-emerald-600 text-white', not_answered: 'bg-rose-600 text-white', review: 'bg-purple-600 text-white' };
+      document.getElementById('cbt-palette').innerHTML = list.map((_, i) => `
+        <button onclick="jumpCbt(${i})" class="h-8 rounded text-xs font-bold ${colors[status[i]] || 'bg-slate-800 text-slate-400'} ${i === idx ? 'ring-2 ring-white' : ''}">${i + 1}</button>
       `).join('');
     }
 
-    window.submitMock = () => {
-      let score = 0;
-      window.state.questions.forEach((q, i) => {
-        const ans = window.state.answers[i];
+    window.jumpCbt = (i) => { window.state.cbt.idx = i; renderCbtQuestion(); };
+
+    function captureCurrentAnswer() {
+      const { list, idx, answers } = window.state.cbt;
+      if (list[idx].type === 'NUM') {
+        const val = document.getElementById('cbt-num-val')?.value.trim();
+        if (val) answers[idx] = val;
+        else delete answers[idx];
+      }
+    }
+
+    window.cbtSaveNext = () => {
+      captureCurrentAnswer();
+      const { list, idx, answers, status } = window.state.cbt;
+      status[idx] = answers[idx] ? 'answered' : 'not_answered';
+      window.state.cbt.idx = (idx + 1) % list.length;
+      renderCbtQuestion();
+    };
+
+    window.cbtMarkReview = () => {
+      captureCurrentAnswer();
+      const { list, idx, status } = window.state.cbt;
+      status[idx] = 'review';
+      window.state.cbt.idx = (idx + 1) % list.length;
+      renderCbtQuestion();
+    };
+
+    window.cbtClear = () => {
+      const { idx, answers, status } = window.state.cbt;
+      delete answers[idx];
+      status[idx] = 'not_answered';
+      renderCbtQuestion();
+    };
+
+    window.submitMock = async () => {
+      captureCurrentAnswer();
+      clearInterval(window.state.cbt.timerId);
+      const { list, answers } = window.state.cbt;
+      let score = 0, correct = 0, wrong = 0;
+      const mistakes = [];
+      list.forEach((q, i) => {
+        const ans = answers[i];
         if (!ans) return;
-        score += (ans === q.answer) ? 4 : -1;
+        if (String(ans).trim().toLowerCase() === String(q.answer).trim().toLowerCase()) {
+          score += 4; correct++;
+        } else {
+          wrong++;
+          if (q.type !== 'NUM') score -= 1;
+          mistakes.push({ chapter: q.chapter, question: q.question, chosen: ans, correct: q.answer });
+        }
       });
-      alert(`Test Submitted! Your NTA Score: ${score} / ${window.state.questions.length * 4}`);
+      const resBox = document.getElementById('cbt-result-box');
+      resBox.classList.remove('hidden');
+      resBox.innerHTML = `<div class="font-bold text-indigo-400">Score: ${score} / ${list.length * 4}</div><div>Correct: ${correct} | Wrong: ${wrong}</div>`;
+      if (window.state.user && mistakes.length) {
+        try {
+          await addDoc(collection(db, "error_logs"), { uid: window.state.user.uid, date: new Date().toISOString(), score, mistakes });
+          resBox.innerHTML += `<div class="text-emerald-400 pt-1">Saved ${mistakes.length} mistakes to your Error Log!</div>`;
+        } catch (e) {}
+      }
+    };
+
+    window.downloadSampleExcel = () => {
+      const wb = XLSX.utils.book_new();
+      const qData = [
+        { exam: 'JEE', subject: 'Mathematics', chapter: 'Conic Sections', type: 'MCQ', question: 'Find the eccentricity of the ellipse $\\frac{x^2}{25} + \\frac{y^2}{16} = 1$.', optionA: '3/5', optionB: '4/5', optionC: '3/4', optionD: '2/5', answer: 'A', explanation: '$e = \\sqrt{1 - b^2/a^2} = \\sqrt{1 - 16/25} = 3/5$.' },
+        { exam: 'JEE', subject: 'Chemistry', chapter: 'Chemical Bonding', type: 'NUM', question: 'How many lone pairs are present on the central Xenon atom in $XeF_4$?', optionA: '', optionB: '', optionC: '', optionD: '', answer: '2', explanation: 'Xe has 8 valence electrons; 4 form bonds with F, leaving 4 electrons = 2 lone pairs.' },
+        { exam: 'NEET', subject: 'Biology', chapter: 'Human Physiology', type: 'MCQ', question: 'Which pacemaker initiates the rhythmic contractile activity of the human heart?', optionA: 'AV Node', optionB: 'SA Node', optionC: 'Bundle of His', optionD: 'Purkinje Fibres', answer: 'B', explanation: 'The Sino-Atrial (SA) node generates the maximum action potentials (70-75/min).' }
+      ];
+      const nData = [
+        { chapter: 'Conic Sections', layer1: '1. Standard Ellipse: $$\\frac{x^2}{a^2} + \\frac{y^2}{b^2} = 1$$ with eccentricity $e = \\sqrt{1 - b^2/a^2}$.', layer2: '• Always check whether $a > b$ or $b > a$ before applying the eccentricity formula!' },
+        { chapter: 'Human Physiology', layer1: '1. Cardiac Output = Stroke Volume $\\times$ Heart Rate ($70\\text{ mL} \\times 72 \\approx 5040\\text{ mL}$).', layer2: '• NCERT Line: SAN is located in the right upper corner of the right atrium.' }
+      ];
+      XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(qData), 'Questions');
+      XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(nData), 'Notes');
+      XLSX.writeFile(wb, 'RankMax_Sample_Template.xlsx');
     };
 
     window.uploadExcelToFirebase = async () => {
       const file = document.getElementById('excel-input').files.item(0);
       const status = document.getElementById('upload-status');
       if (!file) return alert("Please select an .xlsx file first.");
-      status.textContent = "Reading Excel file...";
+      status.textContent = "Reading Excel workbook...";
       const data = await file.arrayBuffer();
       const workbook = XLSX.read(data);
-      const rows = XLSX.utils.sheet_to_json(workbook.Sheets[workbook.SheetNames.at(0)]);
-      status.textContent = `Uploading ${rows.length} questions to Firestore...`;
-      for (const row of rows) {
+      const qRows = XLSX.utils.sheet_to_json(workbook.Sheets['Questions'] || workbook.Sheets[workbook.SheetNames.at(0)]);
+      const nRows = workbook.Sheets['Notes'] ? XLSX.utils.sheet_to_json(workbook.Sheets['Notes']) : [];
+      status.textContent = `Uploading ${qRows.length} questions & ${nRows.length} chapter notes...`;
+      for (const row of qRows) {
         await addDoc(collection(db, "questions"), row);
         window.state.questions.push(row);
       }
-      status.textContent = `Success! Uploaded ${rows.length} questions to Firebase.`;
+      for (const note of nRows) {
+        await addDoc(collection(db, "notes"), note);
+        window.state.notes[note.chapter] = note;
+      }
+      status.textContent = `Done! Uploaded ${qRows.length} questions and ${nRows.length} chapter notes to Firebase.`;
     };
 
     try {
-      const snap = await getDocs(collection(db, "questions"));
-      snap.forEach(doc => window.state.questions.push(doc.data()));
-    } catch (e) {
-      console.log("Firestore read note:", e.message);
-    }
+      const qSnap = await getDocs(collection(db, "questions"));
+      qSnap.forEach(doc => window.state.questions.push(doc.data()));
+      const nSnap = await getDocs(collection(db, "notes"));
+      nSnap.forEach(doc => { const d = doc.data(); window.state.notes[d.chapter] = d; });
+
+    } catch (e) { console.log("Firestore read note:", e.message); }
 
     setExamMode('JEE');
+
   </script>
 </body>
 </html>
