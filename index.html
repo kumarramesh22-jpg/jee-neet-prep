@@ -17,7 +17,7 @@
       l.href = parts.join('/');
       document.head.appendChild(l);
     };
-    addScript(['https:/', '://tailwindcss.com']);
+    addScript(['https:/', 'cdn.tailwindcss.com']);
     addCss(['https:/', 'cdn.jsdelivr.net', 'npm', 'katex@0.16.11', 'dist', 'katex.min.css']);
     addScript(['https:/', 'cdn.jsdelivr.net', 'npm', 'katex@0.16.11', 'dist', 'katex.min.js']);
     addScript(['https:/', 'cdn.jsdelivr.net', 'npm', 'katex@0.16.11', 'dist', 'contrib', 'auto-render.min.js']);
@@ -115,7 +115,7 @@
   </main>
 
   <script type="module">
-    const fbBase = ['https:/', '://gstatic.com', 'firebasejs', '11.0.1'].join('/');
+    const fbBase = ['https:/', 'www.gstatic.com', 'firebasejs', '11.0.1'].join('/');
     const { initializeApp } = await import(`${fbBase}/firebase-app.js`);
     const { getAuth, signInWithPopup, GoogleAuthProvider, signOut, onAuthStateChanged } = await import(`${fbBase}/firebase-auth.js`);
     const { getFirestore, collection, addDoc, getDocs } = await import(`${fbBase}/firebase-firestore.js`);
@@ -125,7 +125,7 @@
     // ==========================================
     const firebaseConfig = {
       apiKey: "AIzaSyDZsc1gnEiEvc1-KTsLarCg_h5CIcQrsQc",
-      authDomain: "://firebaseapp.com",
+      authDomain: "jee-neet-prep.firebaseapp.com",
       projectId: "jee-neet-prep",
       storageBucket: "jee-neet-prep.firebasestorage.app",
       messagingSenderId: "651476089256",
