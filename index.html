@@ -4,11 +4,25 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>RankMax — IIT-JEE & NEET Prep Engine</title>
-  <script src="https://tailwindcss.com"></script>
-  <link rel="stylesheet" href="https://jsdelivr.net">
-  <script defer src="https://jsdelivr.net"></script>
-  <script defer src="https://jsdelivr.net"></script>
-  <script src="https://jsdelivr.net"></script>
+  <script>
+    // Load Tailwind, KaTeX & SheetJS safely without URL truncation
+    const addScript = (parts) => {
+      const s = document.createElement('script');
+      s.src = parts.join('/');
+      document.head.appendChild(s);
+    };
+    const addCss = (parts) => {
+      const l = document.createElement('link');
+      l.rel = 'stylesheet';
+      l.href = parts.join('/');
+      document.head.appendChild(l);
+    };
+    addScript(['https:/', '://tailwindcss.com']);
+    addCss(['https:/', 'cdn.jsdelivr.net', 'npm', 'katex@0.16.11', 'dist', 'katex.min.css']);
+    addScript(['https:/', 'cdn.jsdelivr.net', 'npm', 'katex@0.16.11', 'dist', 'katex.min.js']);
+    addScript(['https:/', 'cdn.jsdelivr.net', 'npm', 'katex@0.16.11', 'dist', 'contrib', 'auto-render.min.js']);
+    addScript(['https:/', 'cdn.jsdelivr.net', 'npm', 'xlsx@0.18.5', 'dist', 'xlsx.full.min.js']);
+  </script>
   <style>
     body { background-color: #090d16; color: #f1f5f9; font-family: system-ui, -apple-system, sans-serif; }
   </style>
@@ -16,13 +30,13 @@
 <body class="min-h-screen flex flex-col">
 
   <!-- Top Navbar -->
-  <header class="border-b border-slate-800 bg-slate-900/80 backdrop-blur sticky top-0 z-30">
-    <div class="max-w-7xl mx-auto px-4 h-16 flex items-center justify-between">
+  <header class="border-b border-slate-800 bg-slate-900/90 sticky top-0 z-30">
+    <div class="max-w-7xl mx-auto px-4 h-16 flex items-center justify-between gap-2">
       <div class="flex items-center gap-3">
         <div class="w-9 h-9 rounded-lg bg-indigo-600 flex items-center justify-center font-bold text-white text-lg">R</div>
         <div>
           <span class="font-bold text-lg tracking-tight text-white">RankMax</span>
-          <span class="ml-2 text-xs px-2 py-0.5 rounded bg-indigo-500/20 text-indigo-300 border border-indigo-500/30">BETA</span>
+          <span class="ml-2 text-xs px-2 py-0.5 rounded bg-indigo-500/20 text-indigo-300 border border-indigo-500/30">JEE & NEET</span>
         </div>
       </div>
 
@@ -34,10 +48,10 @@
 
       <!-- Navigation & Auth -->
       <div class="flex items-center gap-3">
-        <button onclick="switchTab('study')" class="text-sm text-slate-300 hover:text-white px-2">Learn & PYQs</button>
-        <button onclick="switchTab('cbt')" class="text-sm text-slate-300 hover:text-white px-2">NTA Mock Test</button>
-        <button onclick="switchTab('admin')" class="text-sm text-amber-400 hover:text-amber-300 px-2">+ Upload Excel</button>
-        <button id="auth-btn" onclick="handleAuth()" class="bg-emerald-600 hover:bg-emerald-500 text-white text-sm font-medium px-4 py-1.5 rounded-lg transition">Sign In</button>
+        <button id="nav-study" onclick="switchTab('study')" class="text-sm font-medium text-white bg-slate-800 px-3 py-1.5 rounded-lg">Learn & PYQs</button>
+        <button id="nav-cbt" onclick="switchTab('cbt')" class="text-sm font-medium text-slate-300 hover:text-white px-3 py-1.5 rounded-lg">NTA Mock Test</button>
+        <button id="nav-admin" onclick="switchTab('admin')" class="text-sm font-medium text-amber-400 hover:text-amber-300 px-3 py-1.5 rounded-lg">+ Upload Excel</button>
+        <button id="auth-btn" onclick="handleAuth()" class="bg-emerald-600 hover:bg-emerald-500 text-white text-sm font-medium px-4 py-1.5 rounded-lg transition">Sign In with Google</button>
       </div>
     </div>
   </header>
@@ -75,12 +89,15 @@
       <div class="bg-slate-900 border border-slate-800 rounded-xl p-6">
         <div class="flex justify-between items-center border-b border-slate-800 pb-4 mb-6">
           <div>
-            <span class="text-xs uppercase tracking-wider text-indigo-400 font-semibold">NTA Computer-Based Test Simulation</span>
-            <h2 class="text-xl font-bold text-white" id="cbt-title">JEE Main Full Syllabus Mini-Mock</h2>
+            <span class="text-xs uppercase tracking-wider text-indigo-400 font-semibold">NTA Computer-Based Test Simulation (+4 / -1 Marking)</span>
+            <h2 class="text-xl font-bold text-white" id="cbt-title">Live Practice Mock</h2>
           </div>
-          <div class="bg-slate-950 border border-slate-700 px-4 py-2 rounded-lg font-mono text-lg text-amber-400" id="cbt-timer">03:00:00</div>
+          <div class="flex items-center gap-3">
+            <div class="bg-slate-950 border border-slate-700 px-4 py-2 rounded-lg font-mono text-lg text-amber-400" id="cbt-timer">01:00:00</div>
+            <button onclick="submitMock()" class="bg-rose-600 hover:bg-rose-500 text-white text-sm font-semibold px-4 py-2 rounded-lg">Submit Test</button>
+          </div>
         </div>
-        <div id="cbt-question-area" class="text-slate-300">Upload questions via "+ Upload Excel" to start your live NTA mock test!</div>
+        <div id="cbt-question-area" class="space-y-6"></div>
       </div>
     </section>
 
@@ -88,7 +105,7 @@
     <section id="view-admin" class="hidden">
       <div class="max-w-2xl mx-auto bg-slate-900 border border-slate-800 rounded-xl p-6 space-y-4">
         <h2 class="text-xl font-bold text-white">Bulk Upload Questions from Excel (.xlsx)</h2>
-        <p class="text-sm text-slate-400">Upload an Excel sheet with columns: <code class="text-indigo-300">exam, subject, chapter, type, question, optionA, optionB, optionC, optionD, answer, explanation</code></p>
+        <p class="text-sm text-slate-400">Columns required: <code class="text-indigo-300">exam, subject, chapter, question, optionA, optionB, optionC, optionD, answer, explanation</code></p>
         <input type="file" id="excel-input" accept=".xlsx, .xls" class="block w-full text-sm text-slate-300 file:mr-4 file:py-2 file:px-4 file:rounded-lg file:border-0 file:bg-indigo-600 file:text-white hover:file:bg-indigo-500" />
         <button onclick="uploadExcelToFirebase()" class="w-full bg-emerald-600 hover:bg-emerald-500 text-white font-semibold py-2.5 rounded-lg transition">Upload Questions to Firestore</button>
         <p id="upload-status" class="text-sm text-amber-400"></p>
@@ -97,24 +114,23 @@
 
   </main>
 
-  <!-- Firebase SDKs & App Logic -->
   <script type="module">
-      import { initializeApp } from "https://gstatic.com";
-    import { getAuth, signInWithPopup, GoogleAuthProvider, signOut, onAuthStateChanged } from "https://gstatic.com";
-    import { getFirestore, collection, addDoc } from "https://gstatic.com";
+    const fbBase = ['https:/', '://gstatic.com', 'firebasejs', '11.0.1'].join('/');
+    const { initializeApp } = await import(`${fbBase}/firebase-app.js`);
+    const { getAuth, signInWithPopup, GoogleAuthProvider, signOut, onAuthStateChanged } = await import(`${fbBase}/firebase-auth.js`);
+    const { getFirestore, collection, addDoc, getDocs } = await import(`${fbBase}/firebase-firestore.js`);
 
     // ==========================================
-    // PASTE YOUR FIREBASE CONFIG OBJECT BELOW
+    // PASTE YOUR API KEY ON THE LINE BELOW
     // ==========================================
     const firebaseConfig = {
-    apiKey: "AIzaSyDZsc1gnEiEvc1-KTsLarCg_h5CIcQrsQc",
-     authDomain: "jee-neet-prep.firebaseapp.com",
+      apiKey: "AIzaSyDZsc1gnEiEvc1-KTsLarCg_h5CIcQrsQc",
+      authDomain: "://firebaseapp.com",
       projectId: "jee-neet-prep",
       storageBucket: "jee-neet-prep.firebasestorage.app",
       messagingSenderId: "651476089256",
       appId: "1:651476089256:web:b618cd38fa4e7951a6059d"
     };
-
 
     const app = initializeApp(firebaseConfig);
     const auth = getAuth(app);
@@ -126,7 +142,22 @@
       subject: 'Physics',
       chapter: 'Rotational Motion',
       layer: 1,
-      user: null
+      user: null,
+      questions: [
+        {
+          exam: 'JEE',
+          subject: 'Physics',
+          chapter: 'Rotational Motion',
+          question: 'A solid sphere and a hollow cylinder of the same mass and radius roll down an inclined plane without slipping. Which reaches the bottom first?',
+          optionA: 'Solid Sphere',
+          optionB: 'Hollow Cylinder',
+          optionC: 'Both reach together',
+          optionD: 'Depends on inclination angle',
+          answer: 'A',
+          explanation: 'Acceleration is $a = \\frac{g \\sin\\theta}{1 + k^2/R^2}$. Solid sphere has smaller $k^2/R^2 = 2/5$, so higher acceleration.'
+        }
+      ],
+      answers: {}
     };
 
     const SYLLABUS = {
@@ -151,31 +182,24 @@
       2: `<div class="p-4 bg-slate-950 rounded-lg border border-amber-500/30">
             <h4 class="font-semibold text-amber-400 mb-2">Common Exam Traps (JEE / NEET)</h4>
             <ul class="list-disc pl-5 space-y-2 text-sm">
-              <li><strong>Pure Rolling Friction:</strong> Static friction does <em>zero</em> net work during pure rolling on a stationary surface—do not subtract friction work in energy conservation!</li>
-              <li><strong>Axis Shift:</strong> Always check if the axis passes through the Center of Mass before applying $I = I_{cm} + Md^2$.</li>
+              <li><strong>Pure Rolling Friction:</strong> Static friction does <em>zero</em> net work during pure rolling on a stationary surface.</li>
+              <li><strong>Axis Shift:</strong> Always ensure one axis passes through the Center of Mass before applying $I = I_{cm} + Md^2$.</li>
             </ul>
-          </div>`,
-      3: `<div class="p-4 bg-slate-950 rounded-lg border border-emerald-500/30">
-            <span class="text-xs bg-emerald-500/20 text-emerald-300 px-2 py-0.5 rounded">PYQ Drill</span>
-            <p class="mt-2 font-medium text-white">A solid sphere and a hollow cylinder of the same mass and radius roll down an inclined plane without slipping. Which reaches the bottom first?</p>
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-2 mt-3 text-sm">
-              <button onclick="alert('Correct! Solid sphere has smaller k^2/R^2 (2/5 vs 1), so higher acceleration.')" class="p-2.5 text-left rounded bg-slate-900 hover:bg-indigo-600/30 border border-slate-700">A) Solid Sphere</button>
-              <button onclick="alert('Incorrect. Check acceleration formula a = g sinθ / (1 + k²/R²)')" class="p-2.5 text-left rounded bg-slate-900 hover:bg-indigo-600/30 border border-slate-700">B) Hollow Cylinder</button>
-            </div>
           </div>`
     };
 
-        onAuthStateChanged(auth, (user) => {
+    onAuthStateChanged(auth, (user) => {
       window.state.user = user;
       const btn = document.getElementById('auth-btn');
       btn.textContent = user ? `Logout (${user.displayName.split(' ').at(0)})` : 'Sign In with Google';
     });
 
     window.handleAuth = async () => {
-      if (window.state.user) {
-        await signOut(auth);
-      } else {
-        await signInWithPopup(auth, provider);
+      try {
+        if (window.state.user) await signOut(auth);
+        else await signInWithPopup(auth, provider);
+      } catch (e) {
+        alert("Sign-in error: " + e.message);
       }
     };
 
@@ -183,8 +207,7 @@
       window.state.exam = mode;
       document.getElementById('btn-jee').className = mode === 'JEE' ? 'px-4 py-1.5 rounded-lg text-sm font-semibold bg-indigo-600 text-white transition' : 'px-4 py-1.5 rounded-lg text-sm font-semibold text-slate-400 hover:text-white transition';
       document.getElementById('btn-neet').className = mode === 'NEET' ? 'px-4 py-1.5 rounded-lg text-sm font-semibold bg-emerald-600 text-white transition' : 'px-4 py-1.5 rounded-lg text-sm font-semibold text-slate-400 hover:text-white transition';
-      const firstSub = Object.keys(SYLLABUS[mode]).at(0);
-      window.setSubject(firstSub);
+      window.setSubject(Object.keys(SYLLABUS[mode]).at(0));
     };
 
     window.setSubject = (sub) => {
@@ -212,16 +235,69 @@
         document.getElementById(`layer-btn-${n}`).className = n === num ? 'px-3 py-1.5 rounded-lg text-xs font-semibold bg-indigo-600 text-white' : 'px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-800 text-slate-300';
       }
       const container = document.getElementById('layer-content');
-      container.innerHTML = SAMPLE_CONTENT[num];
+      if (num === 3) {
+        const filtered = window.state.questions.filter(q => q.chapter === window.state.chapter);
+        const list = filtered.length ? filtered : window.state.questions;
+        container.innerHTML = list.map((q, idx) => `
+          <div class="p-4 bg-slate-950 rounded-lg border border-emerald-500/30 space-y-3">
+            <span class="text-xs bg-emerald-500/20 text-emerald-300 px-2 py-0.5 rounded">Q${idx + 1} • ${q.subject}</span>
+            <p class="font-medium text-white">${q.question}</p>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-2 text-sm">
+              ${['A','B','C','D'].map(opt => `
+                <button onclick="checkDrill('${opt}', '${q.answer}', this)" class="p-2.5 text-left rounded bg-slate-900 hover:bg-indigo-600/30 border border-slate-700">${opt}) ${q['option' + opt]}</button>
+              `).join('')}
+            </div>
+            <p class="hidden text-xs text-amber-300 pt-2 border-t border-slate-800 exp-box">${q.explanation || ''}</p>
+          </div>
+        `).join('');
+      } else {
+        container.innerHTML = SAMPLE_CONTENT[num];
+      }
       if (window.renderMathInElement) {
         renderMathInElement(container, { delimiters: [{left: '$$', right: '$$', display: true}, {left: '$', right: '$', display: false}] });
       }
     };
 
+    window.checkDrill = (chosen, correct, btn) => {
+      const card = btn.parentElement.parentElement;
+      card.querySelector('.exp-box').classList.remove('hidden');
+      btn.classList.add(chosen === correct ? 'border-emerald-500' : 'border-rose-500');
+    };
+
     window.switchTab = (tab) => {
       for (const t of Array.of('study', 'cbt', 'admin')) {
         document.getElementById(`view-${t}`).classList.toggle('hidden', t !== tab);
+        document.getElementById(`nav-${t}`).className = t === tab ? 'text-sm font-medium text-white bg-slate-800 px-3 py-1.5 rounded-lg' : 'text-sm font-medium text-slate-300 hover:text-white px-3 py-1.5 rounded-lg';
       }
+      if (tab === 'cbt') renderMock();
+    };
+
+    function renderMock() {
+      const area = document.getElementById('cbt-question-area');
+      area.innerHTML = window.state.questions.map((q, i) => `
+        <div class="p-4 bg-slate-950 rounded-xl border border-slate-800 space-y-3">
+          <div class="text-xs text-slate-400">Question ${i + 1} (${q.exam} • ${q.subject})</div>
+          <p class="text-white font-medium">${q.question}</p>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-2 text-sm">
+            ${['A','B','C','D'].map(opt => `
+              <label class="flex items-center gap-2 p-2.5 rounded bg-slate-900 border border-slate-700 cursor-pointer">
+                <input type="radio" name="q-${i}" onchange="window.state.answers[${i}]='${opt}'" />
+                <span>${opt}) ${q['option' + opt]}</span>
+              </label>
+            `).join('')}
+          </div>
+        </div>
+      `).join('');
+    }
+
+    window.submitMock = () => {
+      let score = 0;
+      window.state.questions.forEach((q, i) => {
+        const ans = window.state.answers[i];
+        if (!ans) return;
+        score += (ans === q.answer) ? 4 : -1;
+      });
+      alert(`Test Submitted! Your NTA Score: ${score} / ${window.state.questions.length * 4}`);
     };
 
     window.uploadExcelToFirebase = async () => {
@@ -231,17 +307,23 @@
       status.textContent = "Reading Excel file...";
       const data = await file.arrayBuffer();
       const workbook = XLSX.read(data);
-      const firstSheetName = workbook.SheetNames.at(0);
-      const rows = XLSX.utils.sheet_to_json(workbook.Sheets[firstSheetName]);
+      const rows = XLSX.utils.sheet_to_json(workbook.Sheets[workbook.SheetNames.at(0)]);
       status.textContent = `Uploading ${rows.length} questions to Firestore...`;
       for (const row of rows) {
         await addDoc(collection(db, "questions"), row);
+        window.state.questions.push(row);
       }
       status.textContent = `Success! Uploaded ${rows.length} questions to Firebase.`;
     };
+
+    try {
+      const snap = await getDocs(collection(db, "questions"));
+      snap.forEach(doc => window.state.questions.push(doc.data()));
+    } catch (e) {
+      console.log("Firestore read note:", e.message);
+    }
 
     setExamMode('JEE');
   </script>
 </body>
 </html>
-
