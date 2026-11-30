@@ -1,0 +1,15 @@
+{
+  "name": "MathsMax — IIT-JEE & NEET Prep",
+  "short_name": "MathsMax",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#090d16",
+  "theme_color": "#090d16",
+  "icons": [
+    {
+      "src": "/logo.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
