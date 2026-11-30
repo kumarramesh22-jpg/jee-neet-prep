@@ -237,6 +237,8 @@ const ADMIN_EMAIL = "kumarramesh22@gmail.com";
   btn.textContent = user ? `Logout (${user.displayName.split(' ').at(0)})` : 'Sign In with Google';
   const adminBtn = document.getElementById('nav-admin');
   adminBtn.classList.toggle('hidden', !user || user.email !== ADMIN_EMAIL);
+     if (!document.getElementById('view-mistakes').classList.contains('hidden')) loadMistakes();
+
 });
 
 
