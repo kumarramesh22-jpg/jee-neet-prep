@@ -269,7 +269,7 @@ window.CHEMISTRY_DATA = {
           • <strong>Stephen Reaction:</strong> $\text{RCN} \\xrightarrow{\text{SnCl}_2/\text{HCl},\ \text{H}_3\text{O}^+} \text{RCHO}$ (or use $\text{DIBAL-H}$).<br>
           • <strong>Clemmensen vs Wolff-Kishner Reduction ($>\text{C=O} \to -\text{CH}_2-$):</strong> Clemmensen ($\text{Zn-Hg / conc. HCl}$, acid-sensitive groups avoided) vs Wolff-Kishner ($\text{NH}_2\text{NH}_2 / \text{KOH}$, base-sensitive groups avoided).</p>
           <p><strong>2. Aldol, Cannizzaro & Haloform Tests:</strong><br>
-          • <strong>Aldol Condensation:</strong> Requires $\alpha$-hydrogen + dilute $\text{NaOH} \to \beta$-hydroxy aldehyde/ketone $\xrightarrow{\Delta} \alpha,\beta$-unsaturated carbonyl.<br>
+          • <strong>Aldol Condensation:</strong> Requires $\alpha$-hydrogen + dilute $\text{NaOH} \to \beta$-hydroxy aldehyde/ketone $\\xrightarrow{\Delta} \alpha,\beta$-unsaturated carbonyl.<br>
           • <strong>Cannizzaro Reaction:</strong> Aldehydes with NO $\alpha$-hydrogen ($\text{HCHO}, \text{C}_6\text{H}_5\text{CHO}, (\text{CH}_3)_3\text{CCHO}$) + conc. $\text{NaOH} \to$ Alcohol + Carboxylate salt.<br>
           • <strong>Iodoform Test ($\text{I}_2 / \text{NaOH} \to \text{CHI}_3$ yellow ppt):</strong> Positive for $\text{CH}_3\text{CO}-$ group and $\text{CH}_3\text{CH(OH)}-$ secondary alcohols (plus ethanol & acetaldehyde).</p>
         </div>
