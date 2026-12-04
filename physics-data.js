@@ -43,27 +43,145 @@ window.PHYSICS_DATA = {
       layer2: '• Inside a long current-carrying solenoid, the magnetic field is uniform and parallel to its axis ($B = \\mu_0 n I$).' },
 
     // CLASS 11 PHYSICS (7 Chapters)
+       // ========================================================
+    // CLASS 11 IIT-JEE & NEET PHYSICS — DEEP MASTERY MODULE
+    // ========================================================
     { classLevel: 11, board: 'ALL', chapter: 'Units & Kinematics', videoUrl: '',
-      layer1: '1. Projectile Motion: $T = \\frac{2u\\sin\\theta}{g}$, $H = \\frac{u^2\\sin^2\\theta}{2g}$, $R = \\frac{u^2\\sin 2\\theta}{g}$.<br>2. Centripetal Acceleration: $a_c = \\frac{v^2}{r} = \\omega^2 r$.',
-      layer2: '• Range $R$ is identical for complementary angles $\\theta$ and $(90^\\circ - \\theta)$, and maximum at $\\theta = 45^\\circ$.' },
+      layer1: `
+        <div class="space-y-3">
+          <p><strong>1. Dimensional Analysis & Error Propagation (JEE/NEET Guaranteed Question):</strong><br>
+          • If $Z = \\frac{A^p B^q}{C^r}$, maximum fractional error: $$\\frac{\\Delta Z}{Z} = p\\frac{\\Delta A}{A} + q\\frac{\\Delta B}{B} + r\\frac{\\Delta C}{C}$$<br>
+          • Vernier Callipers: $\\text{LC} = 1\\text{ MSD} - 1\\text{ VSD}$; &nbsp;Screw Gauge: $\\text{LC} = \\frac{\\text{Pitch}}{\\text{Total Circular Scale Divisions}}$.</p>
+          <p><strong>2. Projectile Motion on Horizontal & Inclined Planes:</strong><br>
+          • Time of flight $T = \\frac{2u\\sin\\theta}{g}$, Max Height $H = \\frac{u^2\\sin^2\\theta}{2g}$, Horizontal Range $R = \\frac{u^2\\sin 2\\theta}{g}$.<br>
+          • Equation of Trajectory: $$y = x\\tan\\theta - \\frac{gx^2}{2u^2\\cos^2\\theta} = x\\tan\\theta\\left(1 - \\frac{x}{R}\\right)$$<br>
+          • Range up an inclined plane of angle $\\beta$: $R = \\frac{u^2}{g\\cos^2\\beta}[\\sin(2\\theta - \\beta) - \\sin\\beta]$.</p>
+          <p><strong>3. River-Boat & Rain-Man Relative Velocity:</strong><br>
+          • Shortest time to cross river of width $d$: $t_{\\min} = \\frac{d}{v_{br}}$ (swim perpendicular to bank).<br>
+          • Shortest path (zero drift): $\\sin\\theta = \\frac{v_r}{v_{br}}$ upstream (possible only if $v_{br} > v_r$).</p>
+        </div>
+      `,
+      layer2: `
+        <ul class="list-disc pl-5 space-y-1.5">
+          <li><strong>Range-Height Ratio Shortcut:</strong> $\\frac{R}{H} = 4\\cot\\theta$ (at $\\theta = 45^\\circ$, $R = 4H$).</li>
+          <li><strong>Free-Fall Distance Ratio:</strong> A body dropped from rest covers distances in successive equal time intervals in the ratio $1 : 3 : 5 : 7 \\dots$ (Galileo’s Law of Odd Numbers).</li>
+        </ul>
+      `
+    },
     { classLevel: 11, board: 'ALL', chapter: 'Kinematics', videoUrl: '',
-      layer1: '1. Relative Velocity: $\\vec{v}_{AB} = \\vec{v}_A - \\vec{v}_B$.<br>2. Distance covered in $n^{\\text{th}}$ second: $s_n = u + \\frac{a}{2}(2n - 1)$.',
-      layer2: '• At the highest point of oblique projectile motion, vertical velocity $v_y = 0$, while horizontal velocity remains $u\\cos\\theta$.' },
+      layer1: `
+        <div class="space-y-3">
+          <p><strong>1. Calculus Form of 1D Motion (Variable Acceleration):</strong><br>
+          • $v = \\frac{dx}{dt}$, &nbsp;$a = \\frac{dv}{dt} = \\frac{d^2x}{dt^2} = v\\frac{dv}{dx}$.<br>
+          • Displacement $\\Delta x = \\int_{t_1}^{t_2} v\\,dt$; &nbsp;Distance $= \\int_{t_1}^{t_2} |v|\\,dt$ (split integral where $v = 0$!).</p>
+          <p><strong>2. Uniform Circular Motion Kinematics:</strong><br>
+          • Linear speed $v = \\omega r$; Centripetal acceleration $a_c = \\frac{v^2}{r} = \\omega^2 r$ (directed radially inward).<br>
+          • Tangential acceleration $a_t = \\frac{dv}{dt} = \\alpha r$; Net acceleration $a_{\\text{net}} = \\sqrt{a_c^2 + a_t^2}$.</p>
+        </div>
+      `,
+      layer2: `
+        <ul class="list-disc pl-5 space-y-1.5">
+          <li><strong>Average Speed Shortcuts:</strong> Equal distances at $v_1, v_2 \\implies v_{\\text{avg}} = \\frac{2v_1v_2}{v_1+v_2}$ (Harmonic Mean); Equal times at $v_1, v_2 \\implies v_{\\text{avg}} = \\frac{v_1+v_2}{2}$ (Arithmetic Mean).</li>
+        </ul>
+      `
+    },
     { classLevel: 11, board: 'ALL', chapter: 'Laws of Motion', videoUrl: '',
-      layer1: '1. $\\vec{F}_{\\text{net}} = m\\vec{a}$; Impulse $J = \\int F\\,dt = \\Delta p$.<br>2. Limiting Static Friction: $f_{s,\\max} = \\mu_s N$; Angle of repose $\\tan\\theta = \\mu_s$.',
-      layer2: '• Static friction is self-adjusting ($0 \\le f_s \\le \\mu_s N$)—only equals $\\mu_s N$ at the verge of sliding.' },
+      layer1: `
+        <div class="space-y-3">
+          <p><strong>1. Connected Bodies, Pulleys & Constrained Motion:</strong><br>
+          • Atwood Machine ($m_1 > m_2$): $a = \\left(\\frac{m_1 - m_2}{m_1 + m_2}\\right)g$, &nbsp;Tension $T = \\left(\\frac{2m_1m_2}{m_1 + m_2}\\right)g$.<br>
+          • Virtual Work Constraint Method: $\\sum \\vec{T}\\cdot\\vec{a} = 0$ and $\\sum \\vec{T}\\cdot\\vec{v} = 0$ for ideal massless strings.</p>
+          <p><strong>2. Friction & Angle of Repose:</strong><br>
+          • Limiting static friction $f_{s,\\max} = \\mu_s N$; Kinetic friction $f_k = \\mu_k N$ ($\\mu_k < \\mu_s$).<br>
+          • Angle of Friction $\\lambda$: $\\tan\\lambda = \\mu_s$; Angle of Repose $\\alpha = \\lambda = \\tan^{-1}(\\mu_s)$.</p>
+          <p><strong>3. Banking of Roads with Friction:</strong><br>
+          $$v_{\\max} = \\sqrt{Rg\\left(\\frac{\\tan\\theta + \\mu_s}{1 - \\mu_s\\tan\\theta}\\right)}$$ (without friction, ideal banking speed $v = \\sqrt{Rg\\tan\\theta}$).</p>
+        </div>
+      `,
+      layer2: `
+        <ul class="list-disc pl-5 space-y-1.5">
+          <li><strong>Spring Cut vs String Cut Trap:</strong> Tension in an inextensible string changes <em>instantaneously</em> when cut, whereas spring force $kx$ CANNOT change instantaneously!</li>
+          <li><strong>Pseudo Force Rule:</strong> In a non-inertial frame accelerating at $\\vec{a}_0$, apply pseudo force $\\vec{F}_p = -m\\vec{a}_0$ opposite to frame acceleration.</li>
+        </ul>
+      `
+    },
     { classLevel: 11, board: 'ALL', chapter: 'Work, Power & Energy', videoUrl: '',
-      layer1: '1. Work-Energy Theorem: $W_{\\text{all forces}} = \\Delta K = K_f - K_i$.<br>2. Spring Potential Energy: $U_s = \\frac{1}{2}kx^2$; Coefficient of Restitution: $e = \\frac{v_2 - v_1}{u_1 - u_2}$.',
-      layer2: '• In an elastic collision ($e = 1$), both momentum and kinetic energy are conserved; for equal masses, velocities exchange.' },
+      layer1: `
+        <div class="space-y-3">
+          <p><strong>1. Work-Energy Theorem & Conservative Forces:</strong><br>
+          • $W_{\\text{conservative}} + W_{\\text{non-conservative}} + W_{\\text{external}} = \\Delta K$.<br>
+          • For conservative forces: $F = -\\frac{dU}{dx}$; Stable equilibrium at $\\frac{dU}{dx} = 0$ and $\\frac{d^2U}{dx^2} > 0$.</p>
+          <p><strong>2. Vertical Circular Motion (Critical Speeds for Mass on String of Length $L$):</strong><br>
+          • Minimum speed at bottom to complete full circle: $v_{\\text{bottom}} = \\sqrt{5gL}$ (speed at top $= \\sqrt{gL}$, tension at top $= 0$).<br>
+          • Speed to just reach horizontal level: $v_{\\text{bottom}} = \\sqrt{2gL}$.</p>
+          <p><strong>3. Collisions in 1D & 2D:</strong><br>
+          • Coefficient of restitution $e = \\frac{v_2 - v_1}{u_1 - u_2}$ ($e = 1$ elastic, $0 < e < 1$ inelastic, $e = 0$ perfectly inelastic).</p>
+        </div>
+      `,
+      layer2: `
+        <ul class="list-disc pl-5 space-y-1.5">
+          <li><strong>Bouncing Ball Shortcut:</strong> Dropped from height $h_0$ on floor with restitution $e$: height after $n$ bounces $h_n = e^{2n}h_0$; total distance covered $= h_0\\left(\\frac{1 + e^2}{1 - e^2}\\right)$.</li>
+        </ul>
+      `
+    },
     { classLevel: 11, board: 'ALL', chapter: 'Rotational Motion', videoUrl: '',
-      layer1: '1. Moment of Inertia: $I = \\sum m_i r_i^2$; Parallel Axis: $I = I_{cm} + Md^2$; Perpendicular Axis: $I_z = I_x + I_y$.<br>2. Rolling KE: $K = \\frac{1}{2}mv_{cm}^2\\left(1 + \\frac{k^2}{R^2}\\right)$; Angular Momentum $L = I\\omega$.',
-      layer2: '• Static friction does zero net work during pure rolling on a stationary surface.' },
+      layer1: `
+        <div class="space-y-3">
+          <p><strong>1. Standard Moments of Inertia ($I = Mk^2$):</strong><br>
+          • Ring / Hollow Cylinder: $MR^2$ ($k^2/R^2 = 1$) &nbsp;|&nbsp; Disc / Solid Cylinder: $\\frac{1}{2}MR^2$ ($k^2/R^2 = \\frac{1}{2}$)<br>
+          • Hollow Sphere: $\\frac{2}{3}MR^2$ ($k^2/R^2 = \\frac{2}{3}$) &nbsp;|&nbsp; Solid Sphere: $\\frac{2}{5}MR^2$ ($k^2/R^2 = \\frac{2}{5}$)<br>
+          • Uniform Rod of length $L$: $\\frac{1}{12}ML^2$ (about center), $\\frac{1}{3}ML^2$ (about one end).</p>
+          <p><strong>2. Rolling Motion on an Inclined Plane (Angle $\\theta$):</strong><br>
+          • Linear acceleration: $$a = \\frac{g\\sin\\theta}{1 + k^2/R^2}$$<br>
+          • Minimum friction coefficient for pure rolling: $$\\mu_{\\min} = \\frac{\\tan\\theta}{1 + R^2/k^2}$$<br>
+          • Ratio of Rotational KE to Total KE: $\\frac{K_{\\text{rot}}}{K_{\\text{total}}} = \\frac{k^2/R^2}{1 + k^2/R^2}$.</p>
+        </div>
+      `,
+      layer2: `
+        <ul class="list-disc pl-5 space-y-1.5">
+          <li><strong>Race Down an Incline Order:</strong> Solid Sphere ($k^2/R^2=0.4$) reaches first, followed by Disc ($0.5$), Hollow Sphere ($0.67$), and Ring ($1.0$)—independent of mass and radius!</li>
+          <li><strong>Conservation of Angular Momentum:</strong> When net external torque $\\tau_{\\text{ext}} = 0$, $I_1\\omega_1 = I_2\\omega_2$.</li>
+        </ul>
+      `
+    },
     { classLevel: 11, board: 'ALL', chapter: 'Gravitation', videoUrl: '',
-      layer1: '1. Orbital Velocity: $v_o = \\sqrt{\\frac{GM}{r}}$; Escape Velocity: $v_e = \\sqrt{\\frac{2GM}{R}} = \\sqrt{2}\\,v_o$.<br>2. Kepler’s Third Law: $T^2 \\propto r^3$.',
-      layer2: '• Escape velocity ($11.2\\text{ km/s}$ on Earth) is completely independent of the mass and projection angle of the body.' },
-    { classLevel: 11, board: 'ALL', chapter: 'Thermodynamics', videoUrl: '',
-      layer1: '1. First Law: $\\Delta Q = \\Delta U + \\Delta W$, $\\Delta U = nC_V\\Delta T$.<br>2. Carnot Efficiency: $\\eta = 1 - \\frac{T_2}{T_1}$ (temperatures in Kelvin).',
-      layer2: '• Isothermal ($\\Delta T = 0 \\implies \\Delta U = 0$); Adiabatic ($\\Delta Q = 0 \\implies \\Delta U = -\\Delta W$).' },
+      layer1: `
+        <div class="space-y-3">
+          <p><strong>1. Variation of Acceleration Due to Gravity ($g$):</strong><br>
+          • At altitude $h$: $g_h = g\\left(1 + \\frac{h}{R}\\right)^{-2} \\approx g\\left(1 - \\frac{2h}{R}\\right)$ (for $h \\ll R$).<br>
+          • At depth $d$: $g_d = g\\left(1 - \\frac{d}{R}\\right)$ (at center $d = R \\implies g = 0$).<br>
+          • Due to Earth’s rotation at latitude $\\lambda$: $g\\prime = g - \\omega^2 R\\cos^2\\lambda$.</p>
+          <p><strong>2. Gravitational Potential, Escape & Orbital Velocity:</strong><br>
+          • Potential inside solid sphere ($r < R$): $V = -\\frac{GM}{2R^3}(3R^2 - r^2)$ (at center $V_c = \\frac{3}{2}V_{\\text{surface}}$).<br>
+          • Escape velocity $v_e = \\sqrt{\\frac{2GM}{R}} = \\sqrt{2gR}$; Orbital velocity $v_o = \\sqrt{\\frac{GM}{r}}$; Total satellite energy $E = -\\frac{GMm}{2r} = -K = \\frac{U}{2}$.</p>
+        </div>
+      `,
+      layer2: `
+        <ul class="list-disc pl-5 space-y-1.5">
+          <li><strong>Binding Energy:</strong> Energy required to free an orbiting satellite from Earth’s gravity is $+\\frac{GMm}{2r}$ (magnitude of total mechanical energy).</li>
+        </ul>
+      `
+    },
+       { classLevel: 11, board: 'ALL', chapter: 'Thermodynamics', videoUrl: '',
+      layer1: `
+        <div class="space-y-3">
+          <p><strong>1. Kinetic Theory & Degrees of Freedom ($f$):</strong><br>
+          • Monoatomic ($\\text{He, Ne}$): $f = 3$, $C_V = \\frac{3}{2}R$, $C_P = \\frac{5}{2}R$, $\\gamma = \\frac{5}{3} = 1.67$.<br>
+          • Diatomic ($\\text{O}_2, \\text{N}_2$): $f = 5$, $C_V = \\frac{5}{2}R$, $C_P = \\frac{7}{2}R$, $\\gamma = \\frac{7}{5} = 1.40$.<br>
+          • $v_{\\text{rms}} = \\sqrt{\\frac{3RT}{M}} > v_{\\text{avg}} = \\sqrt{\\frac{8RT}{\\pi M}} > v_{\\text{mp}} = \\sqrt{\\frac{2RT}{M}}$.</p>
+          <p><strong>2. Thermodynamic Processes & Work Done:</strong><br>
+          • Isobaric ($P=\\text{const}$): $W = P\\Delta V = nR\\Delta T$.<br>
+          • Isothermal ($T=\\text{const}$): $W = nRT\\ln\\left(\\frac{V_2}{V_1}\\right) = nRT\\ln\\left(\\frac{P_1}{P_2}\\right)$, $\\Delta U = 0$.<br>
+          • Adiabatic ($PV^\\gamma = \\text{const}$): $W = \\frac{P_1V_1 - P_2V_2}{\\gamma - 1} = \\frac{nR(T_1 - T_2)}{\\gamma - 1}$, $\\Delta Q = 0$.</p>
+        </div>
+      `,
+      layer2: `
+        <ul class="list-disc pl-5 space-y-1.5">
+          <li><strong>Slope Comparison on $P\\text{-}V$ Diagram:</strong> Adiabatic curve is always steeper than isothermal curve by a factor of $\\gamma$: $\\left(\\frac{dP}{dV}\\right)_{\\text{adiabatic}} = \\gamma \\left(\\frac{dP}{dV}\\right)_{\\text{isothermal}}$.</li>
+        </ul>
+      `
+    },
+
 
     // CLASS 12 PHYSICS (8 Chapters)
     { classLevel: 12, board: 'ALL', chapter: 'Electrostatics', videoUrl: '',
