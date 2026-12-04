@@ -289,7 +289,7 @@ window.CHEMISTRY_DATA = {
           • Aromatic Amines: Aliphatic amines $\gg \text{NH}_3 \gg$ Aniline (lone pair delocalized into benzene ring).</p>
           <p><strong>2. Hinsberg’s Reagent ($\text{C}_6\text{H}_5\text{SO}_2\text{Cl}$) & Diazonium Salts ($\text{ArN}_2^+\text{Cl}^-$):</strong><br>
           • $1^\circ$ amine $\to$ clear solution in $\text{KOH}$ (acidic $\text{N-H}$ hydrogen present); $2^\circ$ amine $\to$ insoluble precipitate in $\text{KOH}$; $3^\circ$ amine $\to$ no reaction.<br>
-          • Sandmeyer Reaction: $\text{ArN}_2^+\text{Cl}^- \xrightarrow{\text{Cu}_2\text{Cl}_2/\text{HCl}} \text{ArCl}$; Coupling with Phenol (pH 9–10) gives orange azo dye.</p>
+          • Sandmeyer Reaction: $\text{ArN}_2^+\text{Cl}^- \\xrightarrow{\text{Cu}_2\text{Cl}_2/\text{HCl}} \text{ArCl}$; Coupling with Phenol (pH 9–10) gives orange azo dye.</p>
         </div>
       `,
       layer2: `
