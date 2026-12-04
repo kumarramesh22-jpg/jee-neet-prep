@@ -165,31 +165,158 @@ window.CHEMISTRY_DATA = {
     },
 
     // CLASS 12 CHEMISTRY (7 Chapters)
+       // ==========================================================
+    // CLASS 12 IIT-JEE & NEET CHEMISTRY — DEEP MASTERY MODULE
+    // ==========================================================
     { classLevel: 12, board: 'ALL', chapter: 'Solutions', videoUrl: '',
-      layer1: '1. Raoult’s Law: $P_{\\text{total}} = P_A^0\\chi_A + P_B^0\\chi_B$.<br>2. Colligative Properties: $\\Delta T_b = i K_b m$, $\\Delta T_f = i K_f m$, $\\Pi = iCRT$.',
-      layer2: '• Azeotropes are constant-boiling mixtures that cannot be separated by fractional distillation.' },
+      layer1: `
+        <div class="space-y-3">
+          <p><strong>1. Raoult’s Law, Henry’s Law & Non-Ideal Solutions:</strong><br>
+          • Henry’s Law: $p = K_H \\chi_{\\text{gas}}$ (higher $K_H \\implies$ lower gas solubility; solubility decreases as temperature rises).<br>
+          • Raoult’s Law (Volatile Components): $P_{\\text{total}} = P_A^0\\chi_A + P_B^0\\chi_B$; Vapor phase mole fraction $y_A = \\frac{P_A}{P_{\\text{total}}}$.<br>
+          • Positive Deviation ($\\Delta H_{\\text{mix}} > 0,\\ \\Delta V_{\\text{mix}} > 0$, e.g., Ethanol + Water) forms Minimum-Boiling Azeotropes; Negative Deviation ($\\Delta H_{\\text{mix}} < 0,\\ \\Delta V_{\\text{mix}} < 0$, e.g., $\\text{HNO}_3$ + Water) forms Maximum-Boiling Azeotropes.</p>
+          <p><strong>2. Colligative Properties & van’t Hoff Factor ($i$):</strong><br>
+          • Relative Lowering of Vapor Pressure: $\\frac{P_A^0 - P_s}{P_A^0} = i\\chi_B$<br>
+          • Elevation in Boiling Point: $\\Delta T_b = i K_b m$ &nbsp;|&nbsp; Depression in Freezing Point: $\\Delta T_f = i K_f m$<br>
+          • Osmotic Pressure: $\\Pi = iCRT$ (best method for finding molar mass of polymers/proteins).</p>
+        </div>
+      `,
+      layer2: `
+        <ul class="list-disc pl-5 space-y-1.5">
+          <li><strong>Degree of Dissociation/Association Formula:</strong> Dissociation ($1 \\to n$ ions): $\\alpha = \\frac{i - 1}{n - 1}$; Association ($n \\to 1$): $\\alpha = \\frac{1 - i}{1 - 1/n}$.</li>
+        </ul>
+      `
+    },
     { classLevel: 12, board: 'ALL', chapter: 'Electrochemistry', videoUrl: '',
-      layer1: '1. Nernst Equation ($298\\text{ K}$): $E_{\\text{cell}} = E^\\circ_{\\text{cell}} - \\frac{0.0591}{n}\\log Q$.<br>2. Kohlrausch’s Law: $\\Lambda_m^\\circ = \\nu_+\\lambda_+^\\circ + \\nu_-\\lambda_-^\\circ$.',
-      layer2: '• On dilution, specific conductivity ($\\kappa$) decreases while molar conductivity ($\\Lambda_m$) increases.' },
+      layer1: `
+        <div class="space-y-3">
+          <p><strong>1. Nernst Equation, Equilibrium Constant & Gibbs Energy:</strong><br>
+          • $E^\\circ_{\\text{cell}} = E^\\circ_{\\text{cathode}} - E^\\circ_{\\text{anode}}$ (both in standard reduction potentials).<br>
+          • Nernst Equation ($298\\text{ K}$): $$E_{\\text{cell}} = E^\\circ_{\\text{cell}} - \\frac{0.0591}{n}\\log_{10} Q$$<br>
+          • At equilibrium ($E_{\\text{cell}} = 0$): $E^\\circ_{\\text{cell}} = \\frac{0.0591}{n}\\log_{10} K_c$; &nbsp;$\\Delta G^\\circ = -nFE^\\circ_{\\text{cell}}$.</p>
+          <p><strong>2. Conductance, Molar Conductivity & Faraday’s Laws:</strong><br>
+          • Conductivity $\\kappa = \\frac{1}{\\rho} = G\\cdot\\frac{l}{A}$ ($G^* = \\frac{l}{A}$ is Cell Constant); Molar Conductivity $\\Lambda_m = \\frac{\\kappa \\times 1000}{M}$.<br>
+          • Degree of Dissociation of Weak Electrolyte: $\\alpha = \\frac{\\Lambda_m}{\\Lambda_m^\\circ}$; $K_a = \\frac{C\\alpha^2}{1 - \\alpha}$.<br>
+          • Faraday’s First Law: $w = ZIt = \\frac{E_{\\text{eq}}}{96500}It$.</p>
+        </div>
+      `,
+      layer2: `
+        <ul class="list-disc pl-5 space-y-1.5">
+          <li><strong>Non-Additivity of $E^\\circ$ Trap:</strong> Standard electrode potentials ($E^\\circ$) are intensive properties and CANNOT be added/subtracted directly—always convert via $\\Delta G^\\circ = -nFE^\\circ$ ($n_3 E_3^\\circ = n_1 E_1^\\circ + n_2 E_2^\\circ$).</li>
+        </ul>
+      `
+    },
     { classLevel: 12, board: 'ALL', chapter: 'Chemical Kinetics', videoUrl: '',
-      layer1: '1. Zero Order: $k = \\frac{[R]_0 - [R]}{t}$, $t_{1/2} = \\frac{[R]_0}{2k}$.<br>2. First Order: $k = \\frac{2.303}{t}\\log\\frac{[R]_0}{[R]}$, $t_{1/2} = \\frac{0.693}{k}$ (independent of $[R]_0$).<br>3. Arrhenius Equation: $k = A e^{-E_a/RT}$.',
-      layer2: '• Half-life of a first-order reaction does NOT depend on initial concentration.' },
+      layer1: `
+        <div class="space-y-3">
+          <p><strong>1. Integrated Rate Laws & Half-Life Formulas:</strong><br>
+          • <strong>Zero Order:</strong> $[R] = [R]_0 - kt$, &nbsp;$t_{1/2} = \\frac{[R]_0}{2k}$, &nbsp;Units of $k$: $\\text{mol}\\cdot\\text{L}^{-1}\\text{s}^{-1}$.<br>
+          • <strong>First Order:</strong> $k = \\frac{2.303}{t}\\log_{10}\\frac{[R]_0}{[R]}$, &nbsp;$t_{1/2} = \\frac{0.693}{k}$, &nbsp;$t_{99.9\\%} = 10 \\times t_{1/2}$, &nbsp;Units of $k$: $\\text{s}^{-1}$.<br>
+          • General $n^{\\text{th}}$-Order Half-Life: $t_{1/2} \\propto [R]_0^{1 - n}$.</p>
+          <p><strong>2. Arrhenius Equation & Collision Theory:</strong><br>
+          • $k = A e^{-E_a / RT} \\implies \\log_{10}\\left(\\frac{k_2}{k_1}\\right) = \\frac{E_a}{2.303 R}\\left(\\frac{1}{T_1} - \\frac{1}{T_2}\\right)$.<br>
+          • $\\Delta H_{\\text{rxn}} = E_{a(\\text{forward})} - E_{a(\\text{backward})}$.</p>
+        </div>
+      `,
+      layer2: `
+        <ul class="list-disc pl-5 space-y-1.5">
+          <li><strong>Catalyst Effect Trap:</strong> A catalyst lowers $E_a$ equally for both forward and backward reactions, speeding up equilibrium attainment WITHOUT changing $\\Delta H$, $\\Delta G$, or $K_{\\text{eq}}$.</li>
+        </ul>
+      `
+    },
     { classLevel: 12, board: 'ALL', chapter: 'd & f Block Elements', videoUrl: '',
-      layer1: '1. Spin-only Magnetic Moment: $\\mu = \\sqrt{n(n + 2)}\\text{ BM}$.<br>2. Lanthanoid Contraction: Steady decrease in atomic/ionic radii across the $4f$ series due to poor shielding of $4f$ electrons.',
-      layer2: '• Due to lanthanoid contraction, $4d$ ($\\text{Zr}$) and $5d$ ($\\text{Hf}$) transition elements have almost identical atomic radii.' },
-       { classLevel: 12, board: 'ALL', chapter: 'Coordination Compounds', videoUrl: '',
-      layer1: '1. Werner’s Theory: Primary valency = oxidation state (ionizable); Secondary valency = coordination number (non-ionizable).<br>2. Spectrochemical Series: $\\text{I}^- < \\text{Br}^- < \\text{Cl}^- < \\text{F}^- < \\text{H}_2\\text{O} < \\text{NH}_3 < \\text{en} < \\text{CN}^- < \\text{CO}$.',
-      layer2: '• Strong-field ligands ($\\text{CN}^-, \\text{CO}$) pair electrons to form low-spin inner-orbital complexes.' },
+      layer1: `
+        <div class="space-y-3">
+          <p><strong>1. Periodic Trends Across $3d$ Transition Series:</strong><br>
+          • Oxidation States: $\\text{Mn}$ shows the widest range ($+2$ to $+7$); $\\text{Sc}$ shows only $+3$, $\\text{Zn}$ shows only $+2$.<br>
+          • Spin-Only Magnetic Moment: $\\mu = \\sqrt{n(n + 2)}\\text{ BM}$ ($n =$ unpaired $d$-electrons).<br>
+          • Catalytic & Alloy Properties: Variable oxidation states and vacant $d$-orbitals make transition metals and their oxides ($\\text{V}_2\\text{O}_5, \\text{Fe}, \\text{Ni}$) excellent catalysts.</p>
+          <p><strong>2. $\\text{K}_2\\text{Cr}_2\\text{O}_7$ & $\\text{KMnO}_4$ Redox Chemistry (JEE/NEET Core):</strong><br>
+          • Chromate ($\\text{CrO}_4^{2-}$, yellow) $\\xrightleftharpoons[\\text{OH}^-]{\\text{H}^+}$ Dichromate ($\\text{Cr}_2\\text{O}_7^{2-}$, orange).<br>
+          • $\\text{MnO}_4^-$ (purple) oxidizes $\\text{I}^- \\to \\text{I}_2$ in acidic medium, and $\\text{I}^- \\to \\text{IO}_3^-$ (iodate) in neutral/faintly alkaline medium!</p>
+        </div>
+      `,
+      layer2: `
+        <ul class="list-disc pl-5 space-y-1.5">
+          <li><strong>$\\text{Cu}^{2+}$ vs $\\text{Cu}^+$ Aqueous Stability Trap:</strong> Despite $\\text{Cu}^+$ having a full $3d^{10}$ shell, $\\text{Cu}^{2+}(aq)$ is far more stable in water due to its very high negative hydration enthalpy ($2\\text{Cu}^+ \\to \\text{Cu}^{2+} + \\text{Cu}$ disproportionates in water).</li>
+        </ul>
+      `
+    },
+
+    { classLevel: 12, board: 'ALL', chapter: 'Coordination Compounds', videoUrl: '',
+      layer1: `
+        <div class="space-y-3">
+          <p><strong>1. Crystal Field Theory (CFT) & Splitting Energy ($\Delta_o$ vs $\Delta_t$):</strong><br>
+          • Octahedral Splitting: $t_{2g}$ ($d_{xy}, d_{yz}, d_{xz}$) drops by $-0.4\Delta_o$; $e_g$ ($d_{x^2-y^2}, d_{z^2}$) rises by $+0.6\Delta_o$.<br>
+          • Tetrahedral Splitting: $\Delta_t = \frac{4}{9}\Delta_o$ (always high-spin since $\Delta_t < P$).<br>
+          • Spectrochemical Series: $\text{I}^- < \text{Br}^- < \text{Cl}^- < \text{F}^- < \text{OH}^- < \text{C}_2\text{O}_4^{2-} < \text{H}_2\text{O} < \text{NH}_3 < \text{en} < \text{CN}^- < \text{CO}$.</p>
+          <p><strong>2. Isomerism in Coordination Complexes (JEE/NEET Core):</strong><br>
+          • Square Planar ($MA_2B_2$, $MA_2BC$, $MABCD$): Shows Geometrical (cis/trans) isomerism ($MABCD$ has $3$ geometric isomers), NO optical isomerism (plane of symmetry exists).<br>
+          • Octahedral Optical Isomers: $[M(AA)_3]$, $\text{cis-}[M(AA)_2B_2]$, and $\text{cis-}[M(AA)_2BC]$ are optically active ($\text{trans}$ forms have a center/plane of symmetry and are optically inactive).</p>
+        </div>
+      `,
+      layer2: `
+        <ul class="list-disc pl-5 space-y-1.5">
+          <li><strong>$d^9$ & $d^8$ Hybridization Shortcut:</strong> $[Ni(CN)_4]^{2-}$ ($\text{Ni}^{2+}, d^8$, strong ligand) is $dsp^2$ square planar (diamagnetic), whereas $[NiCl_4]^{2-}$ (weak ligand) is $sp^3$ tetrahedral (paramagnetic, $2$ unpaired $\text{e}^-$).</li>
+        </ul>
+      `
+    },
     { classLevel: 12, board: 'ALL', chapter: 'Aldehydes & Ketones', videoUrl: '',
-      layer1: '1. Nucleophilic Addition Reactivity: $\\text{HCHO} > \\text{RCHO} > \\text{RCOR}$ (steric + electronic effects).<br>2. Tollens’ Reagent ($[\\text{Ag}(\\text{NH}_3)_2]^+$) & Fehling’s Solution oxidize aldehydes (silver mirror / red ppt) but NOT ketones.',
-      layer2: '• Aldol Condensation requires at least one $\\alpha$-hydrogen; Cannizzaro Reaction occurs in aldehydes with NO $\\alpha$-hydrogen (e.g., $\\text{HCHO}, \\text{C}_6\\text{H}_5\\text{CHO}$).' },
+      layer1: `
+        <div class="space-y-3">
+          <p><strong>1. Name Reactions Master Table (JEE/NEET Guaranteed Questions):</strong><br>
+          • <strong>Rosenmund Reduction:</strong> $\text{RCOCl} + \text{H}_2 \xrightarrow{\text{Pd/BaSO}_4} \text{RCHO}$.<br>
+          • <strong>Stephen Reaction:</strong> $\text{RCN} \xrightarrow{\text{SnCl}_2/\text{HCl},\ \text{H}_3\text{O}^+} \text{RCHO}$ (or use $\text{DIBAL-H}$).<br>
+          • <strong>Clemmensen vs Wolff-Kishner Reduction ($>\text{C=O} \to -\text{CH}_2-$):</strong> Clemmensen ($\text{Zn-Hg / conc. HCl}$, acid-sensitive groups avoided) vs Wolff-Kishner ($\text{NH}_2\text{NH}_2 / \text{KOH}$, base-sensitive groups avoided).</p>
+          <p><strong>2. Aldol, Cannizzaro & Haloform Tests:</strong><br>
+          • <strong>Aldol Condensation:</strong> Requires $\alpha$-hydrogen + dilute $\text{NaOH} \to \beta$-hydroxy aldehyde/ketone $\xrightarrow{\Delta} \alpha,\beta$-unsaturated carbonyl.<br>
+          • <strong>Cannizzaro Reaction:</strong> Aldehydes with NO $\alpha$-hydrogen ($\text{HCHO}, \text{C}_6\text{H}_5\text{CHO}, (\text{CH}_3)_3\text{CCHO}$) + conc. $\text{NaOH} \to$ Alcohol + Carboxylate salt.<br>
+          • <strong>Iodoform Test ($\text{I}_2 / \text{NaOH} \to \text{CHI}_3$ yellow ppt):</strong> Positive for $\text{CH}_3\text{CO}-$ group and $\text{CH}_3\text{CH(OH)}-$ secondary alcohols (plus ethanol & acetaldehyde).</p>
+        </div>
+      `,
+      layer2: `
+        <ul class="list-disc pl-5 space-y-1.5">
+          <li><strong>Benzaldehyde Test Trap:</strong> Benzaldehyde ($\text{C}_6\text{H}_5\text{CHO}$) reduces Tollens’ reagent (gives silver mirror) but does NOT reduce Fehling’s solution!</li>
+        </ul>
+      `
+    },
     { classLevel: 12, board: 'ALL', chapter: 'Amines', videoUrl: '',
-      layer1: '1. Basicity in Aqueous Solution (Ethyl): $2^\\circ > 3^\\circ > 1^\\circ > \\text{NH}_3$; (Methyl): $2^\\circ > 1^\\circ > 3^\\circ > \\text{NH}_3$.<br>2. Carbylamine Test (Isocyanide test) is given ONLY by primary ($1^\\circ$) aliphatic and aromatic amines.',
-      layer2: '• Aniline does NOT undergo Friedel-Crafts reaction because it forms an insoluble salt with Lewis acid $\\text{AlCl}_3$.' },
+      layer1: `
+        <div class="space-y-3">
+          <p><strong>1. Basicity of Amines (Gas Phase vs Aqueous Solution):</strong><br>
+          • Gas Phase (pure $+I$ effect): $3^\circ > 2^\circ > 1^\circ > \text{NH}_3$.<br>
+          • Aqueous Solution ($+I$ + Solvation + Steric): Ethyl ($2^\circ > 3^\circ > 1^\circ > \text{NH}_3$); Methyl ($2^\circ > 1^\circ > 3^\circ > \text{NH}_3$).<br>
+          • Aromatic Amines: Aliphatic amines $\gg \text{NH}_3 \gg$ Aniline (lone pair delocalized into benzene ring).</p>
+          <p><strong>2. Hinsberg’s Reagent ($\text{C}_6\text{H}_5\text{SO}_2\text{Cl}$) & Diazonium Salts ($\text{ArN}_2^+\text{Cl}^-$):</strong><br>
+          • $1^\circ$ amine $\to$ clear solution in $\text{KOH}$ (acidic $\text{N-H}$ hydrogen present); $2^\circ$ amine $\to$ insoluble precipitate in $\text{KOH}$; $3^\circ$ amine $\to$ no reaction.<br>
+          • Sandmeyer Reaction: $\text{ArN}_2^+\text{Cl}^- \xrightarrow{\text{Cu}_2\text{Cl}_2/\text{HCl}} \text{ArCl}$; Coupling with Phenol (pH 9–10) gives orange azo dye.</p>
+        </div>
+      `,
+      layer2: `
+        <ul class="list-disc pl-5 space-y-1.5">
+          <li><strong>Gabriel Phthalimide Synthesis Trap:</strong> Produces ONLY pure primary ($1^\circ$) <em>aliphatic</em> amines—cannot synthesize Aniline because aryl halides do not undergo nucleophilic substitution easily!</li>
+        </ul>
+      `
+    },
     { classLevel: 12, board: 'ALL', chapter: 'Biomolecules', videoUrl: '',
-      layer1: '1. Sucrose ($\\text{Glucose} + \\text{Fructose}$) is a non-reducing sugar; Maltose and Lactose are reducing sugars.<br>2. DNA bases: $\\text{A, T, G, C}$; RNA bases: $\\text{A, U, G, C}$.',
-      layer2: '• Essential amino acids cannot be synthesized in the human body and must be obtained through diet.' }
-  ],
+      layer1: `
+        <div class="space-y-3">
+          <p><strong>1. Carbohydrates, Anomers & Mutarotation:</strong><br>
+          • $\alpha\text{-D-(+)-Glucose}$ and $\beta\text{-D-(+)-Glucose}$ are <strong>anomers</strong> (differ in configuration at $C_1$ hemiacetal carbon).<br>
+          • Glucose + Bromine water $\to$ Gluconic acid (proves aldehyde group); Glucose + $\text{HNO}_3 \to$ Saccharic acid (proves primary alcohol group).<br>
+          • Reducing Sugars: All monosaccharides + Maltose + Lactose; Non-Reducing Sugar: Sucrose.</p>
+          <p><strong>2. Proteins, Vitamins & Nucleic Acids:</strong><br>
+          • Zwitterion exists at isoelectric point ($\text{pI}$); Peptide bond ($-\text{CONH}-$) links $\alpha$-amino acids.<br>
+          • Fat-Soluble Vitamins: $\text{A, D, E, K}$ (stored in liver); Water-Soluble Vitamins: $\text{B-complex}$ and $\text{C}$ (must be supplied regularly).<br>
+          • DNA vs RNA: DNA has $2\text{-deoxy-D-ribose}$ and Thymine ($\text{T}$); RNA has $\text{D-ribose}$ and Uracil ($\text{U}$).</p>
+        </div>
+      `,
+      layer2: `
+        <ul class="list-disc pl-5 space-y-1.5">
+          <li><strong>Vitamin $\text{B}_{12}$ Exception:</strong> Although Vitamin $\text{B}_{12}$ (cyanocobalamin, contains Cobalt) is water-soluble, it is the only water-soluble vitamin stored in the human liver!</li>
+        </ul>
+      `
+    }
 
   questions: [
     // CLASS 8 PYQs
