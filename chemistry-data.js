@@ -39,7 +39,7 @@ window.CHEMISTRY_DATA = {
       layer1: '1. Alkanes: $\\text{C}_n\\text{H}_{2n+2}$ | Alkenes: $\\text{C}_n\\text{H}_{2n}$ | Alkynes: $\\text{C}_n\\text{H}_{2n-2}$.<br>2. Esterification: $\\text{CH}_3\\text{COOH} + \\text{C}_2\\text{H}_5\\text{OH} \\xrightarrow{\\text{conc. H}_2\\text{SO}_4} \\text{CH}_3\\text{COOC}_2\\text{H}_5 + \\text{H}_2\\text{O}$.',
       layer2: '• Consecutive members of a homologous series differ by $-\\text{CH}_2-$ ($14\\text{ u}$ mass).' },
 
-    // CLASS 11 CHEMISTRY (6 Chapters)
+    // CLASS 11 CHEMISTRY (6 Chapters) 
        // ==========================================================
     // CLASS 11 IIT-JEE & NEET CHEMISTRY — DEEP MASTERY MODULE
     // ==========================================================
