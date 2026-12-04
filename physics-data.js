@@ -184,33 +184,180 @@ window.PHYSICS_DATA = {
 
 
     // CLASS 12 PHYSICS (8 Chapters)
+    // ========================================================
+    // CLASS 12 IIT-JEE & NEET PHYSICS — DEEP MASTERY MODULE
+    // ========================================================
     { classLevel: 12, board: 'ALL', chapter: 'Electrostatics', videoUrl: '',
-      layer1: '1. Coulomb’s Law: $F = \\frac{1}{4\\pi\\varepsilon_0}\\frac{|q_1q_2|}{r^2}$; Gauss’s Law: $\\oint \\vec{E}\\cdot d\\vec{A} = \\frac{q_{\\text{in}}}{\\varepsilon_0}$.<br>2. Capacitance: $C = \\frac{\\varepsilon_0 A}{d}$, Energy $U = \\frac{1}{2}CV^2 = \\frac{Q^2}{2C}$.',
-      layer2: '• Inside a conductor in electrostatic equilibrium, $E = 0$ and potential $V$ is constant everywhere.' },
+      layer1: `
+        <div class="space-y-3">
+          <p><strong>1. Electric Field & Potential of Standard Charge Distributions:</strong><br>
+          • Uniformly Charged Ring (radius $R$, charge $Q$) on axis at distance $x$: $E = \\frac{kQx}{(R^2 + x^2)^{3/2}}$ (max at $x = \\pm\\frac{R}{\\sqrt{2}}$), $V = \\frac{kQ}{\\sqrt{R^2 + x^2}}$.<br>
+          • Infinite Line Charge ($\\lambda$): $E = \\frac{2k\\lambda}{r}$ &nbsp;|&nbsp; Infinite Plane Sheet ($\\sigma$): $E = \\frac{\\sigma}{2\\varepsilon_0}$ (conducting surface: $E = \\frac{\\sigma}{\\varepsilon_0}$).<br>
+          • Conducting Sphere ($R, Q$): Inside ($r < R$): $E = 0,\\ V = \\frac{kQ}{R}$; Outside ($r \\ge R$): $E = \\frac{kQ}{r^2},\\ V = \\frac{kQ}{r}$.</p>
+          <p><strong>2. Electric Dipole ($\\vec{p} = q\\vec{d}$):</strong><br>
+          • Axial Field $E_{\\text{axial}} = \\frac{2kp}{r^3}$; Equatorial Field $E_{\\text{eq}} = \\frac{kp}{r^3}$ (opposite to $\\vec{p}$); General Potential $V = \\frac{kp\\cos\\theta}{r^2}$.<br>
+          • Torque $\\vec{\\tau} = \\vec{p} \\times \\vec{E}$; Potential Energy $U = -\\vec{p}\\cdot\\vec{E} = -pE\\cos\\theta$.</p>
+          <p><strong>3. Capacitors & Dielectrics:</strong><br>
+          • Parallel Plate Capacitance with dielectric slab of thickness $t$ ($t < d$): $$C = \\frac{\\varepsilon_0 A}{d - t + t/K}$$<br>
+          • Energy Density in electric field: $u = \\frac{1}{2}\\varepsilon_0 E^2$.</p>
+        </div>
+      `,
+      layer2: `
+        <ul class="list-disc pl-5 space-y-1.5">
+          <li><strong>Battery Connected vs Disconnected Trap:</strong> Inserting dielectric $K$ with battery <em>connected</em> ($V$ const): $C \\to KC,\\ Q \\to KQ,\\ U \\to KU$. With battery <em>disconnected</em> ($Q$ const): $C \\to KC,\\ V \\to V/K,\\ U \\to U/K$.</li>
+        </ul>
+      `
+    },
     { classLevel: 12, board: 'ALL', chapter: 'Current Electricity', videoUrl: '',
-      layer1: '1. $I = neAv_d$; Resistance $R = \\rho\\frac{l}{A}$; Wheatstone Balance: $\\frac{P}{Q} = \\frac{R}{S}$.<br>2. Kirchhoff’s Laws: $\\sum I = 0$ (Junction) and $\\sum \\Delta V = 0$ (Loop).',
-      layer2: '• Terminal voltage $V = \\mathcal{E} - Ir$ during discharging and $V = \\mathcal{E} + Ir$ during charging.' },
+      layer1: `
+        <div class="space-y-3">
+          <p><strong>1. Drift Velocity, Mobility & Temperature Dependence:</strong><br>
+          • Drift speed $v_d = \\frac{eE\\tau}{m}$, Current $I = neAv_d$, Mobility $\\mu = \\frac{v_d}{E} = \\frac{e\\tau}{m}$, Conductivity $\\sigma = ne\\mu = \\frac{1}{\\rho}$.<br>
+          • Resistance $R = \\rho\\frac{l}{A}$; Temperature variation $R_T = R_0(1 + \\alpha\\Delta T)$ ($\\alpha > 0$ for metals, $\\alpha < 0$ for semiconductors).</p>
+          <p><strong>2. Grouping of Cells & Maximum Power Transfer:</strong><br>
+          • Parallel combination of dissimilar cells: $\\mathcal{E}_{\\text{eq}} = \\frac{\\mathcal{E}_1/r_1 + \\mathcal{E}_2/r_2}{1/r_1 + 1/r_2}$, &nbsp;$\\frac{1}{r_{\\text{eq}}} = \\frac{1}{r_1} + \\frac{1}{r_2}$.<br>
+          • Maximum Power Transfer Theorem: Power delivered to external load $R$ is maximum when $R = r_{\\text{internal}}$ ($P_{\\max} = \\frac{\\mathcal{E}^2}{4r}$).</p>
+          <p><strong>3. Electrical Instruments:</strong><br>
+          • Galvanometer to Ammeter: Connect small <strong>Shunt $S = \\frac{I_g G}{I - I_g}$ in parallel</strong>.<br>
+          • Galvanometer to Voltmeter: Connect high <strong>Resistance $R = \\frac{V}{I_g} - G$ in series</strong>.</p>
+        </div>
+      `,
+      layer2: `
+        <ul class="list-disc pl-5 space-y-1.5">
+          <li><strong>Bulbs in Series vs Parallel:</strong> At rated voltage $V$, $R = \\frac{V^2}{P_{\\text{rated}}}$. In <em>series</em> ($I$ same), lower wattage bulb glows brighter ($P = I^2R$); in <em>parallel</em> ($V$ same), higher wattage bulb glows brighter ($P = V^2/R$).</li>
+        </ul>
+      `
+    },
     { classLevel: 12, board: 'ALL', chapter: 'Magnetism & EMI', videoUrl: '',
-      layer1: '1. Biot-Savart Law: $d\\vec{B} = \\frac{\\mu_0}{4\\pi}\\frac{I(d\\vec{l}\\times\\hat{r})}{r^2}$; Circular loop center $B = \\frac{\\mu_0 I}{2R}$.<br>2. Lorentz Force: $\\vec{F} = q(\\vec{E} + \\vec{v}\\times\\vec{B})$; Faraday’s Law: $\\mathcal{E} = -\\frac{d\\Phi_B}{dt}$.',
-      layer2: '• Magnetic force $q(\\vec{v}\\times\\vec{B})$ is always perpendicular to velocity $\\vec{v}$, so it does ZERO work and never changes speed.' },
+      layer1: `
+        <div class="space-y-3">
+          <p><strong>1. Biot-Savart & Ampere’s Law Master Formulas:</strong><br>
+          • Straight wire of finite length (angles $\\theta_1, \\theta_2$ at perpendicular distance $d$): $B = \\frac{\\mu_0 I}{4\\pi d}(\\sin\\theta_1 + \\sin\\theta_2)$ (infinite wire: $B = \\frac{\\mu_0 I}{2\\pi d}$).<br>
+          • Circular Arc subtending angle $\\theta$ (in radians) at center: $B = \\frac{\\mu_0 I\\theta}{4\\pi R}$.<br>
+          • Force per unit length between parallel currents: $\\frac{F}{l} = \\frac{\\mu_0 I_1 I_2}{2\\pi d}$ (like currents attract, unlike repel).</p>
+          <p><strong>2. Motion of Charge in Magnetic Field & Electromagnetic Induction:</strong><br>
+          • Circular path radius $r = \\frac{mv}{qB} = \\frac{\\sqrt{2mK}}{qB}$; Time period $T = \\frac{2\\pi m}{qB}$ (independent of speed!).<br>
+          • Motional EMF: $\\mathcal{E} = Bvl$ (rotating rod of length $L$ about one end: $\\mathcal{E} = \\frac{1}{2}B\\omega L^2$).<br>
+          • Self-Inductance of Solenoid: $L = \\mu_0 n^2 A l$; Magnetic Energy $U = \\frac{1}{2}LI^2$.</p>
+        </div>
+      `,
+      layer2: `
+        <ul class="list-disc pl-5 space-y-1.5">
+          <li><strong>Lenz’s Law Direction Rule:</strong> Induced current ALWAYS opposes the cause producing it (conservation of energy).</li>
+          <li><strong>Induced Charge Formula:</strong> Total induced charge $q = \\frac{\\Delta\\Phi}{R}$ depends ONLY on net flux change and resistance—independent of how fast the flux changes!</li>
+        </ul>
+      `
+    },
     { classLevel: 12, board: 'ALL', chapter: 'Alternating Current', videoUrl: '',
-      layer1: '1. $X_L = \\omega L = 2\\pi f L$, $X_C = \\frac{1}{\\omega C}$, Impedance $Z = \\sqrt{R^2 + (X_L - X_C)^2}$.<br>2. Average Power: $P_{\\text{avg}} = V_{\\text{rms}} I_{\\text{rms}} \\cos\\phi$, Power Factor $\\cos\\phi = \\frac{R}{Z}$.',
-      layer2: '• At LCR Resonance ($X_L = X_C$), impedance is minimum ($Z = R$), current is maximum, and resonant frequency $f_0 = \\frac{1}{2\\pi\\sqrt{LC}}$.' },
+      layer1: `
+        <div class="space-y-3">
+          <p><strong>1. RMS Values & Series LCR Circuit:</strong><br>
+          • For sinusoidal AC: $V_{\\text{rms}} = \\frac{V_0}{\\sqrt{2}}$, &nbsp;$I_{\\text{rms}} = \\frac{I_0}{\\sqrt{2}}$; Half-cycle average $I_{\\text{avg}} = \\frac{2I_0}{\\pi}$.<br>
+          • Impedance $Z = \\sqrt{R^2 + (X_L - X_C)^2}$, Phase angle $\\tan\\phi = \\frac{X_L - X_C}{R}$.</p>
+          <p><strong>2. Resonance, Quality Factor & Transformers:</strong><br>
+          • Resonant Angular Frequency: $\\omega_0 = \\frac{1}{\\sqrt{LC}}$ ($Z = R$, $\\cos\\phi = 1$).<br>
+          • Quality Factor (Sharpness of Resonance): $Q = \\frac{\\omega_0 L}{R} = \\frac{1}{R}\\sqrt{\\frac{L}{C}}$.<br>
+          • Ideal Transformer: $\\frac{V_s}{V_p} = \\frac{N_s}{N_p} = \\frac{I_p}{I_s}$.</p>
+        </div>
+      `,
+      layer2: `
+        <ul class="list-disc pl-5 space-y-1.5">
+          <li><strong>Wattless Current:</strong> Component of current $I_{\\text{rms}}\\sin\\phi$ consumes zero average power ($P = 0$ in pure inductor or pure capacitor).</li>
+        </ul>
+      `
+    },
     { classLevel: 12, board: 'ALL', chapter: 'Ray & Wave Optics', videoUrl: '',
-      layer1: '1. Lens Maker’s Formula: $\\frac{1}{f} = (\\mu - 1)\\left(\\frac{1}{R_1} - \\frac{1}{R_2}\\right)$.<br>2. YDSE Fringe Width: $\\beta = \\frac{\\lambda D}{d}$; Malus’s Law: $I = I_0\\cos^2\\theta$.',
-      layer2: '• Immersing a lens in a medium with $\\mu_{\\text{medium}} > \\mu_{\\text{lens}}$ reverses its nature (convex becomes diverging).' },
-    { classLevel: 12, board: 'ALL', chapter: 'Optics', videoUrl: '',
-      layer1: '1. Total Internal Reflection (TIR): Occurs when light travels from denser to rarer medium with $i > i_c$, where $\\sin i_c = \\frac{1}{\\mu}$.<br>2. Prism Minimum Deviation: $\\mu = \\frac{\\sin[(A + \\delta_m)/2]}{\\sin(A/2)}$.',
-      layer2: '• Optical fibers and diamond brilliance work on Total Internal Reflection.' },
+      layer1: `
+        <div class="space-y-3">
+          <p><strong>1. Refraction at Spherical Surfaces, Lenses & Prisms:</strong><br>
+          • Spherical Surface Formula: $\\frac{\\mu_2}{v} - \\frac{\\mu_1}{u} = \\frac{\\mu_2 - \\mu_1}{R}$.<br>
+          • Lens Maker’s Formula: $\\frac{1}{f} = \\left(\\frac{\\mu_g}{\\mu_m} - 1\\right)\\left(\\frac{1}{R_1} - \\frac{1}{R_2}\\right)$; Combination of thin lenses in contact: $\\frac{1}{f_{\\text{eq}}} = \\frac{1}{f_1} + \\frac{1}{f_2}$.<br>
+          • Prism Deviation: $\\delta = i + e - A$ and $A = r_1 + r_2$; Minimum Deviation $\\mu = \\frac{\\sin[(A + \\delta_m)/2]}{\\sin(A/2)}$.</p>
+          <p><strong>2. Wave Optics (YDSE, Diffraction & Polarization):</strong><br>
+          • Resultant Intensity: $I = I_1 + I_2 + 2\\sqrt{I_1 I_2}\\cos\\phi$; For equal sources ($I_0$): $I = 4I_0\\cos^2(\\phi/2)$.<br>
+          • YDSE Fringe Width $\\beta = \\frac{\\lambda D}{d}$; In medium of refractive index $\\mu$, $\\beta_m = \\frac{\\beta}{\\mu}$.<br>
+          • Brewster’s Law: $\\mu = \\tan i_p$ (reflected and refracted rays are perpendicular: $i_p + r = 90^\\circ$).</p>
+        </div>
+      `,
+      layer2: `
+        <ul class="list-disc pl-5 space-y-1.5">
+          <li><strong>Thin Glass Slab in YDSE:</strong> Placing a slab of thickness $t$ and index $\\mu$ in front of one slit shifts the entire fringe pattern by $\\Delta y = \\frac{(\\mu - 1)t D}{d}$ toward that slit without changing $\\beta$.</li>
+        </ul>
+      `
+    },
+         { classLevel: 12, board: 'ALL', chapter: 'Optics', videoUrl: '',
+      layer1: `
+        <div class="space-y-3">
+          <p><strong>1. Spherical Mirrors & Total Internal Reflection (TIR):</strong><br>
+          • Mirror Formula: $\\frac{1}{v} + \\frac{1}{u} = \\frac{1}{f}$; Lateral Magnification $m = -\\frac{v}{u} = \\frac{f}{f - u}$; Longitudinal Magnification $m_L = -m^2$.<br>
+          • Critical Angle ($i_c$) from denser ($\\mu_d$) to rarer ($\\mu_r$): $$\\sin i_c = \\frac{\\mu_r}{\\mu_d} = \\frac{1}{\\mu}$$<br>
+          • Apparent Depth: $d_{\\text{app}} = \\frac{d_{\\text{real}}}{\\mu}$; Normal Shift $\\Delta t = t\\left(1 - \\frac{1}{\\mu}\\right)$.</p>
+          <p><strong>2. Optical Instruments (Microscope & Telescope):</strong><br>
+          • Compound Microscope Magnifying Power: $M = \\frac{v_o}{u_o}\\left(1 + \\frac{D}{f_e}\\right)$ (near point) &nbsp;|&nbsp; $M = \\frac{v_o}{u_o}\\frac{D}{f_e}$ (normal adjustment).<br>
+          • Astronomical Telescope: $M = \\frac{f_o}{f_e}\\left(1 + \\frac{f_e}{D}\\right)$ (near point) &nbsp;|&nbsp; $M = \\frac{f_o}{f_e}$ and Tube Length $L = f_o + f_e$ (normal adjustment).</p>
+        </div>
+      `,
+      layer2: `
+        <ul class="list-disc pl-5 space-y-1.5">
+          <li><strong>Circle of Illuminance:</strong> A point source at depth $h$ under water ($\\mu$) illuminates a circular patch of radius $R = \\frac{h}{\\sqrt{\\mu^2 - 1}}$ on the surface.</li>
+        </ul>
+      `
+    },
     { classLevel: 12, board: 'ALL', chapter: 'Modern Physics', videoUrl: '',
-      layer1: '1. Einstein’s Photoelectric Equation: $K_{\\max} = h\\nu - \\phi_0 = eV_0$.<br>2. de Broglie Wavelength: $\\lambda = \\frac{h}{p} = \\frac{h}{\\sqrt{2mK}}$; Bohr Radius $r_n \\propto \\frac{n^2}{Z}$, Energy $E_n = -13.6\\frac{Z^2}{n^2}\\text{ eV}$.',
-      layer2: '• Stopping potential $V_0$ depends on frequency $\\nu$ of incident light, NOT on light intensity.' },
+      layer1: `
+        <div class="space-y-3">
+          <p><strong>1. Nuclear Physics & Radioactivity:</strong><br>
+          • Nuclear Radius: $R = R_0 A^{1/3}$ ($R_0 \\approx 1.2\\text{ fm}$); Nuclear Density $\\rho \\approx 2.3 \\times 10^{17}\\text{ kg/m}^3$ (independent of mass number $A$!).<br>
+          • Mass Defect $\\Delta m = [Z m_p + (A - Z)m_n] - M_{\\text{nucleus}}$; Binding Energy $\\text{BE} = \\Delta m \\times 931.5\\text{ MeV}$.<br>
+          • Radioactive Decay Law: $N = N_0 e^{-\\lambda t} = N_0\\left(\\frac{1}{2}\\right)^{t/T_{1/2}}$, where Half-Life $T_{1/2} = \\frac{\\ln 2}{\\lambda} = \\frac{0.693}{\\lambda}$ and Mean Life $\\tau = \\frac{1}{\\lambda} = 1.44\\,T_{1/2}$.</p>
+          <p><strong>2. X-Rays & Bragg’s Law:</strong><br>
+          • Minimum continuous X-ray wavelength (cutoff): $\\lambda_{\\min} = \\frac{hc}{eV} \\approx \\frac{12400}{V(\\text{in Volts})}\\text{ \\AA}$.<br>
+          • Moseley’s Law: $\\sqrt{\\nu} = a(Z - b)$; Bragg’s Diffraction: $2d\\sin\\theta = n\\lambda$.</p>
+        </div>
+      `,
+      layer2: `
+        <ul class="list-disc pl-5 space-y-1.5">
+          <li><strong>Parallel Decay Paths:</strong> If a nucleus decays by two modes with constants $\\lambda_1$ and $\\lambda_2$, effective decay constant $\\lambda_{\\text{eff}} = \\lambda_1 + \\lambda_2$ and $\\frac{1}{T_{\\text{eff}}} = \\frac{1}{T_1} + \\frac{1}{T_2}$.</li>
+        </ul>
+      `
+    },
     { classLevel: 12, board: 'ALL', chapter: 'Dual Nature & Atoms', videoUrl: '',
-      layer1: '1. Work function $\\phi_0 = h\\nu_0 = \\frac{hc}{\\lambda_0}$ ($hc \\approx 1240\\text{ eV}\\cdot\\text{nm}$).<br>2. Rydberg Formula: $\\frac{1}{\\lambda} = R Z^2\\left(\\frac{1}{n_1^2} - \\frac{1}{n_2^2}\\right)$.',
-      layer2: '• Lyman series lies in UV region; Balmer series lies in Visible region.' },
+      layer1: `
+        <div class="space-y-3">
+          <p><strong>1. Photoelectric Effect & de Broglie Matter Waves:</strong><br>
+          • Einstein’s Equation: $h\\nu = \\phi_0 + K_{\\max} = h\\nu_0 + eV_0$; Photon momentum $p = \\frac{h}{\\lambda} = \\frac{E}{c}$.<br>
+          • de Broglie Wavelength: $\\lambda = \\frac{h}{mv} = \\frac{h}{\\sqrt{2mqV}}$; For electron accelerated through $V$ Volts: $\\lambda_e \\approx \\frac{12.27}{\\sqrt{V}}\\text{ \\AA}$.</p>
+          <p><strong>2. Bohr’s Atomic Model (Hydrogen-like Species $Z$):</strong><br>
+          • Orbit Radius: $r_n = 0.529\\frac{n^2}{Z}\\text{ \\AA}$ &nbsp;|&nbsp; Electron Speed: $v_n = 2.18 \\times 10^6 \\frac{Z}{n}\\text{ m/s}$.<br>
+          • Total Energy: $E_n = -13.6\\frac{Z^2}{n^2}\\text{ eV}$, where $K_n = -E_n$ and $U_n = 2E_n$.<br>
+          • Number of emission spectral lines from $n_2 \\to n_1$: $\\frac{(n_2 - n_1)(n_2 - n_1 + 1)}{2}$.</p>
+        </div>
+      `,
+      layer2: `
+        <ul class="list-disc pl-5 space-y-1.5">
+          <li><strong>Intensity vs Frequency Graph Trap:</strong> Increasing light <em>intensity</em> increases saturation photocurrent (more photons/sec) but does NOT change stopping potential $V_0$ or $K_{\\max}$.</li>
+        </ul>
+      `
+    },
     { classLevel: 12, board: 'ALL', chapter: 'Semiconductors', videoUrl: '',
-      layer1: '1. Intrinsic carrier concentration: $n_e n_h = n_i^2$.<br>2. Logic Gates: NAND ($Y = \\overline{A\\cdot B}$) and NOR ($Y = \\overline{A + B}$) are Universal Gates.',
-      layer2: '• A Zener diode is always operated in reverse breakdown mode as a voltage regulator.' }
+      layer1: `
+        <div class="space-y-3">
+          <p><strong>1. Energy Bands, Doping & p-n Junction Diode:</strong><br>
+          • Mass Action Law: $n_e n_h = n_i^2$.<br>
+          • n-type (pentavalent donor: $\\text{P, As, Sb}$): $n_e \\gg n_h$; p-type (trivalent acceptor: $\\text{B, Al, In}$): $n_h \\gg n_e$.<br>
+          • Forward Bias: Depletion width and barrier height decrease; Reverse Bias: Depletion width increases, tiny minority saturation current flows.</p>
+          <p><strong>2. Rectifiers, Zener Regulator & Digital Logic Gates:</strong><br>
+          • Ripple Frequency: Half-wave rectifier $= f_{\\text{in}}$; Full-wave rectifier $= 2f_{\\text{in}}$.<br>
+          • De Morgan’s Boolean Theorems: $\\overline{A + B} = \\bar{A}\\cdot\\bar{B}$ and $\\overline{A\\cdot B} = \\bar{A} + \\bar{B}$.</p>
+        </div>
+      `,
+      layer2: `
+        <ul class="list-disc pl-5 space-y-1.5">
+          <li><strong>Ideal Diode Shortcut:</strong> In forward bias ($V_p > V_n$), replace ideal diode with a short circuit ($0\\,\\Omega$); in reverse bias ($V_p < V_n$), replace with an open circuit ($\\infty\\,\\Omega$).</li>
+        </ul>
+      `
+    }
+
   ],
 
   questions: [
