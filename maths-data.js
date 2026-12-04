@@ -1,22 +1,122 @@
 window.MATHS_DATA = {
   notes: [
-    { classLevel: 8, board: 'ALL', chapter: 'Rational Numbers', videoUrl: '', layer1: '1. Additive Identity: $a + 0 = a$.<br>2. Multiplicative Identity: $a \\times 1 = a$.<br>3. Distributivity: $a(b + c) = ab + ac$.', layer2: '• Division by zero is undefined; zero has no reciprocal.' },
-    { classLevel: 9, board: 'ALL', chapter: 'Polynomials', videoUrl: '', layer1: '1. Remainder Theorem: Remainder of $p(x) \\div (x - a)$ is $p(a)$.<br>2. $x^3 + y^3 + z^3 - 3xyz = (x+y+z)(x^2+y^2+z^2-xy-yz-zx)$.', layer2: '• If $x + y + z = 0$, then $x^3 + y^3 + z^3 = 3xyz$.' },
-    { classLevel: 10, board: 'ALL', chapter: 'Quadratic Equations', videoUrl: '', layer1: '1. Quadratic Formula: $$x = \\frac{-b \\pm \\sqrt{b^2 - 4ac}}{2a}$$<br>2. Equal roots $\\iff D = b^2 - 4ac = 0$.', layer2: '• Always write BOTH $\\pm$ roots when solving $k^2 = c$ unless "positive value" is specified.' },
-    { classLevel: 10, board: 'ALL', chapter: 'Trigonometry', videoUrl: '', layer1: '1. $\\sin^2\\theta + \\cos^2\\theta = 1$<br>2. $1 + \\tan^2\\theta = \\sec^2\\theta$<br>3. $1 + \\cot^2\\theta = \\csc^2\\theta$', layer2: '• $\\sec\\theta + \\tan\\theta = p \\implies \\sec\\theta - \\tan\\theta = 1/p$.' },
-    { classLevel: 11, board: 'ALL', chapter: 'Complex Numbers', videoUrl: '', layer1: '1. $i^2 = -1, i^3 = -i, i^4 = 1$.<br>2. Modulus $|z| = \\sqrt{x^2 + y^2}$, $z\\bar{z} = |z|^2$.', layer2: '• $\\sqrt{a}\\sqrt{b} = -\\sqrt{ab}$ when BOTH $a < 0$ and $b < 0$!' },
-    { classLevel: 11, board: 'ALL', chapter: 'Conic Sections', videoUrl: '', layer1: '1. Parabola: $y^2 = 4ax$, focus $(a,0)$, latus rectum $= 4a$.<br>2. Ellipse $e < 1$; Hyperbola $e > 1$.', layer2: '• Notice the $+$ sign in hyperbola eccentricity $e = \\sqrt{1 + b^2/a^2}$ vs $-$ in ellipse!' },
-    { classLevel: 12, board: 'ALL', chapter: 'Matrices & Determinants', videoUrl: '', layer1: '1. $|kA| = k^n|A|$ for order $n$.<br>2. $|\\text{adj } A| = |A|^{n-1}$, $A^{-1} = \\frac{1}{|A|}\\text{adj } A$.', layer2: '• $(AB)^{-1} = B^{-1}A^{-1}$ (reversal law applies to transpose and inverse).' },
-    { classLevel: 12, board: 'ALL', chapter: 'Integrals', videoUrl: '', layer1: '1. King’s Property: $\\int_a^b f(x)dx = \\int_a^b f(a+b-x)dx$.<br>2. $\\int e^x[f(x) + f\\prime(x)]dx = e^x f(x) + C$.', layer2: '• For definite integrals, ALWAYS check if the integrand is an odd function on $[-a, a]$ (integral $= 0$).' }
-  ],
+    // CLASS 8 MATHEMATICS (4 Chapters)
+    { classLevel: 8, board: 'ALL', chapter: 'Rational Numbers', videoUrl: '',
+      layer1: '1. Closure & Commutativity: Rational numbers are closed under $+, -, \\times$.<br>2. Additive Identity: $a + 0 = a$; Multiplicative Identity: $a \\times 1 = a$.<br>3. Distributivity: $a(b + c) = ab + ac$.',
+      layer2: '• Division by zero is undefined; $0$ has no multiplicative inverse (reciprocal).' },
+    { classLevel: 8, board: 'ALL', chapter: 'Linear Equations in One Variable', videoUrl: '',
+      layer1: '1. Standard Form: $ax + b = 0 \\implies x = -\\frac{b}{a}$ ($a \\neq 0$).<br>2. Cross-Multiplication: $\\frac{ax+b}{cx+d} = \\frac{p}{q} \\implies q(ax+b) = p(cx+d)$.',
+      layer2: '• Always flip the sign ($+$ to $-$, $\\times$ to $\\div$) when transposing a term across the $=$ sign.' },
+    { classLevel: 8, board: 'ALL', chapter: 'Algebraic Expressions', videoUrl: '',
+      layer1: '1. $(a + b)^2 = a^2 + 2ab + b^2$<br>2. $(a - b)^2 = a^2 - 2ab + b^2$<br>3. $a^2 - b^2 = (a + b)(a - b)$<br>4. $(x + a)(x + b) = x^2 + (a + b)x + ab$',
+      layer2: '• Common Mistake: $(a + b)^2 \\neq a^2 + b^2$ — never forget the middle $2ab$ term!' },
+    { classLevel: 8, board: 'ALL', chapter: 'Mensuration', videoUrl: '',
+      layer1: '1. Cube: $\\text{LSA} = 4a^2$, $\\text{TSA} = 6a^2$, $\\text{Vol} = a^3$.<br>2. Cuboid: $\\text{TSA} = 2(lb + bh + hl)$, $\\text{Vol} = lbh$.<br>3. Cylinder: $\\text{CSA} = 2\\pi rh$, $\\text{TSA} = 2\\pi r(r + h)$, $\\text{Vol} = \\pi r^2 h$.',
+      layer2: '• Always convert all dimensions ($\\text{cm}$, $\\text{m}$, $\\text{mm}$) to the same unit before multiplying!' },
+
+    // CLASS 9 MATHEMATICS (4 Chapters)
+    { classLevel: 9, board: 'ALL', chapter: 'Number Systems', videoUrl: '',
+      layer1: '1. Rationalizing Factor of $\\frac{1}{\\sqrt{a} + \\sqrt{b}}$ is $\\sqrt{a} - \\sqrt{b}$.<br>2. Laws of Exponents: $a^m \\cdot a^n = a^{m+n}$, $\\frac{a^m}{a^n} = a^{m-n}$, $(a^m)^n = a^{mn}$, $a^0 = 1$.',
+      layer2: '• Non-terminating recurring decimals are rational, whereas non-terminating non-recurring decimals (like $\\pi, \\sqrt{2}$) are irrational.' },
+    { classLevel: 9, board: 'ALL', chapter: 'Polynomials', videoUrl: '',
+      layer1: '1. Remainder Theorem: Remainder of $p(x) \\div (x - a)$ is $p(a)$.<br>2. Factor Theorem: $(x - a)$ is a factor of $p(x) \\iff p(a) = 0$.<br>3. $x^3 + y^3 + z^3 - 3xyz = (x+y+z)(x^2+y^2+z^2-xy-yz-zx)$.',
+      layer2: '• If $x + y + z = 0$, then $x^3 + y^3 + z^3 = 3xyz$ (frequently tested in Board & Olympiad exams).' },
+    { classLevel: 9, board: 'ALL', chapter: 'Coordinate Geometry', videoUrl: '',
+      layer1: '1. Quadrant Signs: $\\text{I}(+,+)$, $\\text{II}(-,+)$, $\\text{III}(-,-)$, $\\text{IV}(+,-)$.<br>2. Abscissa $= x$-coordinate; Ordinate $= y$-coordinate.',
+      layer2: '• Equation of x-axis is $y = 0$; equation of y-axis is $x = 0$.' },
+    { classLevel: 9, board: 'ALL', chapter: 'Triangles & Circles', videoUrl: '',
+      layer1: '1. Congruence Criteria: $\\text{SAS, ASA, AAS, SSS, RHS}$.<br>2. Angle subtended by an arc at the center is double the angle subtended at any point on the remaining part of the circle.<br>3. Opposite angles of a cyclic quadrilateral sum to $180^\\circ$.',
+      layer2: '• Angle in a semicircle is always $90^\\circ$.' },
+
+    // CLASS 10 MATHEMATICS (5 Chapters)
+    { classLevel: 10, board: 'ALL', chapter: 'Real Numbers', videoUrl: '',
+      layer1: '1. Fundamental Theorem of Arithmetic: Every composite number can be uniquely expressed as a product of primes.<br>2. $\\text{HCF}(a, b) \\times \\text{LCM}(a, b) = a \\times b$.',
+      layer2: '• $\\text{HCF} \\times \\text{LCM} = \\text{Product}$ holds ONLY for two positive integers, NOT for three numbers!' },
+    { classLevel: 10, board: 'ALL', chapter: 'Quadratic Equations', videoUrl: '',
+      layer1: '1. Quadratic Formula: $$x = \\frac{-b \\pm \\sqrt{b^2 - 4ac}}{2a}$$<br>2. Discriminant $D = b^2 - 4ac$: $D > 0$ (distinct real roots), $D = 0$ (equal real roots), $D < 0$ (no real roots).',
+      layer2: '• Sum of roots $\\alpha + \\beta = -\\frac{b}{a}$; Product of roots $\\alpha\\beta = \\frac{c}{a}$.' },
+    { classLevel: 10, board: 'ALL', chapter: 'Arithmetic Progressions', videoUrl: '',
+      layer1: '1. $n^{\\text{th}}$ Term: $a_n = a + (n - 1)d$.<br>2. Sum of $n$ Terms: $S_n = \\frac{n}{2}[2a + (n - 1)d] = \\frac{n}{2}(a + l)$.<br>3. $a_n = S_n - S_{n-1}$.',
+      layer2: '• Three numbers in AP are best chosen as $(a - d), a, (a + d)$ so $d$ cancels out when summing.' },
+    { classLevel: 10, board: 'ALL', chapter: 'Trigonometry', videoUrl: '',
+      layer1: '1. $\\sin^2\\theta + \\cos^2\\theta = 1$<br>2. $1 + \\tan^2\\theta = \\sec^2\\theta$<br>3. $1 + \\cot^2\\theta = \\csc^2\\theta$',
+      layer2: '• Key Identity Shortcut: If $\\sec\\theta + \\tan\\theta = p$, then $\\sec\\theta - \\tan\\theta = \\frac{1}{p}$.' },
+    { classLevel: 10, board: 'ALL', chapter: 'Coordinate Geometry', videoUrl: '',
+      layer1: '1. Distance Formula: $d = \\sqrt{(x_2 - x_1)^2 + (y_2 - y_1)^2}$.<br>2. Section Formula: $\\left(\\frac{m_1x_2 + m_2x_1}{m_1 + m_2}, \\frac{m_1y_2 + m_2y_1}{m_1 + m_2}\\right)$.<br>3. Midpoint: $\\left(\\frac{x_1+x_2}{2}, \\frac{y_1+y_2}{2}\\right)$.',
+      layer2: '• Three points $A, B, C$ are collinear if $AB + BC = AC$ or area of $\\triangle ABC = 0$.' },
+
+    // CLASS 11 MATHEMATICS (7 Chapters)
+    { classLevel: 11, board: 'ALL', chapter: 'Sets & Functions', videoUrl: '',
+      layer1: '1. $n(A \\cup B) = n(A) + n(B) - n(A \\cap B)$.<br>2. De Morgan’s Laws: $(A \\cup B)\\prime = A\\prime \\cap B\\prime$, $(A \\cap B)\\prime = A\\prime \\cup B\\prime$.<br>3. Number of subsets of a set with $n$ elements is $2^n$.',
+      layer2: '• Domain Trap: Inside $\\sqrt{f(x)}$, require $f(x) \\ge 0$; in $\\frac{1}{\\sqrt{f(x)}}$, require $f(x) > 0$.' },
+    { classLevel: 11, board: 'ALL', chapter: 'Trigonometry', videoUrl: '',
+      layer1: '1. $\\sin(A \\pm B) = \\sin A\\cos B \\pm \\cos A\\sin B$<br>2. $\\cos(A \\pm B) = \\cos A\\cos B \\mp \\sin A\\sin B$<br>3. $\\sin 2A = 2\\sin A\\cos A = \\frac{2\\tan A}{1+\\tan^2 A}$; $\\cos 2A = \\cos^2 A - \\sin^2 A = 1 - 2\\sin^2 A$.',
+      layer2: '• Range of $a\\sin x + b\\cos x$ is $[-\\sqrt{a^2 + b^2}, +\\sqrt{a^2 + b^2}]$.' },
+    { classLevel: 11, board: 'ALL', chapter: 'Complex Numbers', videoUrl: '',
+      layer1: '1. $i^2 = -1, i^3 = -i, i^4 = 1$; sum of 4 consecutive powers of $i$ is $0$.<br>2. Modulus $|z| = \\sqrt{x^2 + y^2}$, $z\\bar{z} = |z|^2$.<br>3. Cube roots of unity: $1 + \\omega + \\omega^2 = 0$, $\\omega^3 = 1$.',
+      layer2: '• $\\sqrt{a}\\sqrt{b} = -\\sqrt{ab}$ when BOTH $a < 0$ and $b < 0$!' },
+    { classLevel: 11, board: 'ALL', chapter: 'Quadratic Equations', videoUrl: '',
+      layer1: '1. If $\\alpha, \\beta$ are roots of $ax^2 + bx + c = 0$, then $|\\alpha - \\beta| = \\frac{\\sqrt{D}}{|a|}$.<br>2. Condition for common root between two quadratics: $(c_1a_2 - c_2a_1)^2 = (b_1c_2 - b_2c_1)(a_1b_2 - a_2b_1)$.',
+      layer2: '• For $ax^2 + bx + c > 0$ for all $x \\in \\mathbb{R}$, we MUST have $a > 0$ AND $D < 0$.' },
+    { classLevel: 11, board: 'ALL', chapter: 'Permutations & Combinations', videoUrl: '',
+      layer1: '1. $^nP_r = \\frac{n!}{(n-r)!}$; $^nC_r = \\frac{n!}{r!(n-r)!}$.<br>2. Circular Permutations of $n$ distinct objects $= (n - 1)!$ (for necklace/garland: $\\frac{(n-1)!}{2}$).',
+      layer2: '• Number of non-negative integral solutions of $x_1 + x_2 + \\dots + x_r = n$ is $^{n+r-1}C_{r-1}$.' },
+    { classLevel: 11, board: 'ALL', chapter: 'Conic Sections', videoUrl: '',
+      layer1: '1. Circle: $(x-h)^2 + (y-k)^2 = r^2$.<br>2. Parabola $y^2 = 4ax$: Focus $(a,0)$, Directrix $x = -a$, LR $= 4a$.<br>3. Ellipse $\\frac{x^2}{a^2} + \\frac{y^2}{b^2} = 1$ ($a>b$): $e = \\sqrt{1 - b^2/a^2}$, LR $= \\frac{2b^2}{a}$.<br>4. Hyperbola $\\frac{x^2}{a^2} - \\frac{y^2}{b^2} = 1$: $e = \\sqrt{1 + b^2/a^2}$.',
+      layer2: '• Always check whether $a^2 > b^2$ or $b^2 > a^2$ in an ellipse before identifying the major axis!' },
+    { classLevel: 11, board: 'ALL', chapter: 'Limits & Derivatives', videoUrl: '',
+      layer1: '1. $\\lim_{x\\to 0}\\frac{\\sin x}{x} = 1$, $\\lim_{x\\to 0}\\frac{\\tan x}{x} = 1$, $\\lim_{x\\to 0}\\frac{e^x - 1}{x} = 1$, $\\lim_{x\\to 0}\\frac{\\ln(1+x)}{x} = 1$.<br>2. $\\lim_{x\\to a}\\frac{x^n - a^n}{x - a} = n a^{n-1}$.',
+      layer2: '• L’Hôpital’s Rule is valid ONLY for $\\frac{0}{0}$ or $\\frac{\\infty}{\\infty}$ indeterminate forms.' },
+
+    // CLASS 12 MATHEMATICS (8 Chapters)
+    { classLevel: 12, board: 'ALL', chapter: 'Relations & Functions', videoUrl: '',
+      layer1: '1. Total relations from set $A$ ($m$) to $B$ ($n$) $= 2^{mn}$.<br>2. Reflexive relations on $n$ elements $= 2^{n^2 - n}$; Symmetric relations $= 2^{\\frac{n(n+1)}{2}}$.<br>3. Bijective function $=$ One-One (Injective) $+$ Onto (Surjective).',
+      layer2: '• An inverse function $f^{-1}$ exists if and only if $f$ is bijective.' },
+    { classLevel: 12, board: 'ALL', chapter: 'Inverse Trigonometry', videoUrl: '',
+      layer1: '1. Principal Value Branches: $\\sin^{-1}x \\in [-\\frac{\\pi}{2}, \\frac{\\pi}{2}]$, $\\cos^{-1}x \\in [0, \\pi]$, $\\tan^{-1}x \\in (-\\frac{\\pi}{2}, \\frac{\\pi}{2})$.<br>2. $\\sin^{-1}x + \\cos^{-1}x = \\frac{\\pi}{2}$; $\\tan^{-1}x + \\cot^{-1}x = \\frac{\\pi}{2}$.',
+      layer2: '• Never blindly write $\\sin^{-1}(\\sin x) = x$ unless $x \\in [-\\frac{\\pi}{2}, \\frac{\\pi}{2}]$!' },
+    { classLevel: 12, board: 'ALL', chapter: 'Matrices & Determinants', videoUrl: '',
+      layer1: '1. $|kA| = k^n|A|$ for square matrix of order $n$.<br>2. $|\\text{adj } A| = |A|^{n-1}$; $A(\\text{adj } A) = |A|I$; $A^{-1} = \\frac{1}{|A|}\\text{adj } A$.',
+      layer2: '• Reversal Law: $(AB)^T = B^T A^T$ and $(AB)^{-1} = B^{-1}A^{-1}$.' },
+ Part 2 of `maths-data.js` (PYQs for All 24 Chapters — Paste right below Part 1):
+```javascript
   questions: [
+    // CLASS 8 PYQs
     { classLevel: 8, board: 'ALL', year: '2024', subject: 'Mathematics', chapter: 'Rational Numbers', type: 'MCQ', imageUrl: '', videoUrl: '', question: 'What is the multiplicative inverse of $-\\frac{5}{8} \\times \\frac{16}{15}$?', optionA: '-3/2', optionB: '3/2', optionC: '-2/3', optionD: '2/3', answer: 'A', explanation: 'Product $= -\\frac{2}{3}$, so its multiplicative inverse is $-\\frac{3}{2}$.' },
+    { classLevel: 8, board: 'ALL', year: '2025', subject: 'Mathematics', chapter: 'Linear Equations in One Variable', type: 'NUM', imageUrl: '', videoUrl: '', question: 'Solve for $x$: $3(x - 2) + 4 = 2x + 5$.', optionA: '', optionB: '', optionC: '', optionD: '', answer: '7', explanation: '$3x - 6 + 4 = 2x + 5 \\implies x = 7$.' },
+    { classLevel: 8, board: 'ALL', year: '2025', subject: 'Mathematics', chapter: 'Algebraic Expressions', type: 'NUM', imageUrl: '', videoUrl: '', question: 'If $x + \\frac{1}{x} = 5$, find the value of $x^2 + \\frac{1}{x^2}$.', optionA: '', optionB: '', optionC: '', optionD: '', answer: '23', explanation: '$\\left(x + \\frac{1}{x}\\right)^2 = x^2 + 2 + \\frac{1}{x^2} = 25 \\implies x^2 + \\frac{1}{x^2} = 23$.' },
+    { classLevel: 8, board: 'ALL', year: '2024', subject: 'Mathematics', chapter: 'Mensuration', type: 'MCQ', imageUrl: '', videoUrl: '', question: 'Find the lateral surface area of a cube of side $5\\text{ cm}$.', optionA: '100 cm²', optionB: '125 cm²', optionC: '150 cm²', optionD: '75 cm²', answer: 'A', explanation: 'LSA of cube $= 4a^2 = 4(5^2) = 100\\text{ cm}^2$.' },
+
+    // CLASS 9 PYQs
+    { classLevel: 9, board: 'ALL', year: '2025', subject: 'Mathematics', chapter: 'Number Systems', type: 'MCQ', imageUrl: '', videoUrl: '', question: 'Simplify: $(\\sqrt{5} + \\sqrt{2})^2$', optionA: '7 + 2√10', optionB: '7 + √10', optionC: '3 + 2√10', optionD: '7 - 2√10', answer: 'A', explanation: '$(\\sqrt{5})^2 + (\\sqrt{2})^2 + 2\\sqrt{10} = 7 + 2\\sqrt{10}$.' },
     { classLevel: 9, board: 'ALL', year: '2025', subject: 'Mathematics', chapter: 'Polynomials', type: 'NUM', imageUrl: '', videoUrl: '', question: 'Find the remainder when $p(x) = x^3 - 3x^2 + 4x + 5$ is divided by $(x - 2)$.', optionA: '', optionB: '', optionC: '', optionD: '', answer: '9', explanation: 'By Remainder Theorem, $p(2) = 8 - 12 + 8 + 5 = 9$.' },
-    { classLevel: 10, board: 'ALL', year: '2025', subject: 'Mathematics', chapter: 'Quadratic Equations', type: 'MCQ', imageUrl: '', videoUrl: '', question: 'If $2x^2 + kx + 3 = 0$ has two equal real roots, find the positive value of $k$.', optionA: '2√6', optionB: '√6', optionC: '3√2', optionD: '6', answer: 'A', explanation: '$D = b^2 - 4ac = 0 \\implies k^2 - 24 = 0 \\implies k = 2\\sqrt{6}$.' },
-    { classLevel: 10, board: 'ALL', year: '2024', subject: 'Mathematics', chapter: 'Trigonometry', type: 'MCQ', imageUrl: '', videoUrl: '', question: 'Evaluate: $9\\sec^2 A - 9\\tan^2 A$', optionA: '1', optionB: '9', optionC: '8', optionD: '0', answer: 'B', explanation: '$9(\\sec^2 A - \\tan^2 A) = 9(1) = 9$.' },
+    { classLevel: 9, board: 'ALL', year: '2024', subject: 'Mathematics', chapter: 'Coordinate Geometry', type: 'MCQ', imageUrl: '', videoUrl: '', question: 'In which quadrant does the point $(-4, 5)$ lie?', optionA: 'I Quadrant', optionB: 'II Quadrant', optionC: 'III Quadrant', optionD: 'IV Quadrant', answer: 'B', explanation: 'Negative $x$ and positive $y$ lies in Quadrant II.' },
+    { classLevel: 9, board: 'ALL', year: '2025', subject: 'Mathematics', chapter: 'Triangles & Circles', type: 'NUM', imageUrl: '', videoUrl: '', question: 'In a cyclic quadrilateral $ABCD$, if $\\angle A = 75^\\circ$, find $\\angle C$ in degrees.', optionA: '', optionB: '', optionC: '', optionD: '', answer: '105', explanation: 'Opposite angles of a cyclic quadrilateral sum to $180^\\circ$, so $\\angle C = 180^\\circ - 75^\\circ = 105^\\circ$.' },
+
+    // CLASS 10 PYQs
+    { classLevel: 10, board: 'ALL', year: '2025', subject: 'Mathematics', chapter: 'Real Numbers', type: 'MCQ', imageUrl: '', videoUrl: '', question: 'If $\\text{HCF}(306, 657) = 9$, find $\\text{LCM}(306, 657)$.', optionA: '22338', optionB: '22388', optionC: '21338', optionD: '23338', answer: 'A', explanation: '$\\text{LCM} = \\frac{306 \\times 657}{9} = 22338$.' },
+    { classLevel: 10, board: 'ALL', year: '2025', subject: 'Mathematics', chapter: 'Quadratic Equations', type: 'MCQ', imageUrl: '', videoUrl: '', question: 'If $2x^2 + kx + 3 = 0$ has two equal real roots, find the positive value of $k$.', optionA: '2√6', optionB: '√6', optionC: '3√2', optionD: '6', answer: 'A', explanation: '$D = k^2 - 4(2)(3) = 0 \\implies k = \\sqrt{24} = 2\\sqrt{6}$.' },
+    { classLevel: 10, board: 'ALL', year: '2024', subject: 'Mathematics', chapter: 'Arithmetic Progressions', type: 'NUM', imageUrl: '', videoUrl: '', question: 'Find the 10th term of the AP: $2, 7, 12, \\dots$', optionA: '', optionB: '', optionC: '', optionD: '', answer: '47', explanation: '$a_{10} = 2 + 9(5) = 47$.' },
+    { classLevel: 10, board: 'ALL', year: '2025', subject: 'Mathematics', chapter: 'Trigonometry', type: 'MCQ', imageUrl: '', videoUrl: '', question: 'Evaluate: $9\\sec^2 A - 9\\tan^2 A$', optionA: '1', optionB: '9', optionC: '8', optionD: '0', answer: 'B', explanation: '$9(\\sec^2 A - \\tan^2 A) = 9(1) = 9$.' },
+    { classLevel: 10, board: 'ALL', year: '2024', subject: 'Mathematics', chapter: 'Coordinate Geometry', type: 'NUM', imageUrl: '', videoUrl: '', question: 'Find the distance between points $(2, 3)$ and $(5, 7)$.', optionA: '', optionB: '', optionC: '', optionD: '', answer: '5', explanation: '$d = \\sqrt{(5-2)^2 + (7-3)^2} = \\sqrt{9 + 16} = 5$.' },
+
+    // CLASS 11 PYQs
+    { classLevel: 11, board: 'ALL', year: '2025', subject: 'Mathematics', chapter: 'Sets & Functions', type: 'NUM', imageUrl: '', videoUrl: '', question: 'In a group of $70$ people, $37$ like coffee, $52$ like tea, and each person likes at least one of the two drinks. How many people like both coffee and tea?', optionA: '', optionB: '', optionC: '', optionD: '', answer: '19', explanation: '$n(C \\cap T) = 37 + 52 - 70 = 19$.' },
+    { classLevel: 11, board: 'ALL', year: '2024', subject: 'Mathematics', chapter: 'Trigonometry', type: 'NUM', imageUrl: '', videoUrl: '', question: 'Find the maximum value of $3\\sin x + 4\\cos x + 5$.', optionA: '', optionB: '', optionC: '', optionD: '', answer: '10', explanation: 'Max of $3\\sin x + 4\\cos x$ is $\\sqrt{3^2 + 4^2} = 5 \\implies 5 + 5 = 10$.' },
     { classLevel: 11, board: 'ALL', year: '2025', subject: 'Mathematics', chapter: 'Complex Numbers', type: 'MCQ', imageUrl: '', videoUrl: '', question: 'Find the value of $i^{2025} + i^{2026} + i^{2027} + i^{2028}$.', optionA: '0', optionB: '1', optionC: '-1', optionD: 'i', answer: 'A', explanation: 'Sum of any four consecutive powers of $i$ is always $0$.' },
+    { classLevel: 11, board: 'ALL', year: '2025', subject: 'Mathematics', chapter: 'Quadratic Equations', type: 'NUM', imageUrl: '', videoUrl: '', question: 'If $\\alpha, \\beta$ are the roots of $x^2 - 5x + 6 = 0$, find $\\alpha^2 + \\beta^2$.', optionA: '', optionB: '', optionC: '', optionD: '', answer: '13', explanation: '$\\alpha^2 + \\beta^2 = (\\alpha + \\beta)^2 - 2\\alpha\\beta = 25 - 12 = 13$.' },
+    { classLevel: 11, board: 'ALL', year: '2024', subject: 'Mathematics', chapter: 'Permutations & Combinations', type: 'NUM', imageUrl: '', videoUrl: '', question: 'How many 3-digit even numbers can be formed from digits $1, 2, 3, 4, 5$ without repetition?', optionA: '', optionB: '', optionC: '', optionD: '', answer: '24', explanation: 'Units place has 2 choices ($2,4$), remaining two places $4 \\times 3 = 12 \\implies 24$.' },
     { classLevel: 11, board: 'ALL', year: '2025', subject: 'Mathematics', chapter: 'Conic Sections', type: 'MCQ', imageUrl: '', videoUrl: '', question: 'Find the eccentricity of the hyperbola $\\frac{x^2}{16} - \\frac{y^2}{9} = 1$.', optionA: '5/4', optionB: '3/4', optionC: '4/5', optionD: '5/3', answer: 'A', explanation: '$e = \\sqrt{1 + b^2/a^2} = \\sqrt{1 + 9/16} = 5/4$.' },
+    { classLevel: 11, board: 'ALL', year: '2024', subject: 'Mathematics', chapter: 'Limits & Derivatives', type: 'NUM', imageUrl: '', videoUrl: '', question: 'Evaluate: $\\lim_{x \\to 0} \\frac{\\sin 5x}{x}$', optionA: '', optionB: '', optionC: '', optionD: '', answer: '5', explanation: '$\\lim_{x \\to 0} 5 \\cdot \\frac{\\sin 5x}{5x} = 5$.' },
+
+    // CLASS 12 PYQs
+    { classLevel: 12, board: 'ALL', year: '2025', subject: 'Mathematics', chapter: 'Relations & Functions', type: 'NUM', imageUrl: '', videoUrl: '', question: 'If set $A$ contains $3$ elements, how many reflexive relations can be defined on $A$?', optionA: '', optionB: '', optionC: '', optionD: '', answer: '64', explanation: 'Number of reflexive relations $= 2^{n^2 - n} = 2^{9 - 3} = 2^6 = 64$.' },
+    { classLevel: 12, board: 'ALL', year: '2024', subject: 'Mathematics', chapter: 'Inverse Trigonometry', type: 'MCQ', imageUrl: '', videoUrl: '', question: 'Find the principal value of $\\cos^{-1}\\left(-\\frac{1}{2}\\right)$.', optionA: '2π/3', optionB: 'π/3', optionC: '-π/3', optionD: '5π/6', answer: 'A', explanation: '$\\cos^{-1}(-1/2) = \\pi - \\cos^{-1}(1/2) = \\pi - \\frac{\\pi}{3} = \\frac{2\\pi}{3}$.' },
     { classLevel: 12, board: 'ALL', year: '2025', subject: 'Mathematics', chapter: 'Matrices & Determinants', type: 'NUM', imageUrl: '', videoUrl: '', question: 'If $A$ is a square matrix of order $3$ and $|A| = 4$, find $|2A|$.', optionA: '', optionB: '', optionC: '', optionD: '', answer: '32', explanation: '$|kA| = k^n |A| = 2^3 \\times 4 = 32$.' },
-    { classLevel: 12, board: 'ALL', year: '2025', subject: 'Mathematics', chapter: 'Integrals', type: 'NUM', imageUrl: '', videoUrl: '', question: 'Evaluate: $\\frac{4}{\\pi} \\int_0^{\\pi/2} \\frac{\\sin^3 x}{\\sin^3 x + \\cos^3 x}\\,dx$', optionA: '', optionB: '', optionC: '', optionD: '', answer: '1', explanation: 'Using King’s Property, the integral equals $\\pi/4$, so multiplying by $4/\\pi$ gives $1$.' }
+    { classLevel: 12, board: 'ALL', year: '2024', subject: 'Mathematics', chapter: 'Continuity & Differentiability', type: 'MCQ', imageUrl: '', videoUrl: '', question: 'Find $\\frac{dy}{dx}$ if $y = \\sin(x^2 + 5)$.', optionA: '2x cos(x² + 5)', optionB: 'cos(x² + 5)', optionC: '-2x cos(x² + 5)', optionD: '2x sin(x² + 5)', answer: 'A', explanation: 'By Chain Rule, $\\frac{dy}{dx} = \\cos(x^2 + 5) \\cdot 2x$.' },
+    { classLevel: 12, board: 'ALL', year: '2025', subject: 'Mathematics', chapter: 'Integrals', type: 'NUM', imageUrl: '', videoUrl: '', question: 'Evaluate: $\\frac{4}{\\pi} \\int_0^{\\pi/2} \\frac{\\sin^3 x}{\\sin^3 x + \\cos^3 x}\\,dx$', optionA: '', optionB: '', optionC: '', optionD: '', answer: '1', explanation: 'Using King’s Property, the integral equals $\\pi/4$, so multiplying by $4/\\pi$ gives $1$.' },
+        { classLevel: 12, board: 'ALL', year: '2024', subject: 'Mathematics', chapter: 'Differential Equations', type: 'NUM', imageUrl: '', videoUrl: '', question: 'Find the sum of the order and degree of the differential equation: $\\left(\\frac{d^2y}{dx^2}\\right)^3 + \\left(\\frac{dy}{dx}\\right)^4 + y = 0$.', optionA: '', optionB: '', optionC: '', optionD: '', answer: '5', explanation: 'Order $= 2$, Degree $= 3 \\implies 2 + 3 = 5$.' },
+    { classLevel: 12, board: 'ALL', year: '2025', subject: 'Mathematics', chapter: 'Vectors & 3D Geometry', type: 'MCQ', imageUrl: '', videoUrl: '', question: 'If $\\vec{a} = 2\\hat{i} - \\hat{j} + 2\\hat{k}$, find the unit vector in the direction of $\\vec{a}$.', optionA: '(2i - j + 2k)/3', optionB: '(2i - j + 2k)/9', optionC: '(2i + j + 2k)/3', optionD: '2i - j + 2k', answer: 'A', explanation: '$|\\vec{a}| = \\sqrt{4 + 1 + 4} = 3 \\implies \\hat{a} = \\frac{2\\hat{i} - \\hat{j} + 2\\hat{k}}{3}$.' },
+    { classLevel: 12, board: 'ALL', year: '2025', subject: 'Mathematics', chapter: 'Probability', type: 'MCQ', imageUrl: '', videoUrl: '', question: 'If $P(A) = 0.4$, $P(B) = 0.5$, and $A, B$ are independent events, find $P(A \\cap B)$.', optionA: '0.20', optionB: '0.90', optionC: '0.10', optionD: '0.45', answer: 'A', explanation: 'For independent events, $P(A \\cap B) = P(A) \\cdot P(B) = 0.4 \\times 0.5 = 0.20$.' }
   ]
 };
