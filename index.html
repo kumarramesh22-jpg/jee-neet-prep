@@ -14,6 +14,7 @@
     const addScript = (parts) => {
       const s = document.createElement('script');
       s.src = parts.join('/');
+      s.async = false;
       document.head.appendChild(s);
     };
     const addCss = (parts) => {
