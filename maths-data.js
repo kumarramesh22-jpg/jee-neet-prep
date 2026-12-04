@@ -137,15 +137,74 @@ window.MATHS_DATA = {
       `
     },
 
-    { classLevel: 11, board: 'ALL', chapter: 'Permutations & Combinations', videoUrl: '',
-      layer1: '1. $^nP_r = \\frac{n!}{(n-r)!}$; $^nC_r = \\frac{n!}{r!(n-r)!}$.<br>2. Circular Permutations of $n$ distinct objects $= (n - 1)!$ (for necklace/garland: $\\frac{(n-1)!}{2}$).',
-      layer2: '• Number of non-negative integral solutions of $x_1 + x_2 + \\dots + x_r = n$ is $^{n+r-1}C_{r-1}$.' },
+      { classLevel: 11, board: 'ALL', chapter: 'Permutations & Combinations', videoUrl: '',
+      layer1: `
+        <div class="space-y-3">
+          <p><strong>1. Fundamental Principles & Selection:</strong><br>
+          • Arrangements: $^nP_r = \\frac{n!}{(n - r)!}$ &nbsp;|&nbsp; Selections: $^nC_r = \\frac{n!}{r!(n - r)!}$, $^nC_r + ^nC_{r-1} = ^{n+1}C_r$.<br>
+          • Arrangements of $n$ objects with $p$ alike, $q$ alike, $r$ alike $= \\frac{n!}{p!\\,q!\\,r!}$.</p>
+          <p><strong>2. Beggar’s / Stars & Bars Method (JEE Core):</strong><br>
+          • Number of non-negative integral solutions ($x_i \\ge 0$) to $x_1 + x_2 + \\dots + x_r = n$ is $^{n + r - 1}C_{r - 1}$.<br>
+          • Number of positive integral solutions ($x_i \\ge 1$) is $^{n - 1}C_{r - 1}$.</p>
+          <p><strong>3. Derangements ($D_n$):</strong> Number of ways to put $n$ letters into $n$ addressed envelopes so NO letter goes into its right envelope:<br>
+          $$D_n = n!\\left(1 - \\frac{1}{1!} + \\frac{1}{2!} - \\frac{1}{3!} + \\dots + \\frac{(-1)^n}{n!}\\right)$$ ($D_2 = 1,\\ D_3 = 2,\\ D_4 = 9,\\ D_5 = 44$).</p>
+          <div class="p-3 rounded-lg bg-slate-900 border border-indigo-500/30">
+            <strong>JEE Worked Example:</strong> Find the number of positive integral solutions to $x + y + z = 12$.<br>
+            <em>Solution:</em> Using $^{n-1}C_{r-1}$ with $n = 12, r = 3$: $^{12-1}C_{3-1} = {}^{11}C_2 = \\frac{11 \\times 10}{2} = 55$.
+          </div>
+        </div>
+      `,
+      layer2: `
+        <ul class="list-disc pl-5 space-y-1.5">
+          <li><strong>Gap Method vs String Method:</strong> When items must NEVER be together, arrange the other items first and place restricted items in the gaps. When items must ALWAYS be together, tie them into a single unit.</li>
+          <li><strong>Circular Permutations:</strong> $n$ distinct people around a table $= (n - 1)!$; beads in a necklace $= \\frac{(n - 1)!}{2}$ (clockwise/anticlockwise identical).</li>
+        </ul>
+      `
+    },
     { classLevel: 11, board: 'ALL', chapter: 'Conic Sections', videoUrl: '',
-      layer1: '1. Circle: $(x-h)^2 + (y-k)^2 = r^2$.<br>2. Parabola $y^2 = 4ax$: Focus $(a,0)$, Directrix $x = -a$, LR $= 4a$.<br>3. Ellipse $\\frac{x^2}{a^2} + \\frac{y^2}{b^2} = 1$ ($a>b$): $e = \\sqrt{1 - b^2/a^2}$, LR $= \\frac{2b^2}{a}$.<br>4. Hyperbola $\\frac{x^2}{a^2} - \\frac{y^2}{b^2} = 1$: $e = \\sqrt{1 + b^2/a^2}$.',
-      layer2: '• Always check whether $a^2 > b^2$ or $b^2 > a^2$ in an ellipse before identifying the major axis!' },
+      layer1: `
+        <div class="space-y-3">
+          <p><strong>1. Circle ($x^2 + y^2 + 2gx + 2fy + c = 0$):</strong><br>
+          • Center $(-g, -f)$, Radius $r = \\sqrt{g^2 + f^2 - c}$.<br>
+          • Tangent at $(x_1, y_1)$: $T = 0 \\implies xx_1 + yy_1 + g(x + x_1) + f(y + y_1) + c = 0$.</p>
+          <p><strong>2. Parabola ($y^2 = 4ax$):</strong><br>
+          • Focus $(a, 0)$, Vertex $(0, 0)$, Directrix $x + a = 0$, Latus Rectum $= 4a$.<br>
+          • Parametric point $(at^2, 2at)$; Tangent with slope $m$: $y = mx + \\frac{a}{m}$.<br>
+          • Focal Chord property: If ends are $t_1, t_2$, then $t_1 t_2 = -1$.</p>
+          <p><strong>3. Ellipse ($\\frac{x^2}{a^2} + \\frac{y^2}{b^2} = 1,\\ a > b$) & Hyperbola ($\\frac{x^2}{a^2} - \\frac{y^2}{b^2} = 1$):</strong><br>
+          • Ellipse: $b^2 = a^2(1 - e^2)$, Foci $(\\pm ae, 0)$, Directrices $x = \\pm\\frac{a}{e}$, $\\text{LR} = \\frac{2b^2}{a}$.<br>
+          • Hyperbola: $b^2 = a^2(e^2 - 1)$, Foci $(\\pm ae, 0)$, Asymptotes $y = \\pm\\frac{b}{a}x$, Rectangular Hyperbola ($a = b$) has $e = \\sqrt{2}$.</p>
+        </div>
+      `,
+      layer2: `
+        <ul class="list-disc pl-5 space-y-1.5">
+          <li><strong>Director Circle Locus:</strong> Locus of intersection of perpendicular tangents: Circle $x^2 + y^2 = 2r^2$; Parabola $x + a = 0$ (its directrix!); Ellipse $x^2 + y^2 = a^2 + b^2$.</li>
+          <li><strong>Chord with Given Midpoint $(x_1, y_1)$:</strong> Universal formula $T = S_1$ works for EVERY conic!</li>
+        </ul>
+      `
+    },
     { classLevel: 11, board: 'ALL', chapter: 'Limits & Derivatives', videoUrl: '',
-      layer1: '1. $\\lim_{x\\to 0}\\frac{\\sin x}{x} = 1$, $\\lim_{x\\to 0}\\frac{\\tan x}{x} = 1$, $\\lim_{x\\to 0}\\frac{e^x - 1}{x} = 1$, $\\lim_{x\\to 0}\\frac{\\ln(1+x)}{x} = 1$.<br>2. $\\lim_{x\\to a}\\frac{x^n - a^n}{x - a} = n a^{n-1}$.',
-      layer2: '• L’Hôpital’s Rule is valid ONLY for $\\frac{0}{0}$ or $\\frac{\\infty}{\\infty}$ indeterminate forms.' },
+      layer1: `
+        <div class="space-y-3">
+          <p><strong>1. Standard Trigonometric & Exponential Limits:</strong><br>
+          • $\\lim_{x\\to 0}\\frac{\\sin x}{x} = \\lim_{x\\to 0}\\frac{\\tan x}{x} = \\lim_{x\\to 0}\\frac{\\sin^{-1}x}{x} = 1$<br>
+          • $\\lim_{x\\to 0}\\frac{1 - \\cos x}{x^2} = \\frac{1}{2}$ &nbsp;|&nbsp; $\\lim_{x\\to 0}\\frac{a^x - 1}{x} = \\ln a$ &nbsp;|&nbsp; $\\lim_{x\\to 0}\\frac{\\ln(1 + x)}{x} = 1$</p>
+          <p><strong>2. The $1^\\infty$ Indeterminate Form (JEE Master Shortcut):</strong><br>
+          If $\\lim_{x\\to a} f(x) = 1$ and $\\lim_{x\\to a} g(x) = \\infty$, then:
+          $$\\lim_{x\\to a} [f(x)]^{g(x)} = e^{\\lim_{x\\to a} [f(x) - 1]\\cdot g(x)}$$</p>
+          <p><strong>3. Maclaurin Series Expansions (Fastest for Hard JEE Limits):</strong><br>
+          • $\\sin x = x - \\frac{x^3}{3!} + \\frac{x^5}{5!} - \\dots$ &nbsp;|&nbsp; $\\cos x = 1 - \\frac{x^2}{2!} + \\frac{x^4}{4!} - \\dots$<br>
+          • $e^x = 1 + x + \\frac{x^2}{2!} + \\frac{x^3}{3!} + \\dots$ &nbsp;|&nbsp; $\\ln(1 + x) = x - \\frac{x^2}{2} + \\frac{x^3}{3} - \\dots$</p>
+        </div>
+      `,
+      layer2: `
+        <ul class="list-disc pl-5 space-y-1.5">
+          <li><strong>L’Hôpital’s Rule Warning:</strong> Verify the form is strictly $\\frac{0}{0}$ or $\\frac{\\infty}{\\infty}$ BEFORE differentiating numerator and denominator separately!</li>
+          <li><strong>Sandwich (Squeeze) Theorem:</strong> Essential when evaluating limits containing $[x]$ or bounded oscillating terms like $x^2 \\sin(1/x) \\to 0$ as $x \\to 0$.</li>
+        </ul>
+      `
+    },
+
 
     // CLASS 12 MATHEMATICS (8 Chapters)
     { classLevel: 12, board: 'ALL', chapter: 'Relations & Functions', videoUrl: '',
