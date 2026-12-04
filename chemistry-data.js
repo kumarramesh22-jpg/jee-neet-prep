@@ -265,8 +265,8 @@ window.CHEMISTRY_DATA = {
       layer1: `
         <div class="space-y-3">
           <p><strong>1. Name Reactions Master Table (JEE/NEET Guaranteed Questions):</strong><br>
-          • <strong>Rosenmund Reduction:</strong> $\text{RCOCl} + \text{H}_2 \xrightarrow{\text{Pd/BaSO}_4} \text{RCHO}$.<br>
-          • <strong>Stephen Reaction:</strong> $\text{RCN} \xrightarrow{\text{SnCl}_2/\text{HCl},\ \text{H}_3\text{O}^+} \text{RCHO}$ (or use $\text{DIBAL-H}$).<br>
+          • <strong>Rosenmund Reduction:</strong> $\text{RCOCl} + \text{H}_2 \\xrightarrow{\text{Pd/BaSO}_4} \text{RCHO}$.<br>
+          • <strong>Stephen Reaction:</strong> $\text{RCN} \\xrightarrow{\text{SnCl}_2/\text{HCl},\ \text{H}_3\text{O}^+} \text{RCHO}$ (or use $\text{DIBAL-H}$).<br>
           • <strong>Clemmensen vs Wolff-Kishner Reduction ($>\text{C=O} \to -\text{CH}_2-$):</strong> Clemmensen ($\text{Zn-Hg / conc. HCl}$, acid-sensitive groups avoided) vs Wolff-Kishner ($\text{NH}_2\text{NH}_2 / \text{KOH}$, base-sensitive groups avoided).</p>
           <p><strong>2. Aldol, Cannizzaro & Haloform Tests:</strong><br>
           • <strong>Aldol Condensation:</strong> Requires $\alpha$-hydrogen + dilute $\text{NaOH} \to \beta$-hydroxy aldehyde/ketone $\xrightarrow{\Delta} \alpha,\beta$-unsaturated carbonyl.<br>
@@ -315,10 +315,10 @@ window.CHEMISTRY_DATA = {
         <ul class="list-disc pl-5 space-y-1.5">
           <li><strong>Vitamin $\text{B}_{12}$ Exception:</strong> Although Vitamin $\text{B}_{12}$ (cyanocobalamin, contains Cobalt) is water-soluble, it is the only water-soluble vitamin stored in the human liver!</li>
         </ul>
-      `
     }
-
+  ],
   questions: [
+
     // CLASS 8 PYQs
     { classLevel: 8, board: 'ALL', year: '2024', subject: 'Chemistry', chapter: 'Synthetic Fibres & Plastics', type: 'MCQ', imageUrl: '', videoUrl: '', question: 'Which thermosetting plastic is used for making electrical switches and handles of cooking utensils?', optionA: 'Bakelite', optionB: 'Polythene', optionC: 'PVC', optionD: 'Nylon', answer: 'A', explanation: 'Bakelite is a thermosetting polymer that is a poor conductor of heat and electricity.' },
     { classLevel: 8, board: 'ALL', year: '2024', subject: 'Chemistry', chapter: 'Metals and Non-Metals', type: 'MCQ', imageUrl: '', videoUrl: '', question: 'Which non-metal is a good conductor of electricity and is used as electrodes in dry cells?', optionA: 'Graphite', optionB: 'Sulphur', optionC: 'Phosphorus', optionD: 'Iodine', answer: 'A', explanation: 'Graphite has free delocalized electrons, making it conduct electricity.' },
