@@ -57,7 +57,7 @@ window.BIOLOGY_DATA = {
           • <strong>Housefly:</strong> <em>Musca domestica</em> | Family: Muscidae | Order: Diptera | Class: Insecta | Phylum: Arthropoda.<br>
           • <strong>Mango:</strong> <em>Mangifera indica</em> | Family: Anacardiaceae | Order: Sapindales | Class: Dicotyledonae | Division: Angiospermae.<br>
           • <strong>Wheat:</strong> <em>Triticum aestivum</em> | Family: Poaceae | Order: Poales | Class: Monocotyledonae | Division: Angiospermae.</p>
-        </div>
+        </div> 
       `,
       layer2: `
         <ul class="list-disc pl-5 space-y-1.5">
