@@ -433,7 +433,9 @@ const ADMIN_EMAIL = "kumarramesh22@gmail.com";
         document.getElementById(`layer-btn-${n}`).className = n === num ? 'px-3 py-1.5 rounded-lg text-xs font-semibold bg-indigo-600 text-white' : 'px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-800 text-slate-300';
       }
       const container = document.getElementById('layer-content');
-      const note = window.state.notes[window.state.chapter];
+      const noteKey = `${window.state.classLevel}_${window.state.exam}_${window.state.chapter}`;
+const note = window.state.notes[noteKey] || window.state.notes[window.state.chapter];
+
 
       if (num === 1) {
         container.innerHTML = `<div class="p-4 bg-slate-950 rounded-lg border border-slate-800 space-y-3">
@@ -819,7 +821,9 @@ const ADMIN_EMAIL = "kumarramesh22@gmail.com";
       }
       for (const note of nRows) {
         await addDoc(collection(db, "notes"), note);
-        window.state.notes[note.chapter] = note;
+    const key = `${note.classLevel || '11'}_${(note.board || 'JEE').toUpperCase()}_${note.chapter}`;
+window.state.notes[key] = note;
+
       }
       status.textContent = `Done! Uploaded ${qRows.length} questions and ${nRows.length} chapter notes to Firebase.`;
     };
@@ -828,7 +832,12 @@ const ADMIN_EMAIL = "kumarramesh22@gmail.com";
       const qSnap = await getDocs(collection(db, "questions"));
       qSnap.forEach(doc => window.state.questions.push(doc.data()));
       const nSnap = await getDocs(collection(db, "notes"));
-      nSnap.forEach(doc => { const d = doc.data(); window.state.notes[d.chapter] = d; });
+    nSnap.forEach(doc => {
+  const d = doc.data();
+  const key = `${d.classLevel || '11'}_${(d.board || 'JEE').toUpperCase()}_${d.chapter}`;
+  window.state.notes[key] = d;
+});
+
     } catch (e) { console.log("Firestore read note:", e.message); }
 
     setExamMode('JEE');
