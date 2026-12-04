@@ -72,9 +72,20 @@ window.CHEMISTRY_DATA = {
     { classLevel: 12, board: 'ALL', chapter: 'd & f Block Elements', videoUrl: '',
       layer1: '1. Spin-only Magnetic Moment: $\\mu = \\sqrt{n(n + 2)}\\text{ BM}$.<br>2. Lanthanoid Contraction: Steady decrease in atomic/ionic radii across the $4f$ series due to poor shielding of $4f$ electrons.',
       layer2: '• Due to lanthanoid contraction, $4d$ ($\\text{Zr}$) and $5d$ ($\\text{Hf}$) transition elements have almost identical atomic radii.' },
-    { classLevel: 12, board: 'ALL', chapter: 'Coordination Compounds', videoUrl: '',
-Part 2 of `chemistry-data.js` (PYQs Across Classes 8–12 — Paste right below Part 1):
-```javascript
+       { classLevel: 12, board: 'ALL', chapter: 'Coordination Compounds', videoUrl: '',
+      layer1: '1. Werner’s Theory: Primary valency = oxidation state (ionizable); Secondary valency = coordination number (non-ionizable).<br>2. Spectrochemical Series: $\\text{I}^- < \\text{Br}^- < \\text{Cl}^- < \\text{F}^- < \\text{H}_2\\text{O} < \\text{NH}_3 < \\text{en} < \\text{CN}^- < \\text{CO}$.',
+      layer2: '• Strong-field ligands ($\\text{CN}^-, \\text{CO}$) pair electrons to form low-spin inner-orbital complexes.' },
+    { classLevel: 12, board: 'ALL', chapter: 'Aldehydes & Ketones', videoUrl: '',
+      layer1: '1. Nucleophilic Addition Reactivity: $\\text{HCHO} > \\text{RCHO} > \\text{RCOR}$ (steric + electronic effects).<br>2. Tollens’ Reagent ($[\\text{Ag}(\\text{NH}_3)_2]^+$) & Fehling’s Solution oxidize aldehydes (silver mirror / red ppt) but NOT ketones.',
+      layer2: '• Aldol Condensation requires at least one $\\alpha$-hydrogen; Cannizzaro Reaction occurs in aldehydes with NO $\\alpha$-hydrogen (e.g., $\\text{HCHO}, \\text{C}_6\\text{H}_5\\text{CHO}$).' },
+    { classLevel: 12, board: 'ALL', chapter: 'Amines', videoUrl: '',
+      layer1: '1. Basicity in Aqueous Solution (Ethyl): $2^\\circ > 3^\\circ > 1^\\circ > \\text{NH}_3$; (Methyl): $2^\\circ > 1^\\circ > 3^\\circ > \\text{NH}_3$.<br>2. Carbylamine Test (Isocyanide test) is given ONLY by primary ($1^\\circ$) aliphatic and aromatic amines.',
+      layer2: '• Aniline does NOT undergo Friedel-Crafts reaction because it forms an insoluble salt with Lewis acid $\\text{AlCl}_3$.' },
+    { classLevel: 12, board: 'ALL', chapter: 'Biomolecules', videoUrl: '',
+      layer1: '1. Sucrose ($\\text{Glucose} + \\text{Fructose}$) is a non-reducing sugar; Maltose and Lactose are reducing sugars.<br>2. DNA bases: $\\text{A, T, G, C}$; RNA bases: $\\text{A, U, G, C}$.',
+      layer2: '• Essential amino acids cannot be synthesized in the human body and must be obtained through diet.' }
+  ],
+
   questions: [
     // CLASS 8 PYQs
     { classLevel: 8, board: 'ALL', year: '2024', subject: 'Chemistry', chapter: 'Synthetic Fibres & Plastics', type: 'MCQ', imageUrl: '', videoUrl: '', question: 'Which thermosetting plastic is used for making electrical switches and handles of cooking utensils?', optionA: 'Bakelite', optionB: 'Polythene', optionC: 'PVC', optionD: 'Nylon', answer: 'A', explanation: 'Bakelite is a thermosetting polymer that is a poor conductor of heat and electricity.' },
