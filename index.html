@@ -191,7 +191,11 @@
 
   </main>
 
-  
+ <script src="/maths-data.js"></script>
+<script src="/physics-data.js"></script>
+<script src="/chemistry-data.js"></script>
+<script src="/biology-data.js"></script>
+ 
 
 
   <script type="module">
@@ -449,10 +453,11 @@ const note = window.state.notes[noteKey] || window.state.notes[window.state.chap
           <div class="text-sm leading-7">${note?.layer2 || 'No exam traps uploaded for this chapter yet. Add them via the "Notes" tab in your Excel upload!'}</div>
         </div>`;
       } else {
-        const list = window.state.questions.filter(q => {
-          const qBoard = String(q.board || q.exam || 'JEE').toUpperCase();
-          return q.chapter === window.state.chapter && (qBoard === window.state.exam || !q.board);
-        });
+  const list = window.state.questions.filter(q => {
+  const qBoard = String(q.board || q.exam || 'JEE').toUpperCase();
+  return q.chapter === window.state.chapter && (qBoard === window.state.exam || qBoard === 'ALL' || !q.board);
+});
+
         if (!list.length) {
           container.innerHTML = `<div class="p-4 bg-slate-950 rounded-lg border border-slate-800 text-sm text-slate-400">No ${window.state.exam} PYQs uploaded for <strong>${window.state.chapter}</strong> yet. Use <strong>+ Upload Excel</strong> to add questions & video solutions!</div>`;
         } else {
@@ -839,6 +844,20 @@ window.state.notes[key] = note;
 });
 
     } catch (e) { console.log("Firestore read note:", e.message); }
+ [window.MATHS_DATA, window.PHYSICS_DATA, window.CHEMISTRY_DATA, window.BIOLOGY_DATA].forEach(pack => {
+   if (!pack) return;
+   (pack.questions || []).forEach(q => window.state.questions.push(q));
+   (pack.notes || []).forEach(n => {
+     const b = (n.board || 'ALL').toUpperCase();
+     if (b === 'ALL') {
+       ['STATE', 'CBSE', 'ICSE', 'JEE', 'NEET'].forEach(bd => {
+         window.state.notes[`${n.classLevel || '11'}_${bd}_${n.chapter}`] = n;
+       });
+     } else {
+       window.state.notes[`${n.classLevel || '11'}_${b}_${n.chapter}`] = n;
+     }
+   });
+ });
 
     setExamMode('JEE');
   </script>
