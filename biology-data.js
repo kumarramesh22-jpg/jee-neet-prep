@@ -66,10 +66,15 @@ window.BIOLOGY_DATA = {
     { classLevel: 12, board: 'ALL', chapter: 'Biology in Human Welfare', videoUrl: '',
       layer1: '1. Antibodies ($\text{H}_2\\text{L}_2$): $\\text{IgG}$ (most abundant, crosses placenta), $\\text{IgA}$ (present in colostrum), $\\text{IgE}$ (allergic reactions).<br>2. Bioactive Molecules: Cyclosporin A (immunosuppressant from <em>Trichoderma polysporum</em>), Statins (blood-cholesterol lowering from <em>Monascus purpureus</em>).',
       layer2: '• Widal test is used to confirm Typhoid fever (caused by <em>Salmonella typhi</em>).' },
-    { classLevel: 12, board: 'ALL', chapter: 'Biotechnology', videoUrl: '',
- Part 2 of `biology-data.js` (PYQs Across All 21 Chapters — Paste right below Part 1):
-```javascript
+       { classLevel: 12, board: 'ALL', chapter: 'Biotechnology', videoUrl: '',
+      layer1: '1. PCR Steps: Denaturation ($94^\\circ\\text{C}$) $\\rightarrow$ Annealing ($50\\text{--}60^\\circ\\text{C}$) $\\rightarrow$ Extension ($72^\\circ\\text{C}$ using thermostable <em>Taq</em> polymerase).<br>2. Restriction Endonucleases cut DNA at specific palindromic recognition sequences (e.g., <em>EcoRI</em> cuts $5\\prime\\text{-GAATTC-}3\\prime$).',
+      layer2: '• In gel electrophoresis, negatively charged DNA fragments migrate toward the positive Anode, with smaller fragments moving faster.' },
+    { classLevel: 12, board: 'ALL', chapter: 'Ecology & Environment', videoUrl: '',
+      layer1: '1. Lindeman’s $10\\%$ Energy Transfer Law.<br>2. Exponential Growth: $\\frac{dN}{dt} = rN$; Logistic Growth: $\\frac{dN}{dt} = rN\\left(\\frac{K - N}{K}\\right)$.',
+      layer2: '• Pyramid of Energy is ALWAYS upright; Pyramid of Biomass in aquatic/sea ecosystems is inverted.' }
+  ],
   questions: [
+
     // CLASS 8 PYQs
     { classLevel: 8, board: 'ALL', year: '2024', subject: 'Biology', chapter: 'Cell Structure & Functions', type: 'MCQ', imageUrl: '', videoUrl: '', question: 'Which organelle is present in plant cells for photosynthesis but absent in animal cells?', optionA: 'Chloroplast', optionB: 'Mitochondria', optionC: 'Ribosome', optionD: 'Nucleus', answer: 'A', explanation: 'Chloroplasts contain chlorophyll pigment required for photosynthesis in plant cells.' },
     { classLevel: 8, board: 'ALL', year: '2025', subject: 'Biology', chapter: 'Microorganisms', type: 'MCQ', imageUrl: '', videoUrl: '', question: 'Which bacterium converts milk into curd?', optionA: 'Lactobacillus', optionB: 'Rhizobium', optionC: 'Vibrio cholerae', optionD: 'Salmonella', answer: 'A', explanation: 'Lactobacillus multiplies in milk and converts lactose into lactic acid.' },
