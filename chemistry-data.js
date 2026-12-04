@@ -40,24 +40,129 @@ window.CHEMISTRY_DATA = {
       layer2: '• Consecutive members of a homologous series differ by $-\\text{CH}_2-$ ($14\\text{ u}$ mass).' },
 
     // CLASS 11 CHEMISTRY (6 Chapters)
+       // ==========================================================
+    // CLASS 11 IIT-JEE & NEET CHEMISTRY — DEEP MASTERY MODULE
+    // ==========================================================
     { classLevel: 11, board: 'ALL', chapter: 'Mole Concept', videoUrl: '',
-      layer1: '1. Molarity $M = \\frac{n_{\\text{solute}}}{V_{\\text{L}}}$; Molality $m = \\frac{n_{\\text{solute}}}{W_{\\text{solvent (kg)}}}$.<br>2. Molar volume at STP ($1\\text{ bar}, 273.15\\text{ K}$) $= 22.7\\text{ L}$.',
-      layer2: '• Molality ($m$) and Mole Fraction ($\\chi$) are independent of temperature, whereas Molarity ($M$) varies with temperature.' },
+      layer1: `
+        <div class="space-y-3">
+          <p><strong>1. Stoichiometry, Limiting Reagent & Percentage Yield:</strong><br>
+          • Number of moles $n = \\frac{w}{M} = \\frac{N}{N_A} = \\frac{V(\\text{L at STP})}{22.7\\text{ L}}$ ($22.4\\text{ L}$ at $1\\text{ atm}$).<br>
+          • <strong>Limiting Reagent (LR) Shortcut:</strong> Divide given moles of each reactant by its stoichiometric coefficient; the reactant with the <em>smallest</em> ratio is the LR and dictates product yield.<br>
+          • $\\%\\text{ Yield} = \\frac{\\text{Actual Yield}}{\\text{Theoretical Yield}} \\times 100$.</p>
+          <p><strong>2. Concentration Terms & Dilution/Mixing Formulas:</strong><br>
+          • Molarity $M = \\frac{n_{\\text{solute}}}{V_{\\text{L}}}$; Molality $m = \\frac{n_{\\text{solute}}}{W_{\\text{solvent (kg)}}}$; Normality $N = M \\times n\\text{-factor}$.<br>
+          • Relation between $M$ and $m$ (density $d$ in $\\text{g/mL}$, solute molar mass $M_2$): $$m = \\frac{1000 M}{1000 d - M \\cdot M_2}$$<br>
+          • Mixing non-reacting solutions: $M_{\\text{mix}} = \\frac{M_1V_1 + M_2V_2}{V_1 + V_2}$.</p>
+          <p><strong>3. Redox Titration & Equivalence Law:</strong><br>
+          • Milliequivalents of Oxidizing Agent $=$ Milliequivalents of Reducing Agent ($N_1V_1 = N_2V_2$).<br>
+          • Common $n$-factors: $\\text{KMnO}_4$ in acidic medium $= 5$, neutral/faintly alkaline $= 3$, strongly alkaline $= 1$; $\\text{K}_2\\text{Cr}_2\\text{O}_7$ in acidic medium $= 6$.</p>
+        </div>
+      `,
+      layer2: `
+        <ul class="list-disc pl-5 space-y-1.5">
+          <li><strong>Temperature Dependence Trap:</strong> Volume-based units ($M, N, \\%\\text{ w/v}$) change with temperature, whereas mass-based units ($m, \\chi, \\%\\text{ w/w}$) are completely independent of temperature.</li>
+        </ul>
+      `
+    },
     { classLevel: 11, board: 'ALL', chapter: 'Atomic Structure', videoUrl: '',
-      layer1: '1. Bohr Energy: $E_n = -2.18 \\times 10^{-18}\\frac{Z^2}{n^2}\\text{ J} = -13.6\\frac{Z^2}{n^2}\\text{ eV}$.<br>2. Heisenberg Uncertainty: $\\Delta x \\cdot \\Delta p \\ge \\frac{h}{4\\pi}$; Radial nodes $= n - l - 1$, Angular nodes $= l$.',
-      layer2: '• Exceptional configurations: $\\text{Cr}$ ($Z=24$): $[\\text{Ar}]3d^5 4s^1$ and $\\text{Cu}$ ($Z=29$): $[\\text{Ar}]3d^{10} 4s^1$ due to extra stability of half/fully filled subshells.' },
+      layer1: `
+        <div class="space-y-3">
+          <p><strong>1. Bohr Model & Hydrogen Spectrum (Single-Electron Species $Z$):</strong><br>
+          • Radius $r_n = 0.529\\frac{n^2}{Z}\\text{ \\AA}$ &nbsp;|&nbsp; Velocity $v_n = 2.188 \\times 10^6 \\frac{Z}{n}\\text{ m/s}$ &nbsp;|&nbsp; Energy $E_n = -13.6\\frac{Z^2}{n^2}\\text{ eV}$.<br>
+          • Rydberg Wavenumber: $\\bar{\\nu} = \\frac{1}{\\lambda} = R_H Z^2\\left(\\frac{1}{n_1^2} - \\frac{1}{n_2^2}\\right)$ ($R_H = 1.097 \\times 10^7\\text{ m}^{-1}$).<br>
+          • Series: Lyman ($n_1=1$, UV), Balmer ($n_1=2$, Visible), Paschen ($n_1=3$, IR), Brackett ($n_1=4$, IR), Pfund ($n_1=5$, IR).</p>
+          <p><strong>2. Quantum Numbers & Nodes:</strong><br>
+          • Principal ($n = 1,2,\\dots$), Azimuthal ($l = 0$ to $n-1$), Magnetic ($m_l = -l$ to $+l$), Spin ($m_s = \\pm\\frac{1}{2}$).<br>
+          • Radial (spherical) nodes $= n - l - 1$; Angular (nodal planes) $= l$; Total nodes $= n - 1$.<br>
+          • Orbital Angular Momentum $= \\sqrt{l(l + 1)}\\frac{h}{2\\pi}$.</p>
+        </div>
+      `,
+      layer2: `
+        <ul class="list-disc pl-5 space-y-1.5">
+          <li><strong>$d_{z^2}$ Nodal Surface Trap:</strong> Every $d$-orbital ($l = 2$) has $2$ angular nodes—four of them have two nodal planes, while $d_{z^2}$ has two nodal <em>cones</em>!</li>
+        </ul>
+      `
+    },
     { classLevel: 11, board: 'ALL', chapter: 'Chemical Bonding', videoUrl: '',
-      layer1: '1. Bond Order $= \\frac{1}{2}(N_b - N_a)$; Bond Length $\\propto \\frac{1}{\\text{Bond Order}}$.<br>2. Steric Number $= \\frac{1}{2}(V + M - C + A)$.',
-      layer2: '• $\\text{O}_2$ ($16\\text{ e}^-$) and $\\text{B}_2$ ($10\\text{ e}^-$) are paramagnetic due to two unpaired electrons.' },
+      layer1: `
+        <div class="space-y-3">
+          <p><strong>1. VSEPR Theory & Hybridization (Steric Number $\\text{SN} = \\text{BP} + \\text{LP}$):</strong><br>
+          • $\\text{SN}=2$ ($sp$): Linear ($180^\\circ$) &nbsp;|&nbsp; $\\text{SN}=3$ ($sp^2$): Trigonal Planar ($120^\\circ$, 1 LP $\\to$ Bent)<br>
+          • $\\text{SN}=4$ ($sp^3$): Tetrahedral ($109.5^\\circ$, 1 LP $\\to$ Pyramidal $\\text{NH}_3$, 2 LP $\\to$ Bent $\\text{H}_2\\text{O}$)<br>
+          • $\\text{SN}=5$ ($sp^3d$): TBP (1 LP $\\to$ See-saw $\\text{SF}_4$, 2 LP $\\to$ T-shaped $\\text{ClF}_3$, 3 LP $\\to$ Linear $\\text{XeF}_2$)<br>
+          • $\\text{SN}=6$ ($sp^3d^2$): Octahedral (1 LP $\\to$ Square Pyramidal $\\text{BrF}_5$, 2 LP $\\to$ Square Planar $\\text{XeF}_4$).</p>
+          <p><strong>2. Molecular Orbital Theory (MOT) — Bond Order Shortcut ($14\\text{ e}^-$ Rule):</strong><br>
+          • $14\\text{ e}^-$ ($\\text{N}_2, \\text{CO}, \\text{NO}^+$): $\\text{BO} = 3.0$; subtract $0.5$ for each electron added or removed from $14$ ($15\\text{ e}^- \\to 2.5$, $16\\text{ e}^- \\to 2.0$, $10\\text{ e}^- \\to 1.0$).<br>
+          • Bond Strength $\\propto \\text{BO}$; Bond Length $\\propto \\frac{1}{\\text{BO}}$.</p>
+          <p><strong>3. Fajans’ Rules (Covalent Character in Ionic Bonds):</strong><br>
+          • Favored by: Small cation, Large anion, High charge on cation/anion, and Pseudo-inert gas configuration ($18\\text{ e}^-$, e.g., $\\text{Cu}^+, \\text{Ag}^+$).</p>
+        </div>
+      `,
+      layer2: `
+        <ul class="list-disc pl-5 space-y-1.5">
+          <li><strong>Lone Pair Placement in $sp^3d$ (TBP):</strong> Lone pairs ALWAYS occupy <em>equatorial</em> positions (least repulsion), never axial!</li>
+          <li><strong>Dipole Moment Trap:</strong> $\\text{NH}_3$ ($1.47\\text{ D}$) has a much higher dipole moment than $\\text{NF}_3$ ($0.23\\text{ D}$) because lone-pair dipole reinforces $\\text{N}-\\text{H}$ bond dipoles in $\\text{NH}_3$ but opposes $\\text{N}-\\text{F}$ dipoles in $\\text{NF}_3$.</li>
+        </ul>
+      `
+    },
     { classLevel: 11, board: 'ALL', chapter: 'Thermodynamics', videoUrl: '',
-      layer1: '1. $\\Delta H = \\Delta U + \\Delta n_g RT$; Gibbs Free Energy $\\Delta G = \\Delta H - T\\Delta S$.<br>2. Spontaneous process $\\iff \\Delta G < 0$ (at constant $T, P$).',
-      layer2: '• Enthalpy of formation ($\\Delta_f H^\\circ$) of elements in their standard reference states (e.g., $\\text{O}_2(g), \\text{C}_{\\text{graphite}}$) is zero.' },
+      layer1: `
+        <div class="space-y-3">
+          <p><strong>1. Enthalpy, Internal Energy & Hess’s Law:</strong><br>
+          • $\\Delta H = \\Delta U + \\Delta n_g RT$ (where $\\Delta n_g = \\text{moles of gaseous products} - \\text{moles of gaseous reactants}$).<br>
+          • $\\Delta_{\\text{rxn}} H^\\circ = \\sum \\Delta_f H^\\circ(\\text{Products}) - \\sum \\Delta_f H^\\circ(\\text{Reactants})$.<br>
+          • From Bond Enthalpies: $\\Delta_{\\text{rxn}} H^\\circ = \\sum \\text{BE}(\\text{Reactants}) - \\sum \\text{BE}(\\text{Products})$.</p>
+          <p><strong>2. Entropy ($S$) & Gibbs Free Energy ($G$) Spontaneity Matrix:</strong><br>
+          • $\\Delta G = \\Delta H - T\\Delta S$ ($\\Delta G < 0$ spontaneous, $\\Delta G = 0$ equilibrium, $\\Delta G > 0$ non-spontaneous).<br>
+          • $\\Delta H < 0, \\Delta S > 0 \\implies$ Spontaneous at all $T$; &nbsp;$\\Delta H > 0, \\Delta S < 0 \\implies$ Non-spontaneous at all $T$.<br>
+          • $\\Delta H < 0, \\Delta S < 0 \\implies$ Spontaneous at low $T$ ($T < \\frac{\\Delta H}{\\Delta S}$); &nbsp;$\\Delta H > 0, \\Delta S > 0 \\implies$ Spontaneous at high $T$ ($T > \\frac{\\Delta H}{\\Delta S}$).</p>
+        </div>
+      `,
+      layer2: `
+        <ul class="list-disc pl-5 space-y-1.5">
+          <li><strong>IUPAC Sign Convention Trap:</strong> Heat absorbed by system $q > 0$; Work done <em>on</em> system $w > 0$; Work done <em>by</em> system (expansion) $w < 0$ ($w = -P_{\\text{ext}}\\Delta V$).</li>
+        </ul>
+      `
+    },
     { classLevel: 11, board: 'ALL', chapter: 'Equilibrium', videoUrl: '',
-      layer1: '1. $K_p = K_c(RT)^{\\Delta n_g}$; Ionic product of water $K_w = [\\text{H}^+][\\text{OH}^-] = 10^{-14}$ at $298\\text{ K}$.<br>2. Henderson Equation: $\\text{pH} = \\text{p}K_a + \\log\\frac{[\\text{Salt}]}{[\\text{Acid}]}$.',
-      layer2: '• Pure solids and pure liquids are omitted from $K_c$ and $K_p$ expressions.' },
-    { classLevel: 11, board: 'ALL', chapter: 'GOC & Hydrocarbons', videoUrl: '',
-      layer1: '1. Carbocation Stability: $3^\\circ > 2^\\circ > 1^\\circ > \\text{CH}_3^+$ (stabilized by $+I$ and hyperconjugation).<br>2. Hückel’s Aromaticity Rule: Cyclic, planar, fully conjugated with $(4n + 2)\\pi$ electrons.',
-      layer2: '• Markovnikov’s Rule: In unsymmetrical alkenes, $\\text{H}^+$ adds to the carbon with more hydrogens; peroxide effect (anti-Markovnikov) works ONLY with $\\text{HBr}$.' },
+      layer1: `
+        <div class="space-y-3">
+          <p><strong>1. Chemical Equilibrium & Le Chatelier’s Principle:</strong><br>
+          • $K_p = K_c(RT)^{\\Delta n_g}$; Reaction Quotient $Q < K \\implies$ forward shift, $Q > K \\implies$ backward shift.<br>
+          • $\\Delta G^\\circ = -2.303 RT \\log_{10} K_{\\text{eq}}$.<br>
+          • Increasing pressure shifts equilibrium toward <em>fewer</em> gaseous moles; adding inert gas at constant volume has <em>no effect</em>.</p>
+          <p><strong>2. Ionic Equilibrium, Buffers & Solubility Product ($K_{sp}$):</strong><br>
+          • Weak Acid/Base: $[\\text{H}^+] = \\sqrt{K_a C}$, $\\alpha = \\sqrt{\\frac{K_a}{C}}$; $\\text{p}K_a + \\text{p}K_b = 14$ at $25^\\circ\\text{C}$.<br>
+          • Salt Hydrolysis: Strong Acid + Weak Base ($\\text{NH}_4\\text{Cl}$): $\\text{pH} = 7 - \\frac{1}{2}(\\text{p}K_b + \\log C)$; Weak Acid + Strong Base ($\\text{CH}_3\\text{COONa}$): $\\text{pH} = 7 + \\frac{1}{2}(\\text{p}K_a + \\log C)$.<br>
+          • Solubility Product ($A_x B_y$): $K_{sp} = x^x y^y S^{x + y}$ (for $AB$: $S^2$; for $AB_2$: $4S^3$; for $A_2B_3$: $108S^5$).</p>
+        </div>
+      `,
+      layer2: `
+        <ul class="list-disc pl-5 space-y-1.5">
+          <li><strong>Extreme Dilution $\\text{pH}$ Trap:</strong> The $\\text{pH}$ of $10^{-8}\\text{ M HCl}$ is NOT $8$! Include $[\\text{H}^+]_{\\text{water}} = 10^{-7}\\text{ M} \\implies [\\text{H}^+] = 1.1 \\times 10^{-7}\\text{ M} \\implies \\text{pH} \\approx 6.96$ (acidic!).</li>
+        </ul>
+      `
+    },
+       { classLevel: 11, board: 'ALL', chapter: 'GOC & Hydrocarbons', videoUrl: '',
+      layer1: `
+        <div class="space-y-3">
+          <p><strong>1. Electronic Effects & Reaction Intermediates:</strong><br>
+          • Priority Order of Electronic Effects: $\\text{Resonance (M)} > \\text{Hyperconjugation (H)} > \\text{Inductive (I)}$.<br>
+          • Carbocation & Free Radical Stability: $3^\\circ > 2^\\circ > 1^\\circ > \\text{CH}_3^+$ (allylic/benzylic stabilized by resonance).<br>
+          • Carbanion Stability: $\\text{CH}_3^- > 1^\\circ > 2^\\circ > 3^\\circ$ (destabilized by $+I$ groups, stabilized by $-M/-I$ groups).<br>
+          • Acidic Strength $\\propto K_a \\propto \\frac{1}{\\text{p}K_a} \\propto$ Stability of Conjugate Base ($-M, -I$ increase acidity).</p>
+          <p><strong>2. Key Hydrocarbon Reactions (JEE/NEET Core):</strong><br>
+          • <strong>Ozonolysis ($\\text{O}_3 / \\text{Zn-H}_2\\text{O}$):</strong> Cleaves $\\text{C}=\\text{C}$ double bond and places $=\\text{O}$ on each doubly-bonded carbon.<br>
+          • <strong>Friedel-Crafts Alkylation/Acylation:</strong> Benzene $+ \\text{RCl} / \\text{AlCl}_3$ (carbocation rearrangement possible in alkylation, NO rearrangement in acylation!).</p>
+        </div>
+      `,
+      layer2: `
+        <ul class="list-disc pl-5 space-y-1.5">
+          <li><strong>Carbocation Rearrangement Trap:</strong> Always check for $1,2$-hydride or $1,2$-methyl shift whenever a $1^\\circ$ or $2^\\circ$ carbocation can form a more stable $3^\\circ$ or resonance-stabilized carbocation!</li>
+        </ul>
+      `
+    },
 
     // CLASS 12 CHEMISTRY (7 Chapters)
     { classLevel: 12, board: 'ALL', chapter: 'Solutions', videoUrl: '',
