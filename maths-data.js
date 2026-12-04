@@ -78,8 +78,23 @@ window.MATHS_DATA = {
     { classLevel: 12, board: 'ALL', chapter: 'Matrices & Determinants', videoUrl: '',
       layer1: '1. $|kA| = k^n|A|$ for square matrix of order $n$.<br>2. $|\\text{adj } A| = |A|^{n-1}$; $A(\\text{adj } A) = |A|I$; $A^{-1} = \\frac{1}{|A|}\\text{adj } A$.',
       layer2: '• Reversal Law: $(AB)^T = B^T A^T$ and $(AB)^{-1} = B^{-1}A^{-1}$.' },
- Part 2 of `maths-data.js` (PYQs for All 24 Chapters — Paste right below Part 1):
-```javascript
+    { classLevel: 12, board: 'ALL', chapter: 'Continuity & Differentiability', videoUrl: '',
+      layer1: '1. Continuity at $x=c$: $\\lim_{x\\to c^-} f(x) = \\lim_{x\\to c^+} f(x) = f(c)$.<br>2. $\\frac{d}{dx}(\\sin^{-1}x) = \\frac{1}{\\sqrt{1-x^2}}$; $\\frac{d}{dx}(\\tan^{-1}x) = \\frac{1}{1+x^2}$.',
+      layer2: '• Every differentiable function is continuous, but a continuous function need NOT be differentiable (e.g., $f(x) = |x|$ at $x = 0$).' },
+    { classLevel: 12, board: 'ALL', chapter: 'Integrals', videoUrl: '',
+      layer1: '1. King’s Property: $\\int_a^b f(x)\\,dx = \\int_a^b f(a + b - x)\\,dx$.<br>2. $\\int e^x[f(x) + f\\prime(x)]\\,dx = e^x f(x) + C$.<br>3. $\\int_{-a}^a f(x)\\,dx = 0$ if $f(-x) = -f(x)$ (odd function).',
+      layer2: '• Always check for odd/even symmetry first when limits are symmetric ($-a$ to $+a$)!' },
+    { classLevel: 12, board: 'ALL', chapter: 'Differential Equations', videoUrl: '',
+      layer1: '1. Linear DE: $\\frac{dy}{dx} + Py = Q \\implies \\text{IF} = e^{\\int P\\,dx}$, Solution: $y(\\text{IF}) = \\int Q(\\text{IF})\\,dx + C$.',
+      layer2: '• Order is the highest derivative; Degree is defined ONLY when the DE is a polynomial in derivatives.' },
+    { classLevel: 12, board: 'ALL', chapter: 'Vectors & 3D Geometry', videoUrl: '',
+      layer1: '1. $\\vec{a}\\cdot\\vec{b} = |a||b|\\cos\\theta$; $\\vec{a}\\times\\vec{b} = |a||b|\\sin\\theta\\,\\hat{n}$.<br>2. Shortest distance between skew lines: $d = \\frac{|(\\vec{a}_2 - \\vec{a}_1)\\cdot(\\vec{b}_1 \\times \\vec{b}_2)|}{|\\vec{b}_1 \\times \\vec{b}_2|}$.',
+      layer2: '• Direction cosines $l, m, n$ always satisfy $l^2 + m^2 + n^2 = 1$.' },
+    { classLevel: 12, board: 'ALL', chapter: 'Probability', videoUrl: '',
+      layer1: '1. Conditional Probability: $P(A|B) = \\frac{P(A\\cap B)}{P(B)}$.<br>2. Bayes’ Theorem: $P(E_i|A) = \\frac{P(E_i)P(A|E_i)}{\\sum P(E_j)P(A|E_j)}$.<br>3. Binomial Distribution: Mean $= np$, Variance $= npq$.',
+      layer2: '• Independent events satisfy $P(A\\cap B) = P(A)P(B)$, whereas Mutually Exclusive events satisfy $P(A\\cap B) = 0$.' }
+  ],
+
   questions: [
     // CLASS 8 PYQs
     { classLevel: 8, board: 'ALL', year: '2024', subject: 'Mathematics', chapter: 'Rational Numbers', type: 'MCQ', imageUrl: '', videoUrl: '', question: 'What is the multiplicative inverse of $-\\frac{5}{8} \\times \\frac{16}{15}$?', optionA: '-3/2', optionB: '3/2', optionC: '-2/3', optionD: '2/3', answer: 'A', explanation: 'Product $= -\\frac{2}{3}$, so its multiplicative inverse is $-\\frac{3}{2}$.' },
