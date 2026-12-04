@@ -76,8 +76,25 @@ window.PHYSICS_DATA = {
       layer1: '1. Biot-Savart Law: $d\\vec{B} = \\frac{\\mu_0}{4\\pi}\\frac{I(d\\vec{l}\\times\\hat{r})}{r^2}$; Circular loop center $B = \\frac{\\mu_0 I}{2R}$.<br>2. Lorentz Force: $\\vec{F} = q(\\vec{E} + \\vec{v}\\times\\vec{B})$; Faraday’s Law: $\\mathcal{E} = -\\frac{d\\Phi_B}{dt}$.',
       layer2: '• Magnetic force $q(\\vec{v}\\times\\vec{B})$ is always perpendicular to velocity $\\vec{v}$, so it does ZERO work and never changes speed.' },
     { classLevel: 12, board: 'ALL', chapter: 'Alternating Current', videoUrl: '',
-Part 2 of `physics-data.js` (PYQs Across Classes 8–12 — Paste right below Part 1):
-```javascript
+      layer1: '1. $X_L = \\omega L = 2\\pi f L$, $X_C = \\frac{1}{\\omega C}$, Impedance $Z = \\sqrt{R^2 + (X_L - X_C)^2}$.<br>2. Average Power: $P_{\\text{avg}} = V_{\\text{rms}} I_{\\text{rms}} \\cos\\phi$, Power Factor $\\cos\\phi = \\frac{R}{Z}$.',
+      layer2: '• At LCR Resonance ($X_L = X_C$), impedance is minimum ($Z = R$), current is maximum, and resonant frequency $f_0 = \\frac{1}{2\\pi\\sqrt{LC}}$.' },
+    { classLevel: 12, board: 'ALL', chapter: 'Ray & Wave Optics', videoUrl: '',
+      layer1: '1. Lens Maker’s Formula: $\\frac{1}{f} = (\\mu - 1)\\left(\\frac{1}{R_1} - \\frac{1}{R_2}\\right)$.<br>2. YDSE Fringe Width: $\\beta = \\frac{\\lambda D}{d}$; Malus’s Law: $I = I_0\\cos^2\\theta$.',
+      layer2: '• Immersing a lens in a medium with $\\mu_{\\text{medium}} > \\mu_{\\text{lens}}$ reverses its nature (convex becomes diverging).' },
+    { classLevel: 12, board: 'ALL', chapter: 'Optics', videoUrl: '',
+      layer1: '1. Total Internal Reflection (TIR): Occurs when light travels from denser to rarer medium with $i > i_c$, where $\\sin i_c = \\frac{1}{\\mu}$.<br>2. Prism Minimum Deviation: $\\mu = \\frac{\\sin[(A + \\delta_m)/2]}{\\sin(A/2)}$.',
+      layer2: '• Optical fibers and diamond brilliance work on Total Internal Reflection.' },
+    { classLevel: 12, board: 'ALL', chapter: 'Modern Physics', videoUrl: '',
+      layer1: '1. Einstein’s Photoelectric Equation: $K_{\\max} = h\\nu - \\phi_0 = eV_0$.<br>2. de Broglie Wavelength: $\\lambda = \\frac{h}{p} = \\frac{h}{\\sqrt{2mK}}$; Bohr Radius $r_n \\propto \\frac{n^2}{Z}$, Energy $E_n = -13.6\\frac{Z^2}{n^2}\\text{ eV}$.',
+      layer2: '• Stopping potential $V_0$ depends on frequency $\\nu$ of incident light, NOT on light intensity.' },
+    { classLevel: 12, board: 'ALL', chapter: 'Dual Nature & Atoms', videoUrl: '',
+      layer1: '1. Work function $\\phi_0 = h\\nu_0 = \\frac{hc}{\\lambda_0}$ ($hc \\approx 1240\\text{ eV}\\cdot\\text{nm}$).<br>2. Rydberg Formula: $\\frac{1}{\\lambda} = R Z^2\\left(\\frac{1}{n_1^2} - \\frac{1}{n_2^2}\\right)$.',
+      layer2: '• Lyman series lies in UV region; Balmer series lies in Visible region.' },
+    { classLevel: 12, board: 'ALL', chapter: 'Semiconductors', videoUrl: '',
+      layer1: '1. Intrinsic carrier concentration: $n_e n_h = n_i^2$.<br>2. Logic Gates: NAND ($Y = \\overline{A\\cdot B}$) and NOR ($Y = \\overline{A + B}$) are Universal Gates.',
+      layer2: '• A Zener diode is always operated in reverse breakdown mode as a voltage regulator.' }
+  ],
+
   questions: [
     // CLASS 8 PYQs
     { classLevel: 8, board: 'ALL', year: '2024', subject: 'Physics', chapter: 'Force and Pressure', type: 'NUM', imageUrl: '', videoUrl: '', question: 'A force of $200\\text{ N}$ acts uniformly on an area of $0.5\\text{ m}^2$. Calculate the pressure exerted in Pascals.', optionA: '', optionB: '', optionC: '', optionD: '', answer: '400', explanation: '$P = \\frac{F}{A} = \\frac{200}{0.5} = 400\\text{ Pa}$.' },
