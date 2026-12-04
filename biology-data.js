@@ -277,3 +277,4 @@ window.BIOLOGY_DATA = {
     { classLevel: 12, board: 'ALL', year: '2024', subject: 'Biology', chapter: 'Ecology & Environment', type: 'NUM', imageUrl: '', videoUrl: '', question: 'If $10,000\\text{ J}$ of solar energy is trapped by producers, how much energy (in Joules) reaches secondary consumers under Lindeman’s $10\\%$ law?', optionA: '', optionB: '', optionC: '', optionD: '', answer: '100', explanation: 'Producers ($10,000\\text{ J}$) $\\rightarrow$ Primary ($1,000\\text{ J}$) $\\rightarrow$ Secondary ($100\\text{ J}$).' }
   ]
 };
+ 
