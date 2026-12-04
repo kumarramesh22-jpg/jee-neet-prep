@@ -190,6 +190,7 @@
     </section>
 
   </main>
+<script src="/syllabus-data.js"></script>
 
  <script src="/maths-data.js"></script>
 <script src="/physics-data.js"></script>
@@ -370,7 +371,9 @@ const ADMIN_EMAIL = "kumarramesh22@gmail.com";
       window.setExamMode(window.state.exam);
     };
     function getBoardSyllabus(cls, mode) {
-      const clsData = SYLLABUS[cls] || SYLLABUS['11'];
+    const src = window.FULL_SYLLABUS || SYLLABUS;
+const clsData = src[cls] || src['11'];
+
       if (clsData[mode]) return clsData[mode];
       // State Board, CBSE & ICSE combine Physics, Chemistry, Maths & Biology automatically
       return {
