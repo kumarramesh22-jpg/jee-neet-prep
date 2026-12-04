@@ -191,6 +191,7 @@
 
   </main>
 <script src="/syllabus-data.js"></script>
+<script src="/aliases-data.js"></script>
 
  <script src="/maths-data.js"></script>
 <script src="/physics-data.js"></script>
@@ -440,8 +441,10 @@ const clsData = src[cls] || src['11'];
         document.getElementById(`layer-btn-${n}`).className = n === num ? 'px-3 py-1.5 rounded-lg text-xs font-semibold bg-indigo-600 text-white' : 'px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-800 text-slate-300';
       }
       const container = document.getElementById('layer-content');
+          const targetChap = (window.CHAPTER_ALIASES && window.CHAPTER_ALIASES[window.state.chapter]) || window.state.chapter;
       const noteKey = `${window.state.classLevel}_${window.state.exam}_${window.state.chapter}`;
-const note = window.state.notes[noteKey] || window.state.notes[window.state.chapter];
+      const aliasKey = `${window.state.classLevel}_${window.state.exam}_${targetChap}`;
+      const note = window.state.notes[noteKey] || window.state.notes[aliasKey] || window.state.notes[window.state.chapter] || window.state.notes[targetChap];
 
 
       if (num === 1) {
@@ -458,7 +461,9 @@ const note = window.state.notes[noteKey] || window.state.notes[window.state.chap
       } else {
   const list = window.state.questions.filter(q => {
   const qBoard = String(q.board || q.exam || 'JEE').toUpperCase();
-  return q.chapter === window.state.chapter && (qBoard === window.state.exam || qBoard === 'ALL' || !q.board);
+           const matchChap = q.chapter === window.state.chapter || q.chapter === targetChap;
+          return matchChap && (qBoard === window.state.exam || qBoard === 'ALL' || !q.board);
+
 });
 
         if (!list.length) {
