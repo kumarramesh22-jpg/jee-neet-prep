@@ -132,7 +132,7 @@ window.BIOLOGY_DATA = {
           <p><strong>2. Excretion, Neural & Chemical Coordination:</strong><br>
           • Counter-Current Mechanism: Loop of Henle + Vasa Recta maintain medullary osmolarity gradient ($300\\text{ mOsmolL}^{-1}$ in cortex to $1200\\text{ mOsmolL}^{-1}$ in inner medulla).<br>
           • Resting Membrane Potential $= -70\\text{ mV}$ (maintained by $\\text{Na}^+/\\text{K}^+$ pump: $3\\text{ Na}^+$ out, $2\\text{ K}^+$ in); Depolarization caused by rapid $\\text{Na}^+$ influx.<br>
-          • Anterior Pituitary Hormones ($6$): $\\text{GH, PRL, TSH, ACTH, LH, FSH}$; Posterior Pituitary releases Oxytocin & Vasopressin (ADH) synthesized by Hypothalamus.</p>
+          • Anterior Pituitary Hormones ($6$): $\\text{GH, PRL, TSH, ACTH, LH, FSH}$; Posterior Pituitary releases Oxytocin & Vasopressin (ADH) synthesized by Hypothalamus.</p> 
         </div>
       `,
       layer2: `
