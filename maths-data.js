@@ -44,20 +44,99 @@ window.MATHS_DATA = {
     { classLevel: 10, board: 'ALL', chapter: 'Coordinate Geometry', videoUrl: '',
       layer1: '1. Distance Formula: $d = \\sqrt{(x_2 - x_1)^2 + (y_2 - y_1)^2}$.<br>2. Section Formula: $\\left(\\frac{m_1x_2 + m_2x_1}{m_1 + m_2}, \\frac{m_1y_2 + m_2y_1}{m_1 + m_2}\\right)$.<br>3. Midpoint: $\\left(\\frac{x_1+x_2}{2}, \\frac{y_1+y_2}{2}\\right)$.',
       layer2: '• Three points $A, B, C$ are collinear if $AB + BC = AC$ or area of $\\triangle ABC = 0$.' },
-
-    // CLASS 11 MATHEMATICS (7 Chapters)
+    // ====================================================
+    // CLASS 11 IIT-JEE MATHEMATICS — DEEP MASTERY MODULE
+    // ====================================================
     { classLevel: 11, board: 'ALL', chapter: 'Sets & Functions', videoUrl: '',
-      layer1: '1. $n(A \\cup B) = n(A) + n(B) - n(A \\cap B)$.<br>2. De Morgan’s Laws: $(A \\cup B)\\prime = A\\prime \\cap B\\prime$, $(A \\cap B)\\prime = A\\prime \\cup B\\prime$.<br>3. Number of subsets of a set with $n$ elements is $2^n$.',
-      layer2: '• Domain Trap: Inside $\\sqrt{f(x)}$, require $f(x) \\ge 0$; in $\\frac{1}{\\sqrt{f(x)}}$, require $f(x) > 0$.' },
+      layer1: `
+        <div class="space-y-3">
+          <p><strong>1. Cardinality & Set Algebra:</strong> For finite sets $A, B, C$:<br>
+          $$n(A \\cup B \\cup C) = n(A) + n(B) + n(C) - n(A \\cap B) - n(B \\cap C) - n(C \\cap A) + n(A \\cap B \\cap C)$$</p>
+          <p><strong>2. Domain & Range Rules (JEE Core):</strong><br>
+          • $\\sqrt{f(x)} \\implies f(x) \\ge 0$ &nbsp;|&nbsp; $\\frac{1}{\\sqrt{f(x)}} \\implies f(x) > 0$<br>
+          • $\\log_{g(x)} f(x) \\implies f(x) > 0,\\ g(x) > 0,\\ g(x) \\neq 1$<br>
+          • $\\sin^{-1} f(x)$ or $\\cos^{-1} f(x) \\implies -1 \\le f(x) \\le 1$</p>
+          <p><strong>3. Special Functions:</strong><br>
+          • Greatest Integer Function $[x]$: $x - 1 < [x] \\le x$; $[x] + [-x] = 0$ if $x \\in \\mathbb{Z}$, else $-1$.<br>
+          • Fractional Part $\\{x\\} = x - [x] \\in [0, 1)$, periodic with period $1$.</p>
+          <div class="p-3 rounded-lg bg-slate-900 border border-indigo-500/30">
+            <strong>JEE Worked Example:</strong> Find the domain of $f(x) = \\frac{1}{\\sqrt{[x]^2 - [x] - 6}}$.<br>
+            <em>Solution:</em> Require $[x]^2 - [x] - 6 > 0 \\implies ([x] - 3)([x] + 2) > 0 \\implies [x] > 3$ or $[x] < -2$.<br>
+            Since $[x]$ is an integer: $[x] \\ge 4 \\implies x \\ge 4$, and $[x] \\le -3 \\implies x < -2$. Hence $x \\in (-\\infty, -2) \\cup [4, \\infty)$.
+          </div>
+        </div>
+      `,
+      layer2: `
+        <ul class="list-disc pl-5 space-y-1.5">
+          <li><strong>Step-Function Inequality Trap:</strong> $[x] \\le n \\iff x < n + 1$, whereas $[x] < n \\iff x < n$ (for integer $n$).</li>
+          <li><strong>Number of Functions:</strong> From set $A$ ($m$ elements) to $B$ ($n$ elements): Total $= n^m$; One-one $= {}^nP_m$ ($n \\ge m$).</li>
+        </ul>
+      `
+    },
     { classLevel: 11, board: 'ALL', chapter: 'Trigonometry', videoUrl: '',
-      layer1: '1. $\\sin(A \\pm B) = \\sin A\\cos B \\pm \\cos A\\sin B$<br>2. $\\cos(A \\pm B) = \\cos A\\cos B \\mp \\sin A\\sin B$<br>3. $\\sin 2A = 2\\sin A\\cos A = \\frac{2\\tan A}{1+\\tan^2 A}$; $\\cos 2A = \\cos^2 A - \\sin^2 A = 1 - 2\\sin^2 A$.',
-      layer2: '• Range of $a\\sin x + b\\cos x$ is $[-\\sqrt{a^2 + b^2}, +\\sqrt{a^2 + b^2}]$.' },
+      layer1: `
+        <div class="space-y-3">
+          <p><strong>1. Compound & Multiple Angle Identities:</strong><br>
+          • $\\sin(A \\pm B) = \\sin A\\cos B \\pm \\cos A\\sin B$ &nbsp;|&nbsp; $\\cos(A \\pm B) = \\cos A\\cos B \\mp \\sin A\\sin B$<br>
+          • $\\tan(A + B + C) = \\frac{\\sum \\tan A - \\tan A\\tan B\\tan C}{1 - \\sum \\tan A\\tan B}$<br>
+          • $\\sin 3A = 3\\sin A - 4\\sin^3 A$ &nbsp;|&nbsp; $\\cos 3A = 4\\cos^3 A - 3\\cos A$</p>
+          <p><strong>2. Product Series Shortcuts (JEE Favorite):</strong><br>
+          • $\\cos\\theta \\cos 2\\theta \\cos 2^2\\theta \\cdots \\cos(2^{n-1}\\theta) = \\frac{\\sin(2^n\\theta)}{2^n \\sin\\theta}$<br>
+          • $\\sin\\theta \\sin(60^\\circ - \\theta)\\sin(60^\\circ + \\theta) = \\frac{1}{4}\\sin 3\\theta$<br>
+          • $\\cos\\theta \\cos(60^\\circ - \\theta)\\cos(60^\\circ + \\theta) = \\frac{1}{4}\\cos 3\\theta$</p>
+          <p><strong>3. General Solutions of Trigonometric Equations:</strong><br>
+          • $\\sin\\theta = \\sin\\alpha \\implies \\theta = n\\pi + (-1)^n\\alpha$<br>
+          • $\\cos\\theta = \\cos\\alpha \\implies \\theta = 2n\\pi \\pm \\alpha$<br>
+          • $\\tan\\theta = \\tan\\alpha \\implies \\theta = n\\pi + \\alpha$ ($n \\in \\mathbb{Z}$)</p>
+        </div>
+      `,
+      layer2: `
+        <ul class="list-disc pl-5 space-y-1.5">
+          <li><strong>Extreme Value Shortcut:</strong> For $f(\\theta) = a\\sin\\theta + b\\cos\\theta + c$, always $c - \\sqrt{a^2+b^2} \\le f(\\theta) \\le c + \\sqrt{a^2+b^2}$.</li>
+          <li><strong>AM-GM Trig Trap:</strong> Minimum value of $a^2\\tan^2\\theta + b^2\\cot^2\\theta$ is $2ab$ (occurs when $\\tan^2\\theta = b/a$).</li>
+        </ul>
+      `
+    },
     { classLevel: 11, board: 'ALL', chapter: 'Complex Numbers', videoUrl: '',
-      layer1: '1. $i^2 = -1, i^3 = -i, i^4 = 1$; sum of 4 consecutive powers of $i$ is $0$.<br>2. Modulus $|z| = \\sqrt{x^2 + y^2}$, $z\\bar{z} = |z|^2$.<br>3. Cube roots of unity: $1 + \\omega + \\omega^2 = 0$, $\\omega^3 = 1$.',
-      layer2: '• $\\sqrt{a}\\sqrt{b} = -\\sqrt{ab}$ when BOTH $a < 0$ and $b < 0$!' },
+      layer1: `
+        <div class="space-y-3">
+          <p><strong>1. Modulus, Conjugate & Euler Form:</strong><br>
+          • $z = x + iy = r(\\cos\\theta + i\\sin\\theta) = re^{i\\theta}$, where $r = |z| = \\sqrt{x^2 + y^2}$ and $\\theta = \\arg(z) \\in (-\\pi, \\pi]$.<br>
+          • $z\\bar{z} = |z|^2$; $|z_1 + z_2|^2 + |z_1 - z_2|^2 = 2(|z_1|^2 + |z_2|^2)$ (Parallelogram Law).</p>
+          <p><strong>2. Cube Roots of Unity ($1, \\omega, \\omega^2$):</strong><br>
+          • $\\omega = \\frac{-1 + i\\sqrt{3}}{2} = e^{i2\\pi/3}$, $\\omega^2 = \\frac{-1 - i\\sqrt{3}}{2} = e^{i4\\pi/3}$.<br>
+          • $1 + \\omega + \\omega^2 = 0$ and $\\omega^3 = 1$; $1 + \\omega^n + \\omega^{2n} = 3$ if $3 \\mid n$, else $0$.</p>
+          <p><strong>3. Rotation Theorem (Coni’s Method):</strong><br>
+          • Rotating vector $\\overrightarrow{z_1 z_2}$ anticlockwise by angle $\\alpha$ to $\\overrightarrow{z_1 z_3}$: $$\\frac{z_3 - z_1}{|z_3 - z_1|} = \\frac{z_2 - z_1}{|z_2 - z_1|} e^{i\\alpha}$$</p>
+        </div>
+      `,
+      layer2: `
+        <ul class="list-disc pl-5 space-y-1.5">
+          <li><strong>Triangle Inequality:</strong> $||z_1| - |z_2|| \\le |z_1 + z_2| \\le |z_1| + |z_2|$ (used heavily to find max/min $|z|$ on circles).</li>
+          <li><strong>Locus Quick-Recognize:</strong> $|z - z_0| = r$ is a circle; $|z - z_1| = |z - z_2|$ is the perpendicular bisector of $z_1 z_2$.</li>
+        </ul>
+      `
+    },
     { classLevel: 11, board: 'ALL', chapter: 'Quadratic Equations', videoUrl: '',
-      layer1: '1. If $\\alpha, \\beta$ are roots of $ax^2 + bx + c = 0$, then $|\\alpha - \\beta| = \\frac{\\sqrt{D}}{|a|}$.<br>2. Condition for common root between two quadratics: $(c_1a_2 - c_2a_1)^2 = (b_1c_2 - b_2c_1)(a_1b_2 - a_2b_1)$.',
-      layer2: '• For $ax^2 + bx + c > 0$ for all $x \\in \\mathbb{R}$, we MUST have $a > 0$ AND $D < 0$.' },
+      layer1: `
+        <div class="space-y-3">
+          <p><strong>1. Symmetric Functions & Transformation of Roots:</strong><br>
+          • For $ax^2 + bx + c = 0$ with roots $\\alpha, \\beta$: $|\\alpha - \\beta| = \\frac{\\sqrt{D}}{|a|}$.<br>
+          • Equation with roots $1/\\alpha, 1/\\beta$: replace $x \\to 1/x \\implies cx^2 + bx + a = 0$.<br>
+          • Equation with roots $\\alpha + k, \\beta + k$: replace $x \\to x - k$.</p>
+          <p><strong>2. Location of Roots (JEE Advanced Core):</strong><br>
+          • Both roots $> k$: $D \\ge 0$, $a \\cdot f(k) > 0$, and $-\\frac{b}{2a} > k$.<br>
+          • Number $k$ lies strictly between roots ($\\alpha < k < \\beta$): single condition $a \\cdot f(k) < 0$!</p>
+        </div>
+      `,
+      layer2: `
+        <ul class="list-disc pl-5 space-y-1.5">
+          <li><strong>Sign Definiteness:</strong> $ax^2 + bx + c > 0\\ \\forall x \\in \\mathbb{R} \\iff a > 0$ and $D < 0$.</li>
+          <li><strong>Newton’s Sum Formula:</strong> If $S_n = \\alpha^n + \\beta^n$, then $aS_n + bS_{n-1} + cS_{n-2} = 0$ (solves high-power root sums in 10 seconds!).</li>
+        </ul>
+      `
+    },
+
     { classLevel: 11, board: 'ALL', chapter: 'Permutations & Combinations', videoUrl: '',
       layer1: '1. $^nP_r = \\frac{n!}{(n-r)!}$; $^nC_r = \\frac{n!}{r!(n-r)!}$.<br>2. Circular Permutations of $n$ distinct objects $= (n - 1)!$ (for necklace/garland: $\\frac{(n-1)!}{2}$).',
       layer2: '• Number of non-negative integral solutions of $x_1 + x_2 + \\dots + x_r = n$ is $^{n+r-1}C_{r-1}$.' },
