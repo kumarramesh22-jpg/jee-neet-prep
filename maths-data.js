@@ -367,9 +367,9 @@ window.MATHS_DATA = {
           <li><strong>De Morgan’s Probability Laws:</strong> $P(\\bar{A} \\cap \\bar{B}) = 1 - P(A \\cup B)$; if $A, B$ are independent, then $\\bar{A}$ and $\\bar{B}$ are ALSO independent ($P(\\bar{A}\\cap\\bar{B}) = P(\\bar{A})P(\\bar{B})$).</li>
         </ul>
       `
-    }
-
-
+        }
+  ],
+  
   questions: [
     // CLASS 8 PYQs
     { classLevel: 8, board: 'ALL', year: '2024', subject: 'Mathematics', chapter: 'Rational Numbers', type: 'MCQ', imageUrl: '', videoUrl: '', question: 'What is the multiplicative inverse of $-\\frac{5}{8} \\times \\frac{16}{15}$?', optionA: '-3/2', optionB: '3/2', optionC: '-2/3', optionD: '2/3', answer: 'A', explanation: 'Product $= -\\frac{2}{3}$, so its multiplicative inverse is $-\\frac{3}{2}$.' },
