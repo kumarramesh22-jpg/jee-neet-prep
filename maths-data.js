@@ -207,31 +207,168 @@ window.MATHS_DATA = {
 
 
     // CLASS 12 MATHEMATICS (8 Chapters)
+       // ====================================================
+    // CLASS 12 IIT-JEE MATHEMATICS — DEEP MASTERY MODULE
+    // ====================================================
     { classLevel: 12, board: 'ALL', chapter: 'Relations & Functions', videoUrl: '',
-      layer1: '1. Total relations from set $A$ ($m$) to $B$ ($n$) $= 2^{mn}$.<br>2. Reflexive relations on $n$ elements $= 2^{n^2 - n}$; Symmetric relations $= 2^{\\frac{n(n+1)}{2}}$.<br>3. Bijective function $=$ One-One (Injective) $+$ Onto (Surjective).',
-      layer2: '• An inverse function $f^{-1}$ exists if and only if $f$ is bijective.' },
+      layer1: `
+        <div class="space-y-3">
+          <p><strong>1. Counting Relations on a Set $A$ with $n$ Elements:</strong><br>
+          • Total Relations $= 2^{n^2}$ &nbsp;|&nbsp; Reflexive $= 2^{n^2 - n}$ &nbsp;|&nbsp; Symmetric $= 2^{\\frac{n(n+1)}{2}}$<br>
+          • Reflexive & Symmetric $= 2^{\\frac{n(n-1)}{2}}$ &nbsp;|&nbsp; Antisymmetric $= 2^n \\cdot 3^{\\frac{n(n-1)}{2}}$</p>
+          <p><strong>2. Equivalence Relation:</strong> Must satisfy all three: Reflexive ($(a,a)\\in R$), Symmetric ($(a,b)\\in R \\implies (b,a)\\in R$), and Transitive ($(a,b),(b,c)\\in R \\implies (a,c)\\in R$).</p>
+          <p><strong>3. Classification & Composition of Functions:</strong><br>
+          • <strong>Injective (One-One):</strong> $f(x_1) = f(x_2) \\implies x_1 = x_2$, OR strictly monotonic ($f\\prime(x) > 0$ or $f\\prime(x) < 0$ throughout domain).<br>
+          • <strong>Surjective (Onto):</strong> $\\text{Range}(f) = \\text{Codomain}$.<br>
+          • <strong>Bijective:</strong> Both One-One and Onto $\\iff$ Inverse $f^{-1}$ exists.</p>
+        </div>
+      `,
+      layer2: `
+        <ul class="list-disc pl-5 space-y-1.5">
+          <li><strong>Number of Bijections:</strong> From set $A$ ($n$) to set $B$ ($n$) is $n!$ (if $|A| \\neq |B|$, number of bijections $= 0$).</li>
+          <li><strong>Functional Equation Shortcut:</strong> $f(x+y) = f(x) + f(y) \\implies f(x) = kx$; &nbsp;$f(xy) = f(x)f(y) \\implies f(x) = x^n$.</li>
+        </ul>
+      `
+    },
     { classLevel: 12, board: 'ALL', chapter: 'Inverse Trigonometry', videoUrl: '',
-      layer1: '1. Principal Value Branches: $\\sin^{-1}x \\in [-\\frac{\\pi}{2}, \\frac{\\pi}{2}]$, $\\cos^{-1}x \\in [0, \\pi]$, $\\tan^{-1}x \\in (-\\frac{\\pi}{2}, \\frac{\\pi}{2})$.<br>2. $\\sin^{-1}x + \\cos^{-1}x = \\frac{\\pi}{2}$; $\\tan^{-1}x + \\cot^{-1}x = \\frac{\\pi}{2}$.',
-      layer2: '• Never blindly write $\\sin^{-1}(\\sin x) = x$ unless $x \\in [-\\frac{\\pi}{2}, \\frac{\\pi}{2}]$!' },
+      layer1: `
+        <div class="space-y-3">
+          <p><strong>1. Principal Value Branches (Domain & Range):</strong><br>
+          • $\\sin^{-1}x$: Domain $[-1, 1]$, Range $[-\\frac{\\pi}{2}, \\frac{\\pi}{2}]$ &nbsp;|&nbsp; $\\cos^{-1}x$: Domain $[-1, 1]$, Range $[0, \\pi]$<br>
+          • $\\tan^{-1}x$: Domain $\\mathbb{R}$, Range $(-\\frac{\\pi}{2}, \\frac{\\pi}{2})$ &nbsp;|&nbsp; $\\cot^{-1}x$: Domain $\\mathbb{R}$, Range $(0, \\pi)$</p>
+          <p><strong>2. Complementary & Negative Argument Identities:</strong><br>
+          • $\\sin^{-1}x + \\cos^{-1}x = \\frac{\\pi}{2}$, &nbsp;$\\tan^{-1}x + \\cot^{-1}x = \\frac{\\pi}{2}$, &nbsp;$\\sec^{-1}x + \\csc^{-1}x = \\frac{\\pi}{2}$<br>
+          • $\\sin^{-1}(-x) = -\\sin^{-1}x$, &nbsp;$\\tan^{-1}(-x) = -\\tan^{-1}x$, &nbsp;<strong>$\\cos^{-1}(-x) = \\pi - \\cos^{-1}x$</strong></p>
+          <p><strong>3. Sum of Inverse Tangents (JEE Core):</strong><br>
+          • $\\tan^{-1}x + \\tan^{-1}y = \\tan^{-1}\\left(\\frac{x + y}{1 - xy}\\right)$ (for $xy < 1$; add $\\pi$ if $x > 0, y > 0, xy > 1$).</p>
+        </div>
+      `,
+      layer2: `
+        <ul class="list-disc pl-5 space-y-1.5">
+          <li><strong>Graph Trap for $\\sin^{-1}(\\sin x)$:</strong> Equals $x$ ONLY when $x \\in [-\\frac{\\pi}{2}, \\frac{\\pi}{2}]$; for $x \\in [\\frac{\\pi}{2}, \\frac{3\\pi}{2}]$, $\\sin^{-1}(\\sin x) = \\pi - x$.</li>
+        </ul>
+      `
+    },
     { classLevel: 12, board: 'ALL', chapter: 'Matrices & Determinants', videoUrl: '',
-      layer1: '1. $|kA| = k^n|A|$ for square matrix of order $n$.<br>2. $|\\text{adj } A| = |A|^{n-1}$; $A(\\text{adj } A) = |A|I$; $A^{-1} = \\frac{1}{|A|}\\text{adj } A$.',
-      layer2: '• Reversal Law: $(AB)^T = B^T A^T$ and $(AB)^{-1} = B^{-1}A^{-1}$.' },
+      layer1: `
+        <div class="space-y-3">
+          <p><strong>1. Adjoint & Inverse Master Identities (Square Matrix $A$ of Order $n$):</strong><br>
+          • $A(\\text{adj } A) = (\\text{adj } A)A = |A|I_n$ &nbsp;|&nbsp; $A^{-1} = \\frac{1}{|A|}\\text{adj } A$ ($|A| \\neq 0$)<br>
+          • $|\\text{adj } A| = |A|^{n - 1}$ &nbsp;|&nbsp; $|\\text{adj}(\\text{adj } A)| = |A|^{(n - 1)^2}$<br>
+          • $\\text{adj}(\\text{adj } A) = |A|^{n - 2} A$ &nbsp;|&nbsp; $|kA| = k^n |A|$</p>
+          <p><strong>2. System of Linear Equations ($AX = B$ — Cramer’s Rule):</strong><br>
+          • $\\Delta \\neq 0 \\implies$ Unique consistent solution ($X = A^{-1}B$).<br>
+          • $\\Delta = 0$ and $\\Delta_1 = \\Delta_2 = \\Delta_3 = 0 \\implies$ Infinitely many solutions (or inconsistent planes—check consistency).<br>
+          • $\\Delta = 0$ and at least one $\\Delta_i \\neq 0 \\implies$ Inconsistent (No solution).</p>
+          <p><strong>3. Cayley-Hamilton Theorem:</strong> Every square matrix satisfies its own characteristic equation $|A - \\lambda I| = 0$.</p>
+        </div>
+      `,
+      layer2: `
+        <ul class="list-disc pl-5 space-y-1.5">
+          <li><strong>Skew-Symmetric Determinant:</strong> Determinant of a skew-symmetric matrix ($A^T = -A$) of <em>odd</em> order is ALWAYS zero!</li>
+          <li><strong>Orthogonal Matrix ($AA^T = I$):</strong> Always satisfies $|A| = \\pm 1$ and $A^{-1} = A^T$.</li>
+        </ul>
+      `
+    },
     { classLevel: 12, board: 'ALL', chapter: 'Continuity & Differentiability', videoUrl: '',
-      layer1: '1. Continuity at $x=c$: $\\lim_{x\\to c^-} f(x) = \\lim_{x\\to c^+} f(x) = f(c)$.<br>2. $\\frac{d}{dx}(\\sin^{-1}x) = \\frac{1}{\\sqrt{1-x^2}}$; $\\frac{d}{dx}(\\tan^{-1}x) = \\frac{1}{1+x^2}$.',
-      layer2: '• Every differentiable function is continuous, but a continuous function need NOT be differentiable (e.g., $f(x) = |x|$ at $x = 0$).' },
-    { classLevel: 12, board: 'ALL', chapter: 'Integrals', videoUrl: '',
-      layer1: '1. King’s Property: $\\int_a^b f(x)\\,dx = \\int_a^b f(a + b - x)\\,dx$.<br>2. $\\int e^x[f(x) + f\\prime(x)]\\,dx = e^x f(x) + C$.<br>3. $\\int_{-a}^a f(x)\\,dx = 0$ if $f(-x) = -f(x)$ (odd function).',
-      layer2: '• Always check for odd/even symmetry first when limits are symmetric ($-a$ to $+a$)!' },
+      layer1: `
+        <div class="space-y-3">
+          <p><strong>1. Continuity & Differentiability Conditions at $x = c$:</strong><br>
+          • Continuous $\\iff \\lim_{h\\to 0^+} f(c - h) = \\lim_{h\\to 0^+} f(c + h) = f(c)$.<br>
+          • Differentiable $\\iff \\text{LHD} = \\text{RHD}$ (finite), where $\\text{RHD} = \\lim_{h\\to 0^+}\\frac{f(c+h) - f(c)}{h}$.</p>
+          <p><strong>2. Newton-Leibniz Rule (Differentiation Under Integral Sign — JEE Favorite):</strong><br>
+          $$\\frac{d}{dx} \\int_{g(x)}^{h(x)} f(t)\\,dt = f(h(x))\\cdot h\\prime(x) - f(g(x))\\cdot g\\prime(x)$$</p>
+          <p><strong>3. Application of Derivatives (Maxima, Minima & Tangents):</strong><br>
+          • Rolle’s Theorem: $f$ continuous on $[a,b]$, differentiable on $(a,b)$, $f(a)=f(b) \\implies \\exists c\\in(a,b)$ with $f\\prime(c)=0$.<br>
+          • Lagrange Mean Value Theorem (LMVT): $f\\prime(c) = \\frac{f(b) - f(a)}{b - a}$.</p>
+        </div>
+      `,
+      layer2: `
+        <ul class="list-disc pl-5 space-y-1.5">
+          <li><strong>Sharp Corner Shortcut:</strong> $|f(x)|$ is non-differentiable at points where $f(x) = 0$ AND $f\\prime(x) \\neq 0$ (simple roots).</li>
+          <li><strong>Inverse Derivative Formula:</strong> If $g = f^{-1}$, then $g\\prime(f(x)) = \\frac{1}{f\\prime(x)}$.</li>
+        </ul>
+      `
+    },
+
+       { classLevel: 12, board: 'ALL', chapter: 'Integrals', videoUrl: '',
+      layer1: `
+        <div class="space-y-3">
+          <p><strong>1. Indefinite Integration Standard Forms (JEE Core):</strong><br>
+          • $\\int \\frac{dx}{x^2 + a^2} = \\frac{1}{a}\\tan^{-1}\\frac{x}{a} + C$ &nbsp;|&nbsp; $\\int \\frac{dx}{x^2 - a^2} = \\frac{1}{2a}\\ln\\left|\\frac{x - a}{x + a}\\right| + C$<br>
+          • $\\int e^x[f(x) + f\\prime(x)]\\,dx = e^x f(x) + C$ &nbsp;|&nbsp; $\\int \\sqrt{a^2 - x^2}\\,dx = \\frac{x}{2}\\sqrt{a^2 - x^2} + \\frac{a^2}{2}\\sin^{-1}\\frac{x}{a} + C$</p>
+          <p><strong>2. Definite Integral Master Properties (King & Queen Rules):</strong><br>
+          • <strong>King’s Property:</strong> $\\int_a^b f(x)\\,dx = \\int_a^b f(a + b - x)\\,dx$<br>
+          • <strong>Queen’s Property:</strong> $\\int_0^{2a} f(x)\\,dx = 2\\int_0^a f(x)\\,dx$ if $f(2a - x) = f(x)$, and $0$ if $f(2a - x) = -f(x)$.<br>
+          • <strong>Odd/Even Symmetry:</strong> $\\int_{-a}^a f(x)\\,dx = 0$ if $f(-x) = -f(x)$, and $2\\int_0^a f(x)\\,dx$ if $f(-x) = f(x)$.</p>
+          <p><strong>3. Walli’s Reduction Formula (Fastest for $\\int_0^{\\pi/2} \\sin^m x \\cos^n x\\,dx$):</strong><br>
+          $$\\int_0^{\\pi/2} \\sin^m x \\cos^n x\\,dx = \\frac{[(m-1)(m-3)\\cdots][(n-1)(n-3)\\cdots]}{(m+n)(m+n-2)\\cdots} \\cdot K$$ where $K = \\frac{\\pi}{2}$ if BOTH $m, n$ are even, otherwise $K = 1$.</p>
+        </div>
+      `,
+      layer2: `
+        <ul class="list-disc pl-5 space-y-1.5">
+          <li><strong>Modulus & Greatest Integer Limits:</strong> Always split definite integrals at points where the expression inside $|\\cdot|$ becomes $0$ or inside $[\\cdot]$ becomes an integer!</li>
+          <li><strong>Area Under Curves Shortcut:</strong> Area bounded by parabola $y^2 = 4ax$ and its latus rectum is $\\frac{8}{3}a^2$; area between $y^2 = 4ax$ and $x^2 = 4by$ is $\\frac{16}{3}ab$.</li>
+        </ul>
+      `
+    },
     { classLevel: 12, board: 'ALL', chapter: 'Differential Equations', videoUrl: '',
-      layer1: '1. Linear DE: $\\frac{dy}{dx} + Py = Q \\implies \\text{IF} = e^{\\int P\\,dx}$, Solution: $y(\\text{IF}) = \\int Q(\\text{IF})\\,dx + C$.',
-      layer2: '• Order is the highest derivative; Degree is defined ONLY when the DE is a polynomial in derivatives.' },
+      layer1: `
+        <div class="space-y-3">
+          <p><strong>1. Order vs Degree:</strong><br>
+          • <strong>Order:</strong> Order of the highest-order derivative appearing in the equation.<br>
+          • <strong>Degree:</strong> Highest power of the highest-order derivative <em>after</em> clearing radicals and fractions (not defined if derivatives appear inside $\\sin, \\cos, e^x, \\ln$).</p>
+          <p><strong>2. Standard Solving Methods:</strong><br>
+          • <strong>Variable Separable:</strong> $\\frac{dy}{dx} = f(x)g(y) \\implies \\int \\frac{dy}{g(y)} = \\int f(x)\\,dx + C$.<br>
+          • <strong>Homogeneous DE:</strong> $\\frac{dy}{dx} = f(y/x) \\implies$ substitute $y = vx,\\ \\frac{dy}{dx} = v + x\\frac{dv}{dx}$.<br>
+          • <strong>Linear DE:</strong> $\\frac{dy}{dx} + P(x)y = Q(x) \\implies \\text{IF} = e^{\\int P\\,dx}$, Solution: $y(\\text{IF}) = \\int Q(\\text{IF})\\,dx + C$.<br>
+          • <strong>Bernoulli’s Equation:</strong> $\\frac{dy}{dx} + Py = Qy^n \\implies$ divide by $y^n$ and put $y^{1-n} = z$.</p>
+        </div>
+      `,
+      layer2: `
+        <ul class="list-disc pl-5 space-y-1.5">
+          <li><strong>Exact Differential Grouping Shortcuts:</strong> $x\\,dy + y\\,dx = d(xy)$; &nbsp;$\\frac{x\\,dy - y\\,dx}{x^2} = d(y/x)$; &nbsp;$\\frac{x\\,dy - y\\,dx}{x^2 + y^2} = d(\\tan^{-1}(y/x))$.</li>
+        </ul>
+      `
+    },
     { classLevel: 12, board: 'ALL', chapter: 'Vectors & 3D Geometry', videoUrl: '',
-      layer1: '1. $\\vec{a}\\cdot\\vec{b} = |a||b|\\cos\\theta$; $\\vec{a}\\times\\vec{b} = |a||b|\\sin\\theta\\,\\hat{n}$.<br>2. Shortest distance between skew lines: $d = \\frac{|(\\vec{a}_2 - \\vec{a}_1)\\cdot(\\vec{b}_1 \\times \\vec{b}_2)|}{|\\vec{b}_1 \\times \\vec{b}_2|}$.',
-      layer2: '• Direction cosines $l, m, n$ always satisfy $l^2 + m^2 + n^2 = 1$.' },
+      layer1: `
+        <div class="space-y-3">
+          <p><strong>1. Vector Products & Triple Products:</strong><br>
+          • $\\vec{a}\\cdot\\vec{b} = |a||b|\\cos\\theta$ &nbsp;|&nbsp; $\\vec{a}\\times\\vec{b} = |a||b|\\sin\\theta\\,\\hat{n}$ &nbsp;|&nbsp; Lagrange’s Identity: $|\\vec{a}\\times\\vec{b}|^2 + (\\vec{a}\\cdot\\vec{b})^2 = |a|^2|b|^2$.<br>
+          • <strong>Scalar Triple Product (Box Product):</strong> $[\\vec{a}\\ \\vec{b}\\ \\vec{c}] = \\vec{a}\\cdot(\\vec{b}\\times\\vec{c}) = \\text{Volume of parallelepiped}$; $[\\vec{a}\\ \\vec{b}\\ \\vec{c}] = 0 \\iff$ coplanar.<br>
+          • <strong>Vector Triple Product:</strong> $\\vec{a}\\times(\\vec{b}\\times\\vec{c}) = (\\vec{a}\\cdot\\vec{c})\\vec{b} - (\\vec{a}\\cdot\\vec{b})\\vec{c}$.</p>
+          <p><strong>2. 3D Lines & Shortest Distance:</strong><br>
+          • Line through $\\vec{a}_1$ parallel to $\\vec{b}_1$: $\\vec{r} = \\vec{a}_1 + \\lambda\\vec{b}_1$.<br>
+          • <strong>Shortest Distance Between Skew Lines:</strong> $$d = \\frac{|(\\vec{a}_2 - \\vec{a}_1)\\cdot(\\vec{b}_1 \\times \\vec{b}_2)|}{|\\vec{b}_1 \\times \\vec{b}_2|}$$ (if $d = 0$, lines intersect!).</p>
+        </div>
+      `,
+      layer2: `
+        <ul class="list-disc pl-5 space-y-1.5">
+          <li><strong>Area Formulas:</strong> Area of triangle $= \\frac{1}{2}|\\vec{a}\\times\\vec{b}|$; Area of parallelogram with diagonals $\\vec{d}_1, \\vec{d}_2$ is $\\frac{1}{2}|\\vec{d}_1\\times\\vec{d}_2|$ (don't forget the $\\frac{1}{2}$ for diagonals!).</li>
+        </ul>
+      `
+    },
     { classLevel: 12, board: 'ALL', chapter: 'Probability', videoUrl: '',
-      layer1: '1. Conditional Probability: $P(A|B) = \\frac{P(A\\cap B)}{P(B)}$.<br>2. Bayes’ Theorem: $P(E_i|A) = \\frac{P(E_i)P(A|E_i)}{\\sum P(E_j)P(A|E_j)}$.<br>3. Binomial Distribution: Mean $= np$, Variance $= npq$.',
-      layer2: '• Independent events satisfy $P(A\\cap B) = P(A)P(B)$, whereas Mutually Exclusive events satisfy $P(A\\cap B) = 0$.' }
-  ],
+      layer1: `
+        <div class="space-y-3">
+          <p><strong>1. Conditional Probability & Multiplication Theorem:</strong><br>
+          • $P(A|B) = \\frac{P(A \\cap B)}{P(B)}$ ($P(B) > 0$) &nbsp;|&nbsp; $P(A \\cap B) = P(A)P(B|A) = P(B)P(A|B)$.</p>
+          <p><strong>2. Total Probability & Bayes’ Theorem (High-Weightage JEE/Board):</strong><br>
+          • $P(A) = \\sum_{i=1}^n P(E_i)P(A|E_i)$<br>
+          • $$P(E_k|A) = \\frac{P(E_k)P(A|E_k)}{\\sum_{i=1}^n P(E_i)P(A|E_i)}$$</p>
+          <p><strong>3. Random Variables & Binomial Distribution:</strong><br>
+          • Mean $\\mu = E(X) = \\sum x_i p_i$; Variance $\\sigma^2 = E(X^2) - [E(X)]^2$.<br>
+          • Binomial Trials ($n$ trials, success $p$, failure $q = 1 - p$): $P(X = r) = {}^nC_r p^r q^{n-r}$, Mean $= np$, Variance $= npq$.</p>
+        </div>
+      `,
+      layer2: `
+        <ul class="list-disc pl-5 space-y-1.5">
+          <li><strong>De Morgan’s Probability Laws:</strong> $P(\\bar{A} \\cap \\bar{B}) = 1 - P(A \\cup B)$; if $A, B$ are independent, then $\\bar{A}$ and $\\bar{B}$ are ALSO independent ($P(\\bar{A}\\cap\\bar{B}) = P(\\bar{A})P(\\bar{B})$).</li>
+        </ul>
+      `
+    }
+
 
   questions: [
     // CLASS 8 PYQs
