@@ -46,8 +46,8 @@
       </div>
 
 
-           <!-- Exam Stream & Class Toggle -->
-      <div class="flex items-center gap-2">
+        <!-- Class & Board / Exam Selector -->
+      <div class="flex flex-wrap items-center gap-2">
         <select id="class-select" onchange="setClassLevel(this.value)" class="bg-slate-800 border border-slate-700 text-white text-sm font-semibold px-3 py-1.5 rounded-xl focus:outline-none focus:border-indigo-500">
           <option value="8">Class 8</option>
           <option value="9">Class 9</option>
@@ -55,11 +55,15 @@
           <option value="11" selected>Class 11</option>
           <option value="12">Class 12</option>
         </select>
-        <div class="flex items-center bg-slate-800 p-1 rounded-xl border border-slate-700">
-          <button id="btn-jee" onclick="setExamMode('JEE')" class="px-3 py-1 rounded-lg text-sm font-semibold bg-indigo-600 text-white transition">IIT-JEE</button>
-          <button id="btn-neet" onclick="setExamMode('NEET')" class="px-3 py-1 rounded-lg text-sm font-semibold text-slate-400 hover:text-white transition">NEET-UG</button>
+        <div class="flex items-center bg-slate-800 p-1 rounded-xl border border-slate-700 overflow-x-auto">
+          <button id="btn-STATE" onclick="setExamMode('STATE')" class="px-2.5 py-1 rounded-lg text-xs sm:text-sm font-semibold text-slate-400 hover:text-white transition">State Board</button>
+          <button id="btn-CBSE" onclick="setExamMode('CBSE')" class="px-2.5 py-1 rounded-lg text-xs sm:text-sm font-semibold text-slate-400 hover:text-white transition">CBSE</button>
+          <button id="btn-ICSE" onclick="setExamMode('ICSE')" class="px-2.5 py-1 rounded-lg text-xs sm:text-sm font-semibold text-slate-400 hover:text-white transition">ICSE</button>
+          <button id="btn-JEE" onclick="setExamMode('JEE')" class="px-2.5 py-1 rounded-lg text-xs sm:text-sm font-semibold bg-indigo-600 text-white transition">IIT-JEE</button>
+          <button id="btn-NEET" onclick="setExamMode('NEET')" class="px-2.5 py-1 rounded-lg text-xs sm:text-sm font-semibold text-slate-400 hover:text-white transition">NEET</button>
         </div>
       </div>
+
 
 
           <!-- Navigation & Auth -->
@@ -361,20 +365,44 @@ const ADMIN_EMAIL = "kumarramesh22@gmail.com";
       window.state.classLevel = String(cls);
       window.setExamMode(window.state.exam);
     };
+    function getBoardSyllabus(cls, mode) {
+      const clsData = SYLLABUS[cls] || SYLLABUS['11'];
+      if (clsData[mode]) return clsData[mode];
+      // State Board, CBSE & ICSE combine Physics, Chemistry, Maths & Biology automatically
+      return {
+        ...(clsData.JEE || {}),
+        ...(clsData.NEET || {})
+      };
+    }
 
     window.setExamMode = (mode) => {
       window.state.exam = mode;
-      document.getElementById('btn-jee').className = mode === 'JEE' ? 'px-3 py-1 rounded-lg text-sm font-semibold bg-indigo-600 text-white transition' : 'px-3 py-1 rounded-lg text-sm font-semibold text-slate-400 hover:text-white transition';
-      document.getElementById('btn-neet').className = mode === 'NEET' ? 'px-3 py-1 rounded-lg text-sm font-semibold bg-emerald-600 text-white transition' : 'px-3 py-1 rounded-lg text-sm font-semibold text-slate-400 hover:text-white transition';
-      const subMap = SYLLABUS[window.state.classLevel]?.[mode] || SYLLABUS['11'][mode];
+      const activeColors = {
+        STATE: 'bg-amber-600 text-white',
+        CBSE: 'bg-sky-600 text-white',
+        ICSE: 'bg-purple-600 text-white',
+        JEE: 'bg-indigo-600 text-white',
+        NEET: 'bg-emerald-600 text-white'
+      };
+      for (const b of Array.of('STATE', 'CBSE', 'ICSE', 'JEE', 'NEET')) {
+        const el = document.getElementById(`btn-${b}`);
+        if (el) {
+          el.className = b === mode
+            ? `px-2.5 py-1 rounded-lg text-xs sm:text-sm font-semibold ${activeColors[b]} transition`
+            : 'px-2.5 py-1 rounded-lg text-xs sm:text-sm font-semibold text-slate-400 hover:text-white transition';
+        }
+      }
+      const subMap = getBoardSyllabus(window.state.classLevel, mode);
       window.setSubject(Object.keys(subMap).at(0));
     };
 
     function getChaptersFor(cls, exam, subject) {
-      const base = [...(SYLLABUS[cls]?.[exam]?.[subject] || [])];
+      const subMap = getBoardSyllabus(cls, exam);
+      const base = [...(subMap[subject] || [])];
       window.state.questions.forEach(q => {
         const qCls = String(q.classLevel || '11');
-        if (qCls === cls && q.exam === exam && q.subject === subject && q.chapter && !base.includes(q.chapter)) {
+        const qBoard = String(q.board || q.exam || 'JEE').toUpperCase();
+        if (qCls === cls && qBoard === exam && q.subject === subject && q.chapter && !base.includes(q.chapter)) {
           base.push(q.chapter);
         }
       });
@@ -383,7 +411,7 @@ const ADMIN_EMAIL = "kumarramesh22@gmail.com";
 
     window.setSubject = (sub) => {
       window.state.subject = sub;
-      const subMap = SYLLABUS[window.state.classLevel]?.[window.state.exam] || SYLLABUS['11'][window.state.exam];
+      const subMap = getBoardSyllabus(window.state.classLevel, window.state.exam);
       document.getElementById('subject-bar').innerHTML = Object.keys(subMap).map(s => `
         <button onclick="setSubject('${s}')" class="px-4 py-2 rounded-lg text-sm font-medium border ${s === sub ? 'bg-slate-800 border-indigo-500 text-white' : 'bg-slate-900 border-slate-800 text-slate-400 hover:text-white'}">${s}</button>
       `).join('');
@@ -392,7 +420,7 @@ const ADMIN_EMAIL = "kumarramesh22@gmail.com";
 
     window.setChapter = (chap) => {
       window.state.chapter = chap;
-      document.getElementById('chapter-title').textContent = `Class ${window.state.classLevel} • ${chap}`;
+      document.getElementById('chapter-title').textContent = `Class ${window.state.classLevel} (${window.state.exam}) • ${chap}`;
       document.getElementById('chapter-list').innerHTML = getChaptersFor(window.state.classLevel, window.state.exam, window.state.subject).map(c => `
         <button onclick="setChapter('${c}')" class="w-full text-left px-3 py-2 rounded-lg text-sm ${c === chap ? 'bg-indigo-600/20 text-indigo-300 border border-indigo-500/40 font-medium' : 'text-slate-400 hover:bg-slate-800'}">${c}</button>
       `).join('');
@@ -409,24 +437,30 @@ const ADMIN_EMAIL = "kumarramesh22@gmail.com";
 
       if (num === 1) {
         container.innerHTML = `<div class="p-4 bg-slate-950 rounded-lg border border-slate-800 space-y-3">
-          <h4 class="font-semibold text-indigo-400">Core Formulas & NCERT Highlights — ${window.state.chapter}</h4>
+          <h4 class="font-semibold text-indigo-400">Core Formulas & Textbook Highlights — ${window.state.chapter}</h4>
           <div class="text-sm leading-7">${note?.layer1 || 'No formulas uploaded for this chapter yet. Download the Excel Template in "+ Upload Excel" to add notes & video lectures!'}</div>
           ${videoBlock(note?.videoUrl, 'Chapter Concept Lecture')}
         </div>`;
       } else if (num === 2) {
         container.innerHTML = `<div class="p-4 bg-slate-950 rounded-lg border border-amber-500/30 space-y-3">
-          <h4 class="font-semibold text-amber-400">Multi-Concept Frameworks & Exam Traps — ${window.state.chapter}</h4>
+          <h4 class="font-semibold text-amber-400">Key Concepts & Exam Traps — ${window.state.chapter}</h4>
           <div class="text-sm leading-7">${note?.layer2 || 'No exam traps uploaded for this chapter yet. Add them via the "Notes" tab in your Excel upload!'}</div>
         </div>`;
       } else {
-        const list = window.state.questions.filter(q => q.chapter === window.state.chapter);
+        const list = window.state.questions.filter(q => {
+          const qBoard = String(q.board || q.exam || 'JEE').toUpperCase();
+          return q.chapter === window.state.chapter && (qBoard === window.state.exam || !q.board);
+        });
         if (!list.length) {
-          container.innerHTML = `<div class="p-4 bg-slate-950 rounded-lg border border-slate-800 text-sm text-slate-400">No PYQs uploaded for <strong>${window.state.chapter}</strong> yet. Use <strong>+ Upload Excel</strong> to add questions & video solutions!</div>`;
+          container.innerHTML = `<div class="p-4 bg-slate-950 rounded-lg border border-slate-800 text-sm text-slate-400">No ${window.state.exam} PYQs uploaded for <strong>${window.state.chapter}</strong> yet. Use <strong>+ Upload Excel</strong> to add questions & video solutions!</div>`;
         } else {
           container.innerHTML = list.map((q, idx) => `
             <div class="p-4 bg-slate-950 rounded-lg border border-emerald-500/30 space-y-3">
-              <div class="flex justify-between items-center">
-                <span class="text-xs bg-emerald-500/20 text-emerald-300 px-2 py-0.5 rounded">Q${idx + 1} • ${q.type || 'MCQ'}</span>
+              <div class="flex flex-wrap justify-between items-center gap-2">
+                <div class="flex items-center gap-2">
+                  <span class="text-xs bg-emerald-500/20 text-emerald-300 px-2 py-0.5 rounded">Q${idx + 1} • ${q.type || 'MCQ'}</span>
+                  ${q.year ? `<span class="text-xs bg-amber-500/20 text-amber-300 px-2 py-0.5 rounded">${q.board || q.exam} ${q.year} PYQ</span>` : ''}
+                </div>
                 ${q.videoUrl ? `<span class="text-xs text-indigo-400">🎥 Video Solution Available</span>` : ''}
               </div>
               <p class="font-medium text-white">${q.question}</p>
@@ -461,6 +495,8 @@ const ADMIN_EMAIL = "kumarramesh22@gmail.com";
           `).join('');
         }
       }
+     
+
       renderMath(container);
     };
 
@@ -749,21 +785,22 @@ const ADMIN_EMAIL = "kumarramesh22@gmail.com";
       }
     };
 
-     window.downloadSampleExcel = () => {
+        window.downloadSampleExcel = () => {
       const wb = XLSX.utils.book_new();
       const qData = [
-        { classLevel: 10, exam: 'JEE', subject: 'Mathematics', chapter: 'Quadratic Equations', type: 'MCQ', imageUrl: '', videoUrl: '', question: 'If the roots of $x^2 - bx + c = 0$ are two consecutive integers, then $b^2 - 4c$ equals:', optionA: '1', optionB: '2', optionC: '3', optionD: '4', answer: 'A', explanation: 'Difference of roots $|\\alpha - \\beta| = \\frac{\\sqrt{b^2 - 4c}}{1} = 1 \\implies b^2 - 4c = 1$.' },
-        { classLevel: 11, exam: 'JEE', subject: 'Physics', chapter: 'Electrostatics', type: 'MSQ', imageUrl: '', videoUrl: '', question: 'For a uniformly charged spherical shell of radius $R$ and total charge $Q$, which statements are correct?', optionA: 'Electric field inside ($r < R$) is zero', optionB: 'Potential inside ($r < R$) is constant', optionC: 'Electric field outside varies as $1/r^3$', optionD: 'Surface charge density is $Q / (4\\pi R^2)$', answer: 'A,B,D', explanation: 'Inside a uniform spherical shell, $E = 0$ and $V = \\frac{kQ}{R}$ (constant).' },
-        { classLevel: 12, exam: 'NEET', subject: 'Biology', chapter: 'Genetics & Evolution', type: 'MCQ', imageUrl: '', videoUrl: '', question: 'Which enzyme joins Okazaki fragments during DNA replication?', optionA: 'DNA Helicase', optionB: 'DNA Ligase', optionC: 'RNA Primase', optionD: 'Topoisomerase', answer: 'B', explanation: 'DNA ligase seals the phosphodiester bonds between Okazaki fragments on the lagging strand.' }
+        { classLevel: 10, board: 'STATE', exam: 'STATE', year: '2025', subject: 'Mathematics', chapter: 'Quadratic Equations', type: 'MCQ', imageUrl: '', videoUrl: '', question: 'If the roots of $x^2 - bx + c = 0$ are two consecutive integers, then $b^2 - 4c$ equals:', optionA: '1', optionB: '2', optionC: '3', optionD: '4', answer: 'A', explanation: 'Difference of roots $|\\alpha - \\beta| = \\frac{\\sqrt{b^2 - 4c}}{1} = 1 \\implies b^2 - 4c = 1$.' },
+        { classLevel: 10, board: 'CBSE', exam: 'CBSE', year: '2024', subject: 'Physics', chapter: 'Light: Reflection & Refraction', type: 'MCQ', imageUrl: '', videoUrl: '', question: 'The focal length of a plane mirror is:', optionA: 'Zero', optionB: 'Infinity', optionC: '25 cm', optionD: '-25 cm', answer: 'B', explanation: 'A plane mirror has infinite radius of curvature, so $f = R/2 = \\infty$.' },
+        { classLevel: 12, board: 'ICSE', exam: 'ICSE', year: '2025', subject: 'Chemistry', chapter: 'Electrochemistry', type: 'NUM', imageUrl: '', videoUrl: '', question: 'How many Faradays of charge are required to reduce 1 mole of $MnO_4^-$ to $Mn^{2+}$?', optionA: '', optionB: '', optionC: '', optionD: '', answer: '5', explanation: '$Mn^{+7} + 5e^- \\to Mn^{2+}$, requiring 5 moles of electrons = 5 Faradays.' },
+        { classLevel: 11, board: 'JEE', exam: 'JEE', year: '2024', subject: 'Physics', chapter: 'Electrostatics', type: 'MSQ', imageUrl: '', videoUrl: '', question: 'For a uniformly charged spherical shell of radius $R$ and total charge $Q$, which statements are correct?', optionA: 'Electric field inside ($r < R$) is zero', optionB: 'Potential inside ($r < R$) is constant', optionC: 'Electric field outside varies as $1/r^3$', optionD: 'Surface charge density is $Q / (4\\pi R^2)$', answer: 'A,B,D', explanation: 'Inside a uniform spherical shell, $E = 0$ and $V = \\frac{kQ}{R}$ (constant).' }
       ];
       const nData = [
-        { classLevel: 10, chapter: 'Quadratic Equations', videoUrl: '', layer1: '1. Quadratic Formula: $$x = \\frac{-b \\pm \\sqrt{b^2 - 4ac}}{2a}$$<br>2. Sum of roots $= -b/a$, Product of roots $= c/a$.', layer2: '• Always check discriminant $D = b^2 - 4ac \\ge 0$ for real roots!' },
-        { classLevel: 12, chapter: 'Genetics & Evolution', videoUrl: '', layer1: '1. Chargaff Rule: $[A] = [T]$ and $[G] = [C]$ in double-stranded DNA.', layer2: '• NCERT Trap: Replication occurs in the $5\\prime \\to 3\\prime$ direction on both leading and lagging strands.' }
+        { classLevel: 10, board: 'STATE', chapter: 'Quadratic Equations', videoUrl: '', layer1: '1. Quadratic Formula: $$x = \\frac{-b \\pm \\sqrt{b^2 - 4ac}}{2a}$$<br>2. Sum of roots $= -b/a$, Product of roots $= c/a$.', layer2: '• Always check discriminant $D = b^2 - 4ac \\ge 0$ for real roots!' }
       ];
       XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(qData), 'Questions');
       XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(nData), 'Notes');
-      XLSX.writeFile(wb, 'MathsMax_Class8to12_Template.xlsx');
+      XLSX.writeFile(wb, 'MathsMax_MultiBoard_PYQ_Template.xlsx');
     };
+
 
 
     window.uploadExcelToFirebase = async () => {
