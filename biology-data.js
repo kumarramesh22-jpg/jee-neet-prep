@@ -241,9 +241,8 @@ window.BIOLOGY_DATA = {
         <ul class="list-disc pl-5 space-y-1.5">
           <li><strong>Evil Quartet of Biodiversity Loss:</strong> (1) Habitat loss and fragmentation (most important cause), (2) Over-exploitation, (3) Alien species invasions (Nile perch, <em>Parthenium</em>, <em>Eichhornia</em>), (4) Co-extinctions.</li>
         </ul>
-      `
-    }
-
+     }
+  ],
   questions: [
 
     // CLASS 8 PYQs
