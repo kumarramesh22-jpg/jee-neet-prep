@@ -228,6 +228,19 @@
   <script src="/detailed-notes-db.js"></script>
   <script src="/mega-pyq-bank.js"></script> 
   <script src="/board-mock-engine.js"></script>
+  <script src="/detailed-notes-part2.js"></script>
+  <script>
+    if (window.DETAILED_NOTES_PART2) {
+      window.DETAILED_NOTES_PART2.forEach(newNote => {
+        [window.MATHS_DATA, window.PHYSICS_DATA].forEach(ds => {
+          if (!ds?.notes) return;
+          const idx = ds.notes.findIndex(n => n.chapter === newNote.chapter);
+          if (idx !== -1) ds.notes[idx] = { ...ds.notes[idx], ...newNote };
+          else ds.notes.push(newNote);
+        });
+      });
+    }
+  </script>
 
   <script>
     // Upgrade Class 11 & 12 Maths & Physics notes with Detailed Explanations + Video Slots
