@@ -1,4 +1,11 @@
 window.CHAPTER_ALIASES = {
+    'Units & Measurements': 'Units & Kinematics',
+  'Physics & Measurement': 'Units & Kinematics',
+  'Work, Energy & Power': 'Work, Power & Energy',
+  'Properties of Solids & Liquids': 'Gravitation',
+  'Properties of Bulk Matter': 'Gravitation',
+  'Kinetic Theory': 'Thermodynamics',
+  'Oscillations & Waves': 'Thermodynamics',
   'Sets, Relations & Functions': 'Sets & Functions',
   'Complex Numbers & Quadratic Equations': 'Complex Numbers',
   'Sequence & Series': 'Arithmetic Progressions',
