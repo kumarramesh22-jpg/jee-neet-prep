@@ -1,26 +1,54 @@
 // ============================================================================
-// BOARD & JEE QUALIFICATION MOCK ENGINE (STATE, CBSE, ICSE, IIT-JEE)
+// BOARD & JEE QUALIFICATION MOCK ENGINE (CHAPTER-WISE + FULL SYLLABUS)
 // ============================================================================
 
 window.addEventListener('DOMContentLoaded', () => {
-  const origStart = window.startCbtSession;
   const origSubmit = window.submitMock;
 
-  // 1. Upgrade Mock Session with Board-Specific Filtering & Real Exam Pattern
+  // 1. Inject Mock Mode Selector (Full Syllabus vs Current Chapter • Maths / Physics / Both)
+  const cbtHeader = document.getElementById('cbt-title')?.parentElement;
+  if (cbtHeader && !document.getElementById('mock-scope-select')) {
+    const bar = document.createElement('div');
+    bar.className = 'flex flex-wrap items-center gap-2 mt-2';
+    bar.innerHTML = `
+      <select id="mock-scope-select" onchange="window.startCbtSession()" class="px-2.5 py-1 rounded-lg bg-slate-800 border border-slate-700 text-xs text-slate-200">
+        <option value="FULL">Full Syllabus Mock (Class 11 & 12)</option>
+        <option value="CHAPTER">Current Chapter Only Mock</option>
+      </select>
+      <select id="mock-subj-select" onchange="window.startCbtSession()" class="px-2.5 py-1 rounded-lg bg-slate-800 border border-slate-700 text-xs text-slate-200">
+        <option value="BOTH">Maths + Physics Combined</option>
+        <option value="Mathematics">Mathematics Only</option>
+        <option value="Physics">Physics Only</option>
+      </select>
+    `;
+    cbtHeader.appendChild(bar);
+  }
+
+  // 2. Start Board / JEE Mock Session
   window.startCbtSession = function () {
     const board = (window.state.board || 'IIT-JEE').toUpperCase();
     const cls = Number(window.state.classLevel || 12);
     const isBoardExam = ['STATE', 'CBSE', 'ICSE'].includes(board);
+    const scope = document.getElementById('mock-scope-select')?.value || 'FULL';
+    const subjFilter = document.getElementById('mock-subj-select')?.value || 'BOTH';
+    const activeChapter = window.state.chapter;
 
-    // Prioritize Class 11 & 12 Maths & Physics questions matching selected board/class
     let pool = window.state.questions.filter(q =>
       (q.subject === 'Mathematics' || q.subject === 'Physics') &&
-      (q.classLevel === cls || q.classLevel === 11 || q.classLevel === 12) &&
+      (q.classLevel === 11 || q.classLevel === 12) &&
       (q.board === 'ALL' || q.board === board)
     );
+
+    if (subjFilter !== 'BOTH') {
+      pool = pool.filter(q => q.subject === subjFilter);
+    }
+    if (scope === 'CHAPTER' && activeChapter) {
+      const chapPool = pool.filter(q => q.chapter === activeChapter);
+      if (chapPool.length) pool = chapPool;
+    }
     if (!pool.length) pool = window.state.questions;
 
-    // Shuffle questions for a fresh mock exam every attempt
+    // Shuffle questions for every attempt
     pool = [...pool].sort(() => Math.random() - 0.5);
 
     window.state.cbt.list = pool;
@@ -29,15 +57,16 @@ window.addEventListener('DOMContentLoaded', () => {
     window.state.cbt.status = { 0: 'not_answered' };
     window.state.cbt.isBoardExam = isBoardExam;
 
+    const modeTag = scope === 'CHAPTER' && activeChapter ? `Chapter: ${activeChapter}` : 'Full Syllabus';
     const patternLabel = isBoardExam
-      ? `${board} Class ${cls} Board Mock (+1 / 0 • 90 Mins)`
-      : `IIT-JEE Main CBT Mock (+4 / -1 • 180 Mins)`;
+      ? `${board} Board Mock (${modeTag} • +1 / 0)`
+      : `IIT-JEE Main CBT (${modeTag} • +4 / -1)`;
 
     document.getElementById('cbt-title').textContent = `${patternLabel} • ${pool.length} Qs`;
     document.getElementById('cbt-result-box').classList.add('hidden');
 
     if (window.state.cbt.timerId) clearInterval(window.state.cbt.timerId);
-    window.state.cbt.seconds = isBoardExam ? 5400 : 10800;
+    window.state.cbt.seconds = scope === 'CHAPTER' ? 1800 : (isBoardExam ? 5400 : 10800);
     window.state.cbt.timerId = setInterval(() => {
       window.state.cbt.seconds--;
       const h = String(Math.floor(window.state.cbt.seconds / 3600)).padStart(2, '0');
@@ -49,7 +78,7 @@ window.addEventListener('DOMContentLoaded', () => {
     if (typeof renderCbtQuestion === 'function') renderCbtQuestion();
   };
 
-  // 2. Upgrade Result Box with Official Qualification Verdict
+  // 3. Official Qualification Verdict & Readiness Report
   if (typeof origSubmit === 'function') {
     window.submitMock = async function () {
       await origSubmit();
@@ -64,7 +93,7 @@ window.addEventListener('DOMContentLoaded', () => {
       const resBox = document.getElementById('cbt-result-box');
       if (resBox) {
         resBox.innerHTML = `
-          <div class="p-4 rounded-xl border ${qualified ? 'border-emerald-500 bg-emerald-950/40' : 'border-amber-500 bg-amber-950/40'} space-y-2">
+          <div class="p-4 rounded-xl border ${qualified ? 'border-emerald-500 bg-emerald-950/40' : 'border-amber-500 bg-amber-950/40'} space-y-2 mb-3">
             <div class="flex items-center justify-between">
               <span class="text-lg font-bold ${qualified ? 'text-emerald-400' : 'text-amber-400'}">
                 ${qualified ? 'QUALIFIED — EXAM READY!' : 'PRACTICE MORE TO QUALIFY'}
