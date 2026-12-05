@@ -1,11 +1,11 @@
 // ============================================================================
-// BOARD & JEE QUALIFICATION MOCK ENGINE (CHAPTER-WISE + FULL SYLLABUS)
+// BOARD, JEE & NEET QUALIFICATION MOCK ENGINE (ALL 4 SUBJECTS + CHAPTER-WISE)
 // ============================================================================
 
 window.addEventListener('DOMContentLoaded', () => {
   const origSubmit = window.submitMock;
 
-  // 1. Inject Mock Mode Selector (Full Syllabus vs Current Chapter • Maths / Physics / Both)
+  // 1. Inject Mock Mode Selector (Full Syllabus vs Current Chapter • PCM / PCB / Single Subject)
   const cbtHeader = document.getElementById('cbt-title')?.parentElement;
   if (cbtHeader && !document.getElementById('mock-scope-select')) {
     const bar = document.createElement('div');
@@ -16,32 +16,39 @@ window.addEventListener('DOMContentLoaded', () => {
         <option value="CHAPTER">Current Chapter Only Mock</option>
       </select>
       <select id="mock-subj-select" onchange="window.startCbtSession()" class="px-2.5 py-1 rounded-lg bg-slate-800 border border-slate-700 text-xs text-slate-200">
-        <option value="BOTH">Maths + Physics Combined</option>
+        <option value="ALL">All Subjects (PCMB)</option>
+        <option value="PCM">JEE / Engg Stream (PCM)</option>
+        <option value="PCB">NEET / Medical Stream (PCB)</option>
         <option value="Mathematics">Mathematics Only</option>
         <option value="Physics">Physics Only</option>
+        <option value="Chemistry">Chemistry Only</option>
+        <option value="Biology">Biology Only</option>
       </select>
     `;
     cbtHeader.appendChild(bar);
   }
 
-  // 2. Start Board / JEE Mock Session
+  // 2. Start Board / JEE / NEET Mock Session
   window.startCbtSession = function () {
     const board = (window.state.board || 'IIT-JEE').toUpperCase();
-    const cls = Number(window.state.classLevel || 12);
     const isBoardExam = ['STATE', 'CBSE', 'ICSE'].includes(board);
     const scope = document.getElementById('mock-scope-select')?.value || 'FULL';
-    const subjFilter = document.getElementById('mock-subj-select')?.value || 'BOTH';
+    const subjFilter = document.getElementById('mock-subj-select')?.value || (board === 'NEET' ? 'PCB' : 'ALL');
     const activeChapter = window.state.chapter;
 
     let pool = window.state.questions.filter(q =>
-      (q.subject === 'Mathematics' || q.subject === 'Physics') &&
       (q.classLevel === 11 || q.classLevel === 12) &&
       (q.board === 'ALL' || q.board === board)
     );
 
-    if (subjFilter !== 'BOTH') {
+    if (subjFilter === 'PCM') {
+      pool = pool.filter(q => ['Mathematics', 'Physics', 'Chemistry'].includes(q.subject));
+    } else if (subjFilter === 'PCB') {
+      pool = pool.filter(q => ['Physics', 'Chemistry', 'Biology'].includes(q.subject));
+    } else if (subjFilter !== 'ALL') {
       pool = pool.filter(q => q.subject === subjFilter);
     }
+
     if (scope === 'CHAPTER' && activeChapter) {
       const chapPool = pool.filter(q => q.chapter === activeChapter);
       if (chapPool.length) pool = chapPool;
@@ -57,10 +64,10 @@ window.addEventListener('DOMContentLoaded', () => {
     window.state.cbt.status = { 0: 'not_answered' };
     window.state.cbt.isBoardExam = isBoardExam;
 
-    const modeTag = scope === 'CHAPTER' && activeChapter ? `Chapter: ${activeChapter}` : 'Full Syllabus';
+    const modeTag = scope === 'CHAPTER' && activeChapter ? `Chapter: ${activeChapter}` : `${subjFilter} Full Mock`;
     const patternLabel = isBoardExam
       ? `${board} Board Mock (${modeTag} • +1 / 0)`
-      : `IIT-JEE Main CBT (${modeTag} • +4 / -1)`;
+      : `${board} CBT Mock (${modeTag} • +4 / -1)`;
 
     document.getElementById('cbt-title').textContent = `${patternLabel} • ${pool.length} Qs`;
     document.getElementById('cbt-result-box').classList.add('hidden');
