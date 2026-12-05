@@ -225,6 +225,28 @@
       }
     });
   </script>
+  <script src="/detailed-notes-db.js"></script>
+  <script src="/mega-pyq-bank.js"></script>
+  <script>
+    // Upgrade Class 11 & 12 Maths & Physics notes with Detailed Explanations + Video Slots
+    if (window.DETAILED_NOTES_DB) {
+      window.DETAILED_NOTES_DB.forEach(newNote => {
+        [window.MATHS_DATA, window.PHYSICS_DATA].forEach(ds => {
+          if (!ds?.notes) return;
+          const idx = ds.notes.findIndex(n => n.chapter === newNote.chapter);
+          if (idx !== -1) ds.notes[idx] = { ...ds.notes[idx], ...newNote };
+          else ds.notes.push(newNote);
+        });
+      });
+    }
+    // Append Mega PYQ Bank into Maths & Physics
+    if (window.MEGA_PYQ_BANK) {
+      window.MEGA_PYQ_BANK.forEach(q => {
+        if (q.subject === 'Mathematics' && window.MATHS_DATA?.questions) window.MATHS_DATA.questions.push(q);
+        if (q.subject === 'Physics' && window.PHYSICS_DATA?.questions) window.PHYSICS_DATA.questions.push(q);
+      });
+    }
+  </script>
 
 
 
