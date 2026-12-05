@@ -201,7 +201,17 @@
   <script src="/biology-data.js"></script>
   <script src="/class8-data.js"></script>
   <script src="/class9-data.js"></script>
-  <script src="/class10-data.js"></script>
+  <script src="/class10-data.js"></script> 
+    <script src="/remaining-chapters-data.js"></script>
+  <script>
+    if (window.MATHS_DATA && window.REMAINING_NOTES) {
+      window.MATHS_DATA.notes.push(...window.REMAINING_NOTES);
+    }
+    if (window.MATHS_DATA && window.REMAINING_QUESTIONS) {
+      window.MATHS_DATA.questions.push(...window.REMAINING_QUESTIONS);
+    }
+  </script>
+
   <script>
     // Safely merge Class 8, 9 & 10 modular databases into main subject datasets
     ['MATHS', 'PHYSICS', 'CHEMISTRY', 'BIOLOGY'].forEach(subj => {
