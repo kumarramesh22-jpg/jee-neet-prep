@@ -446,10 +446,12 @@ const clsData = src[cls] || src['11'];
       const noteKey = `${window.state.classLevel}_${window.state.exam}_${window.state.chapter}`;
       const aliasKey = `${window.state.classLevel}_${window.state.exam}_${targetChap}`;
       
+            const note = window.state.notes[noteKey]
         || window.state.notes[aliasKey]
         || window.state.notes[window.state.chapter]
         || window.state.notes[targetChap]
         || Object.values(window.state.notes).find(n => n.chapter === window.state.chapter || n.chapter === targetChap);
+
 
 
       if (num === 1) {
