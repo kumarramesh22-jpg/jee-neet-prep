@@ -353,7 +353,7 @@ window.CHEMISTRY_DATA = {
         { classLevel: 12, board: 'ALL', year: '2024', subject: 'Chemistry', chapter: 'Aldehydes & Ketones', type: 'MCQ', imageUrl: '', videoUrl: '', question: 'Which of the following aldehydes undergoes Cannizzaro reaction on heating with concentrated $\\text{NaOH}$?', optionA: 'Formaldehyde (HCHO)', optionB: 'Acetaldehyde (CH₃CHO)', optionC: 'Propanal (CH₃CH₂CHO)', optionD: 'Acetone (CH₃COCH₃)', answer: 'A', explanation: 'Formaldehyde has no $\\alpha$-hydrogen atoms, so it undergoes Cannizzaro disproportionation.' },
     { classLevel: 12, board: 'ALL', year: '2025', subject: 'Chemistry', chapter: 'Amines', type: 'MCQ', imageUrl: '', videoUrl: '', question: 'Carbylamine reaction is given by which type of amine?', optionA: 'Primary amines only', optionB: 'Secondary amines only', optionC: 'Tertiary amines only', optionD: 'Quaternary ammonium salts', answer: 'A', explanation: 'Only primary ($1^\\circ$) amines react with $\\text{CHCl}_3$ and alcoholic $\\text{KOH}$ to form foul-smelling isocyanides.' },
     { classLevel: 12, board: 'ALL', year: '2024', subject: 'Chemistry', chapter: 'Biomolecules', type: 'MCQ', imageUrl: '', videoUrl: '', question: 'Which of the following disaccharides is a non-reducing sugar?', optionA: 'Sucrose', optionB: 'Maltose', optionC: 'Lactose', optionD: 'Glucose', answer: 'A', explanation: 'In sucrose, the reducing groups of both glucose and fructose are involved in glycosidic bond formation.' }
-
+ ]
 
   ]
 };
