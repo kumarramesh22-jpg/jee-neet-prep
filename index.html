@@ -445,7 +445,11 @@ const clsData = src[cls] || src['11'];
           const targetChap = (window.CHAPTER_ALIASES && window.CHAPTER_ALIASES[window.state.chapter]) || window.state.chapter;
       const noteKey = `${window.state.classLevel}_${window.state.exam}_${window.state.chapter}`;
       const aliasKey = `${window.state.classLevel}_${window.state.exam}_${targetChap}`;
-      const note = window.state.notes[noteKey] || window.state.notes[aliasKey] || window.state.notes[window.state.chapter] || window.state.notes[targetChap];
+      
+        || window.state.notes[aliasKey]
+        || window.state.notes[window.state.chapter]
+        || window.state.notes[targetChap]
+        || Object.values(window.state.notes).find(n => n.chapter === window.state.chapter || n.chapter === targetChap);
 
 
       if (num === 1) {
@@ -462,7 +466,9 @@ const clsData = src[cls] || src['11'];
       } else {
   const list = window.state.questions.filter(q => {
   const qBoard = String(q.board || q.exam || 'JEE').toUpperCase();
-           const matchChap = q.chapter === window.state.chapter || q.chapter === targetChap;
+                   const getCanon = (c) => (window.CHAPTER_ALIASES && window.CHAPTER_ALIASES[c]) || c;
+          const matchChap = q.chapter === window.state.chapter || q.chapter === targetChap || getCanon(q.chapter) === targetChap;
+
           return matchChap && (qBoard === window.state.exam || qBoard === 'ALL' || !q.board);
 
 });
