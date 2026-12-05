@@ -1,11 +1,5 @@
 window.CHAPTER_ALIASES = {
-    'Units & Measurements': 'Units & Kinematics',
-  'Physics & Measurement': 'Units & Kinematics',
-  'Work, Energy & Power': 'Work, Power & Energy',
-  'Properties of Solids & Liquids': 'Gravitation',
-  'Properties of Bulk Matter': 'Gravitation',
-  'Kinetic Theory': 'Thermodynamics',
-  'Oscillations & Waves': 'Thermodynamics',
+  // CLASS 11 & 12 MATHEMATICS
   'Sets, Relations & Functions': 'Sets & Functions',
   'Complex Numbers & Quadratic Equations': 'Complex Numbers',
   'Sequence & Series': 'Arithmetic Progressions',
@@ -22,6 +16,16 @@ window.CHAPTER_ALIASES = {
   'Vector Algebra': 'Vectors & 3D Geometry',
   'Three-Dimensional Geometry': 'Vectors & 3D Geometry',
   'Three Dimensional Geometry': 'Vectors & 3D Geometry',
+  'Statistics & Probability': 'Probability',
+
+  // CLASS 11 & 12 PHYSICS
+  'Units & Measurements': 'Units & Kinematics',
+  'Physics & Measurement': 'Units & Kinematics',
+  'Work, Energy & Power': 'Work, Power & Energy',
+  'Properties of Solids & Liquids': 'Gravitation',
+  'Properties of Bulk Matter': 'Gravitation',
+  'Kinetic Theory': 'Thermodynamics',
+  'Oscillations & Waves': 'Thermodynamics',
   'Electric Charges and Fields': 'Electrostatics',
   'Electrostatic Potential and Capacitance': 'Electrostatics',
   'Moving Charges and Magnetism': 'Magnetism & EMI',
@@ -36,12 +40,41 @@ window.CHAPTER_ALIASES = {
   'Nuclei': 'Modern Physics',
   'Semiconductor Electronics': 'Semiconductors',
   'Electronic Devices': 'Semiconductors',
+
+  // CLASS 11 & 12 CHEMISTRY
+  'Basic Concepts': 'Mole Concept',
+  'Structure of Atom': 'Atomic Structure',
+  'Classification & Periodicity': 'Atomic Structure',
+  'Redox Reactions': 'Mole Concept',
+  'Organic Purification & Basics': 'GOC & Hydrocarbons',
+  'Organic Basics & Hydrocarbons': 'GOC & Hydrocarbons',
+  'Organic Basics': 'GOC & Hydrocarbons',
+  'Hydrocarbons': 'GOC & Hydrocarbons',
+  'd- and f-Block Elements': 'd & f Block Elements',
+  'Haloalkanes and Haloarenes': 'GOC & Hydrocarbons',
+  'Alcohols, Phenols and Ethers': 'Aldehydes & Ketones',
+  'Aldehydes, Ketones and Carboxylic Acids': 'Aldehydes & Ketones',
+
+  // CLASS 11 & 12 BIOLOGY
+  'Diversity in Living World': 'The Living World',
+  'Diversity of Living Organisms': 'The Living World',
+  'Plant & Animal Kingdom': 'The Living World',
+  'Structural Organisation': 'Cell: The Unit of Life',
+  'Morphology & Anatomy': 'Cell: The Unit of Life',
+  'Cell & Biomolecules': 'Cell: The Unit of Life',
+  'Cell Structure & Function': 'Cell: The Unit of Life',
+  'Cell Cycle': 'Cell: The Unit of Life',
   'Sexual Reproduction in Flowering Plants': 'Reproduction',
   'Human Reproduction': 'Reproduction',
+  'Reproductive Health': 'Reproduction',
   'Principles of Inheritance and Variation': 'Genetics & Evolution',
   'Molecular Basis of Inheritance': 'Genetics & Evolution',
+  'Evolution': 'Genetics & Evolution',
   'Human Health and Disease': 'Biology in Human Welfare',
+  'Microbes in Human Welfare': 'Biology in Human Welfare',
   'Biotechnology: Principles & Processes': 'Biotechnology',
+  'Biotechnology and its Applications': 'Biotechnology',
   'Organisms and Populations': 'Ecology & Environment',
-  'Ecosystem': 'Ecology & Environment'
+  'Ecosystem': 'Ecology & Environment',
+  'Biodiversity and Conservation': 'Ecology & Environment'
 };
