@@ -240,7 +240,17 @@
         });
       });
     }
+  </script> 
+    <script src="/mega-pyq-part2.js"></script>
+  <script>
+    if (window.MEGA_PYQ_PART2) {
+      window.MEGA_PYQ_PART2.forEach(q => {
+        if (q.subject === 'Mathematics' && window.MATHS_DATA?.questions) window.MATHS_DATA.questions.push(q);
+        if (q.subject === 'Physics' && window.PHYSICS_DATA?.questions) window.PHYSICS_DATA.questions.push(q);
+      });
+    }
   </script>
+
 
   <script>
     // Upgrade Class 11 & 12 Maths & Physics notes with Detailed Explanations + Video Slots
