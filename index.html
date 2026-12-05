@@ -250,6 +250,19 @@
       });
     }
   </script>
+  <script src="/chem-bio-detailed-db.js"></script>
+  <script>
+    if (window.CHEM_BIO_DETAILED_DB) {
+      window.CHEM_BIO_DETAILED_DB.forEach(newNote => {
+        [window.CHEMISTRY_DATA, window.BIOLOGY_DATA].forEach(ds => {
+          if (!ds?.notes) return;
+          const idx = ds.notes.findIndex(n => n.chapter === newNote.chapter);
+          if (idx !== -1) ds.notes[idx] = { ...ds.notes[idx], ...newNote };
+          else ds.notes.push(newNote);
+        });
+      });
+    }
+  </script>
 
 
   <script>
