@@ -263,6 +263,15 @@
       });
     }
   </script>
+  <script src="/chem-bio-pyq-bank.js"></script>
+  <script>
+    if (window.CHEM_BIO_PYQ_BANK) {
+      window.CHEM_BIO_PYQ_BANK.forEach(q => {
+        if (q.subject === 'Chemistry' && window.CHEMISTRY_DATA?.questions) window.CHEMISTRY_DATA.questions.push(q);
+        if (q.subject === 'Biology' && window.BIOLOGY_DATA?.questions) window.BIOLOGY_DATA.questions.push(q);
+      });
+    }
+  </script>
 
 
   <script>
