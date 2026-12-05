@@ -191,14 +191,31 @@
     </section>
 
   </main>
-<script src="/syllabus-data.js"></script>
-<script src="/aliases-data.js"></script>
+  <script src="/syllabus-data.js"></script>
+  <script src="/aliases-data.js"></script>
+  <script src="/state-aliases-data.js"></script>
 
- <script src="/maths-data.js"></script>
-<script src="/physics-data.js"></script>
-<script src="/chemistry-data.js"></script>
-<script src="/biology-data.js"></script>
- 
+  <script src="/maths-data.js"></script>
+  <script src="/physics-data.js"></script>
+  <script src="/chemistry-data.js"></script>
+  <script src="/biology-data.js"></script>
+  <script src="/class8-data.js"></script>
+  <script src="/class9-data.js"></script>
+  <script src="/class10-data.js"></script>
+  <script>
+    // Safely merge Class 8, 9 & 10 modular databases into main subject datasets
+    ['MATHS', 'PHYSICS', 'CHEMISTRY', 'BIOLOGY'].forEach(subj => {
+      const target = window[subj + '_DATA'];
+      const addons = [window['CLASS8_' + subj], window['CLASS9_' + subj], window['CLASS10_' + subj]];
+      if (target) {
+        addons.forEach(addon => {
+          if (addon?.notes) target.notes.push(...addon.notes);
+          if (addon?.questions) target.questions.push(...addon.questions);
+        });
+      }
+    });
+  </script>
+
 
 
   <script type="module">
