@@ -315,7 +315,7 @@ window.CHEMISTRY_DATA = {
         <ul class="list-disc pl-5 space-y-1.5">
           <li><strong>Vitamin $\text{B}_{12}$ Exception:</strong> Although Vitamin $\text{B}_{12}$ (cyanocobalamin, contains Cobalt) is water-soluble, it is the only water-soluble vitamin stored in the human liver!</li>
         </ul>
-        '
+       `  
     }
   ],
   questions: [
